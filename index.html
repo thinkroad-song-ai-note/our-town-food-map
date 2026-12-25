@@ -3690,8 +3690,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         if (!state.region || state.region.name !== r.name) return;
         if (!live) { renderTop30(); return; }
         renderTop30();
+        refreshMapPins();
         if (mapState.centeredOn === 'region') resetMapToRegion();
-        else refreshMapPins();
       });
     }
     top15Section.hidden = false;
