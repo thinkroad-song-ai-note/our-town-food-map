@@ -130,6 +130,9 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: contain;
 }
 @media (prefers-color-scheme: dark) {
   body {
@@ -960,7 +963,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .map-loc-row + .map-strip { padding-top: 10px; }
 .loc-status { margin: 0; flex: 1 1 150px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 
-/* ---------- 평점 높은 맛집 TOP 30 (3개 높이 스크롤 박스) ---------- */
+/* ---------- 평점 높은 맛집 TOP 30 (2개 높이 스크롤 박스) ---------- */
 .top15-card { padding: 16px 14px 12px; }
 .t15-head { padding: 0 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .t15-head > div { min-width: 0; flex: 1 1 220px; }
@@ -978,15 +981,19 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .t15-hint::before { content: "↕"; font-size: 12px; line-height: 1; }
 .t15-title { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.005em; }
 .t15-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-.t15-scroll-wrap { position: relative; margin-top: 12px; min-width: 0; }
+.t15-scroll-wrap { position: relative; margin-top: 12px; min-width: 0; contain: layout; }
 .t15-list {
   list-style: none; margin: 0;
   padding: 2px 6px 6px 2px;
   display: flex; flex-direction: column; gap: 10px;
-  max-height: 510px;
+  /* 390px 폭 기준 카드 2개(149px×2) + 간격(10px×2) + 3번째 카드 상단 28px = 348px.
+     실제 높이는 JS(enforceTop30Height)가 카드 실측값으로 다시 계산해 인라인 px(height·max-height)로 고정하고
+     pageshow·visibilitychange·resize 때마다 다시 적용한다(외부 링크·다른 앱에 다녀와도 높이가 풀리지 않게). */
+  max-height: 348px;
+  overflow-x: hidden;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: auto;
   scroll-padding-top: 6px;
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 105, 74, 0.32) transparent;
@@ -1508,7 +1515,28 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <ol class="t15-list" id="top15List" aria-label="평점 높은 맛집 TOP 30 목록"></ol>
           <div class="t15-fade" id="top15Fade" aria-hidden="true"></div>
         </div>
-        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요. 외부 평점은 내 점수와 합산하지 않고 따로 보여드려요. 목록은 3곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.</p>
+        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요. 외부 평점은 내 점수와 합산하지 않고 따로 보여드려요. 목록은 2곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.</p>
+      </section>
+
+      <button type="button" class="record-cta" id="btnRecord">
+        <span class="cta-ico" aria-hidden="true"><svg class="ic" style="stroke-width:2.1"><use href="#ic-pencil"/></svg></span>
+        <span class="cta-text">
+          <strong>맛집 노트 쓰기</strong>
+          <small>다녀온 가게 이름과 내 점수를 바로 남겨요</small>
+        </span>
+        <span class="cta-plus" aria-hidden="true">+</span>
+      </button>
+
+      <section class="card record-summary" id="recordSummary" aria-labelledby="recordSummaryTitle">
+        <div class="rs-head">
+          <h2 class="rs-title" id="recordSummaryTitle">내 노트 요약</h2>
+          <p class="rs-sub">이 지역 통계가 아니라, 내가 남긴 노트만 세어요</p>
+        </div>
+        <div class="map-strip" aria-label="내 노트 요약">
+          <div class="ms-item"><span class="ms-label">내 평균 점수</span><strong class="ms-val star" id="stripAvg">—</strong></div>
+          <div class="ms-item"><span class="ms-label">저장 가게</span><strong class="ms-val" id="stripPlaces">0곳</strong></div>
+          <div class="ms-item"><span class="ms-label">오늘의 기록</span><strong class="ms-val" id="stripToday">0건</strong></div>
+        </div>
       </section>
 
       <div class="find-grid">
@@ -1716,27 +1744,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           </section>
         </div>
       </div>
-
-      <button type="button" class="record-cta" id="btnRecord">
-        <span class="cta-ico" aria-hidden="true"><svg class="ic" style="stroke-width:2.1"><use href="#ic-pencil"/></svg></span>
-        <span class="cta-text">
-          <strong>맛집 노트 쓰기</strong>
-          <small>다녀온 가게 이름과 내 점수를 바로 남겨요</small>
-        </span>
-        <span class="cta-plus" aria-hidden="true">+</span>
-      </button>
-
-      <section class="card record-summary" id="recordSummary" aria-labelledby="recordSummaryTitle">
-        <div class="rs-head">
-          <h2 class="rs-title" id="recordSummaryTitle">내 노트 요약</h2>
-          <p class="rs-sub">이 지역 통계가 아니라, 내가 남긴 노트만 세어요</p>
-        </div>
-        <div class="map-strip" aria-label="내 노트 요약">
-          <div class="ms-item"><span class="ms-label">내 평균 점수</span><strong class="ms-val star" id="stripAvg">—</strong></div>
-          <div class="ms-item"><span class="ms-label">저장 가게</span><strong class="ms-val" id="stripPlaces">0곳</strong></div>
-          <div class="ms-item"><span class="ms-label">오늘의 기록</span><strong class="ms-val" id="stripToday">0건</strong></div>
-        </div>
-      </section>
     </section>
 
     <section class="panel" id="panelMine" role="tabpanel" aria-labelledby="tabMine" hidden>
@@ -3650,6 +3657,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   }
 
   function onMapResized() {
+    scheduleTop30Height();
     if (mapState.mode === 'canvas') {
       sizeCanvasMap();
       renderCanvasMap();
@@ -3658,6 +3666,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     }
   }
   function onMapVisible() {
+    scheduleTop30Height();
     if (mapState.mode === 'canvas') {
       sizeCanvasMap();
       renderCanvasMap();
@@ -3871,6 +3880,44 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     var atEnd = max <= 1 || top15List.scrollTop >= max - 2;
     top15Fade.classList.toggle('is-hidden', atEnd);
   }
+  /* ---------- 목록 스크롤 박스 높이 고정(카드 2개 + 3번째 카드 상단 살짝) ----------
+     max-height만 CSS에 두면 외부 링크·다른 앱에 다녀온 뒤 안드로이드 브라우저가 레이아웃을 다시 잡을 때
+     박스가 풀려 목록이 통째로 길어지는 경우가 있어, 실제 카드 높이를 재서 인라인 px(height·max-height)로
+     고정하고 pageshow·visibilitychange·resize·focus 때마다 다시 적용한다. */
+  var T15_PEEK = 28;      // 3번째 카드가 비치는 높이(px, 요구 범위 20~36px)
+  var T15_MIN_H = 200;
+  var T15_MAX_H = 520;
+  var t15HeightRaf = 0;
+  function enforceTop30Height() {
+    if (!top15List) return;
+    var items = top15List.querySelectorAll('.t15-item');
+    if (items.length < 3) {
+      /* 카드가 2개 이하면 박스를 고정하지 않고 내용만큼만 보여줌 */
+      if (top15List.style.height) top15List.style.height = '';
+      if (top15List.style.maxHeight) top15List.style.maxHeight = '';
+      return;
+    }
+    var cs = getComputedStyle(top15List);
+    var padTop = parseFloat(cs.paddingTop) || 0;
+    var gap = parseFloat(cs.rowGap) || parseFloat(cs.gap) || 0;
+    var h1 = items[0].getBoundingClientRect().height;
+    var h2 = items[1].getBoundingClientRect().height;
+    if (!h1 || !h2) return;   // 숨겨진 탭 등으로 아직 측정할 수 없을 때
+    var target = Math.round(padTop + h1 + gap + h2 + gap + T15_PEEK);
+    if (target < T15_MIN_H) target = T15_MIN_H;
+    if (target > T15_MAX_H) target = T15_MAX_H;
+    var px = target + 'px';
+    if (top15List.style.height !== px) top15List.style.height = px;
+    if (top15List.style.maxHeight !== px) top15List.style.maxHeight = px;
+  }
+  function scheduleTop30Height() {
+    if (t15HeightRaf) { try { cancelAnimationFrame(t15HeightRaf); } catch (e) {} }
+    t15HeightRaf = requestAnimationFrame(function () {
+      t15HeightRaf = 0;
+      enforceTop30Height();
+      updateTop30Fade();
+    });
+  }
   /* 핀을 누르면 스크롤 박스 안에서만 그 순위 카드로 이동 (페이지 스크롤은 건들지 않음) */
   function scrollTop30ToRank(rank) {
     if (!top15List) return;
@@ -3952,7 +3999,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   }
   function naverFootnote() {
     var isCafe = placeKind === 'cafe';
-    return '출처: 네이버 지역 검색(' + (isCafe ? '카페' : '리뷰 많은 순') + ') · 최대 30곳 · 24시간 캐시 · 평점·리뷰 수는 네이버 지역 검색에 없어 표시하지 않아요. 외부 정보는 내 점수와 합산하지 않고 따로 보여드려요. 목록은 3곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.';
+    return '출처: 네이버 지역 검색(' + (isCafe ? '카페' : '리뷰 많은 순') + ') · 최대 30곳 · 24시간 캐시 · 평점·리뷰 수는 네이버 지역 검색에 없어 표시하지 않아요. 외부 정보는 내 점수와 합산하지 않고 따로 보여드려요. 목록은 2곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.';
   }
   function renderTop30() {
     var r = state.region;
@@ -3996,6 +4043,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       if (top15Footnote) top15Footnote.textContent = '기본 6개 지역 밖의 동네는 입력한 지역 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 찾아 보여드려요.';
     }
     updateTop30Fade();
+    enforceTop30Height();
   }
   function readTop15Item(li) {
     var linkEl = li.querySelector('.t15-link');
@@ -4749,6 +4797,17 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
     window.addEventListener('resize', onMapResized);
     window.addEventListener('orientationchange', function () { setTimeout(onMapResized, 200); });
+    /* 외부 링크(네이버 지도 검색 등)·다른 앱에 다녀온 뒤에도 목록 스크롤 박스 높이가 풀리지 않게 다시 고정 */
+    function onPageReturn() {
+      scheduleTop30Height();
+      onMapResized();
+      setTimeout(function () { scheduleTop30Height(); updateTop30Fade(); }, 320);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') onPageReturn();
+    });
+    window.addEventListener('pageshow', function () { onPageReturn(); });
+    window.addEventListener('focus', function () { scheduleTop30Height(); });
     try {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
       if (mq && mq.addEventListener) {
