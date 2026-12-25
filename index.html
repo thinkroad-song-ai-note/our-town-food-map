@@ -960,7 +960,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .map-loc-row + .map-strip { padding-top: 10px; }
 .loc-status { margin: 0; flex: 1 1 150px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 
-/* ---------- 평점 높은 맛집 TOP 30 (2개 높이 스크롤 박스) ---------- */
+/* ---------- 평점 높은 맛집 TOP 70 (2개 높이 스크롤 박스) ---------- */
 .top15-card { padding: 16px 14px 12px; }
 .t15-head { padding: 0 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .t15-head > div { min-width: 0; flex: 1 1 220px; }
@@ -1435,7 +1435,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <li><i class="lg-dot green" aria-hidden="true"></i><span id="legendRecLabel">초록: 추천 식당</span></li>
           <li class="lg-coral"><i class="lg-dot coral" aria-hidden="true"></i>코럴 ★: 내가 기록한 맛집(내 평점 바로 표시)</li>
           <li><i class="lg-dot blue" aria-hidden="true"></i>파랑: 현위치</li>
-          <li class="lg-count" id="mapCount">초록 30 · 코럴 0</li>
+          <li class="lg-count" id="mapCount">초록 70 · 코럴 0</li>
         </ul>
 
         <div class="map-foot">
@@ -1451,16 +1451,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       <section class="card top15-card" id="top15Section" aria-labelledby="top15Title">
         <div class="t15-head">
           <div>
-            <h2 class="t15-title" id="top15Title">동래구 평점 높은 맛집 TOP 30</h2>
-            <p class="t15-sub" id="top15Sub">부산 동래구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)</p>
+            <h2 class="t15-title" id="top15Title">동래구 평점 높은 식당 TOP 70</h2>
+            <p class="t15-sub" id="top15Sub">부산 동래구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)</p>
           </div>
-          <span class="t15-hint" id="top15Hint">총 30곳 · 아래로 스크롤</span>
+          <span class="t15-hint" id="top15Hint">총 70곳 · 아래로 스크롤</span>
         </div>
         <div class="t15-scroll-wrap" id="top15Wrap">
-          <ol class="t15-list" id="top15List" aria-label="평점 높은 맛집 TOP 30 목록"></ol>
+          <ol class="t15-list" id="top15List" aria-label="평점 높은 식당 TOP 70 목록"></ol>
           <div class="t15-fade" id="top15Fade" aria-hidden="true"></div>
         </div>
-        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요.</p>
+        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.26 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요.</p>
       </section>
 
       <button type="button" class="record-cta" id="btnRecord">
@@ -1966,7 +1966,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         </div>
         <p class="field-error" id="errCustom" hidden>지역 이름을 적어 주세요.</p>
       </div>
-      <p class="hint">기본 6개 지역 밖의 동네는 입력한 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 맛집을 찾아 최대 30곳을 리뷰 많은 순으로 보여드려요. 예: 제주 서귀포시, 강원 강릉시, 경남 진주시, 경기 성남시 분당구</p>
+      <p class="hint">기본 6개 지역 밖의 동네는 입력한 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 맛집을 찾아 최대 50곳을 리뷰 많은 순으로 보여드려요. 예: 제주 서귀포시, 강원 강릉시, 경남 진주시, 경기 성남시 분당구</p>
     </div>
   </div>
 </div>
@@ -2350,15 +2350,17 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   /* ---------- 네이버 지역 검색 Worker 연동 (localStorage 24시간 캐시 + 기본 6개 지역 폴백) ---------- */
   var FOODMAP_API_BASE = 'https://our-town-food-map-api.thinkroadsong.workers.dev'; // Cloudflare Worker (네이버 지역 검색 중계)
   var FOODMAP_API_CACHE_MS = 24 * 60 * 60 * 1000;   // 24시간
-  var FOODMAP_API_KEY = 'foodmap_api_v2_';          // + 지역명 (식당 · v2부터 카페 업종 제외)
-  var FOODMAP_CAFE_KEY = 'foodmap_api_cafe_v1_';    // + 지역명 (카페)
+  var FOODMAP_API_KEY = 'foodmap_api_v3_';          // + 지역명 (식당 · 최대 50곳 · v3부터 캐시 키 갱신)
+  var FOODMAP_CAFE_KEY = 'foodmap_api_cafe_v2_';    // + 지역명 (카페 · 최대 50곳 · v2부터 캐시 키 갱신)
   var liveCache = {};                                // 종류|지역명 -> { title, subtitle, places } (메모리 캐시)
   var liveLoading = {};                              // 종류|지역명 -> true (요청 진행 중)
   var liveError = {};                                // 종류|지역명 -> 한국어 안내 문구
 
-  /* 카페 검색은 지금 배포된 Worker(v1.0.0)가 region 하나만 받으므로,
-     '지역 + 카페 검색어' 조합으로 여러 번 물어 카페 업종만 골라 합칩니다. (최대 30곳) */
+  /* 지금 배포된 Worker(v1.0.0)는 region 하나만 받으므로,
+     '지역 + 검색어' 조합을 순서대로 하나씩 물어 해당 업종만 골라 합칩니다. (실시간 최대 50곳) */
+  var LIVE_MAX_PLACES = 50;
   var CAFE_QUERY_VARIANTS = ['카페', '베이커리 카페', '커피', '로스터리', '브런치', '베이커리', '카페거리', '찻집', '카페 추천', '감성 카페', '북카페'];
+  var REST_QUERY_VARIANTS = ['', '일식', '중식', '양식', '분식', '한식', '고기', '국밥', '해산물', '치킨', '초밥', '파스타', '냉면', '술집', '회'];
   var CAFE_CAT_RE = /카페|커피|디저트|베이커리|빵|찻집|티하우스/;
   var CAFE_BAD_CAT_RE = /오락|방탈출|학원|교육|직업|도매|제조|판매|마트|편의점|호두과자|주점|술집|호프|바\(/;
   var CAFE_BAD_NAME_RE = /카페거리|카페골목|카페촌\s*$/;
@@ -2440,35 +2442,78 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     return true;
   }
 
-  /* 카페: 지역+카페검색어 조합 여러 번 호출 → 카페 업종만 골라 중복 제거 → 최대 30곳 */
-  function fetchCafePlaces(regionName) {
-    var token = districtTokenOf(regionName);
+  function livePlaceKey(it) {
+    return String(it.name).replace(/\s+/g, '').toLowerCase() + '|' + String(it.roadAddress || it.address || '').replace(/\s+/g, '');
+  }
+
+  /* Worker 에 '지역 [검색어]'를 순서대로 하나씩 물어 accept 조건에 맞는 곳만 중복 없이 모음.
+     목록이 LIVE_MAX_PLACES(50곳)에 닿으면 남은 질의는 건너뛰어 불필요한 호출을 줄입니다. */
+  function collectWorkerPlaces(regionName, variants, acceptFn) {
     var seen = {};
     var out = [];
     var okCount = 0;
-    return Promise.all(CAFE_QUERY_VARIANTS.map(function (v) {
-      return fetchWorkerSearch(regionName + ' ' + v).then(function (payload) {
+    var lastErr = '';
+    var index = 0;
+    function next() {
+      if (out.length >= LIVE_MAX_PLACES || index >= variants.length) return Promise.resolve();
+      var v = variants[index++];
+      var query = v ? (regionName + ' ' + v) : regionName;
+      return fetchWorkerSearch(query).then(function (payload) {
         okCount++;
         var items = (payload && Array.isArray(payload.items)) ? payload.items : [];
         items.forEach(function (it) {
-          if (!it || !it.name) return;
-          if (!isCafeItem(it, token)) return;
-          var k = String(it.name).replace(/\s+/g, '').toLowerCase() + '|' + String(it.roadAddress || it.address || '').replace(/\s+/g, '');
+          if (!it || !it.name || out.length >= LIVE_MAX_PLACES) return;
+          if (!acceptFn(it)) return;
+          var k = livePlaceKey(it);
           if (seen[k]) return;
           seen[k] = true;
           out.push(it);
         });
-      }).catch(function () { return undefined; });
-    })).then(function () {
-      if (!out.length) {
+      }).catch(function (e) {
+        if (e && e.friendly && !lastErr) lastErr = e.friendly;
+        return undefined;
+      }).then(next);
+    }
+    return next().then(function () { return { items: out, okCount: okCount, lastErr: lastErr }; });
+  }
+
+  /* 카페: 지역+카페검색어 조합을 순차로 호출 → 카페 업종만 골라 중복 제거 → 최대 50곳 */
+  function fetchCafePlaces(regionName) {
+    var token = districtTokenOf(regionName);
+    return collectWorkerPlaces(regionName, CAFE_QUERY_VARIANTS, function (it) {
+      return isCafeItem(it, token);
+    }).then(function (res) {
+      if (!res.items.length) {
         var err = new Error('empty');
-        err.friendly = okCount
+        err.friendly = res.okCount
           ? ('‘' + regionName + '’의 카페 검색 결과가 없어요. 시·군·구 이름까지 적어 다시 시도해 주세요.')
-          : '네이버 지역 검색 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+          : (res.lastErr || '네이버 지역 검색 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
         throw err;
       }
-      var places = workerItemsToPlaces({ items: out.slice(0, 30) }, regionName);
+      var places = workerItemsToPlaces({ items: res.items }, regionName);
       places.forEach(function (p, i) { p.rank = i + 1; p.cat = '카페'; });
+      return { places: places, updatedAt: new Date().toISOString(), cached: false };
+    });
+  }
+
+  function isRestaurantItem(it) {
+    var cat = String((it && it.category) || '');
+    if (/오락|방탈출|교육|학원|직업|마트|편의점|도매|제조|판매/.test(cat)) return false; // 식당이 아닌 시설·상점
+    return mapNaverCategory(cat) !== '카페'; // 식당 탭: 카페 업종은 빼고 식당만 (카페는 카페 탭에서)
+  }
+
+  /* 식당: 지역(기본) + 요리 검색어 조합을 순차로 호출 → 카페 업종 제외·중복 제거 → 최대 50곳 */
+  function fetchRestaurantPlaces(regionName) {
+    return collectWorkerPlaces(regionName, REST_QUERY_VARIANTS, isRestaurantItem).then(function (res) {
+      var places = workerItemsToPlaces({ items: res.items }, regionName);
+      if (!places.length) {
+        var err = new Error('empty');
+        err.friendly = res.okCount
+          ? ('‘' + regionName + '’의 맛집 검색 결과가 없어요. 시·군·구 이름까지 적어 다시 시도해 주세요.')
+          : (res.lastErr || '네이버 지역 검색 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        throw err;
+      }
+      places.forEach(function (p, i) { p.rank = i + 1; });
       return { places: places, updatedAt: new Date().toISOString(), cached: false };
     });
   }
@@ -2497,23 +2542,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
     var request = isCafe
       ? fetchCafePlaces(regionName)
-      : fetchWorkerSearch(regionName).then(function (payload) {
-          // 식당 탭: 카페 업종은 빼고 식당만 (카페는 카페 탭에서 보여줌)
-          var rawItems = (payload && Array.isArray(payload.items)) ? payload.items : [];
-          var restaurantItems = rawItems.filter(function (it) {
-            var cat = String((it && it.category) || '');
-            if (/오락|방탈출|교육|학원|직업|마트|편의점|도매|제조|판매/.test(cat)) return false; // 식당이 아닌 시설·상점
-            return mapNaverCategory(cat) !== '카페';
-          });
-          var places = workerItemsToPlaces({ items: restaurantItems }, regionName);
-          if (!places.length) {
-            var emptyErr = new Error('empty');
-            emptyErr.friendly = '‘' + regionName + '’의 맛집 검색 결과가 없어요. 시·군·구 이름까지 적어 다시 시도해 주세요.';
-            throw emptyErr;
-          }
-          places.forEach(function (p, i) { p.rank = i + 1; });
-          return { places: places, updatedAt: payload.updatedAt, cached: !!payload.cached };
-        });
+      : fetchRestaurantPlaces(regionName);
 
     return request
       .then(function (res) {
@@ -2545,10 +2574,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         return null;
       }
       liveCache[lk] = {
-        title: regionName + ' ' + (isCafe ? '카페 ' : '맛집 ') + res.places.length + '곳',
+        title: regionName + (isCafe ? ' 카페' : ' 맛집') + ' TOP ' + res.places.length,
         subtitle: regionName + (isCafe
-          ? ' · 네이버 지역 검색 실시간 · 카페 (최대 30곳)'
-          : ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)'),
+          ? ' · 네이버 지역 검색 실시간 · 카페 (최대 50곳)'
+          : ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 50곳)'),
         places: res.places
       };
       return liveCache[lk];
@@ -2563,7 +2592,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     return /^[가-힣a-zA-Z0-9 ]+$/.test(s);
   }
 
-  /* 지역 TOP 30과 내 노트 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
+  /* 지역 TOP 목록과 내 노트 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
   function regionView(r) {
     var data = top30For(r.name);
     if (!data || !data.places || !data.places.length) return { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
@@ -3392,7 +3421,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         : r.name + ' 중심을 지도로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.';
     } else if (data) {
       mapTitle.textContent = '‘' + r.name + '’ ' + noun + ' 찾기';
-      mapCaption.textContent = '‘' + r.name + '’ ' + noun + ' ' + data.places.length + '곳(네이버 지역 검색' + (isCafe ? ' · 카페' : ' · 리뷰 많은 순') + ' · 최대 30곳)은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.';
+      mapCaption.textContent = '‘' + r.name + '’ ' + noun + ' ' + data.places.length + '곳(네이버 지역 검색' + (isCafe ? ' · 카페' : ' · 리뷰 많은 순') + ' · 최대 50곳)은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.';
     } else {
       mapTitle.textContent = '‘' + r.name + '’ ' + noun + ' 찾기';
       mapCaption.textContent = '‘' + r.name + '’의 좌표는 미리 알 수 없어 지도는 ' + r.centerName + ' 중심을 보여드려요. 아래 검색 버튼으로 찾아보세요.';
@@ -3751,7 +3780,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     setMapHeaderForRegion();
   }
 
-  /* ---------- 평점 높은 맛집 TOP 30 (지역별 data/top30.js) ---------- */
+  /* ---------- 평점 높은 맛집 TOP 70 (지역별 data/top30.js) ---------- */
   function updateTop30Fade() {
     if (!top15Fade || !top15List) return;
     var max = top15List.scrollHeight - top15List.clientHeight;
@@ -3899,10 +3928,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     top15Section.hidden = false;
     if (!top15List) return;
     if (data) {
-      if (top15Title) top15Title.textContent = data.title;
+      var titleText = String(data.title || '').replace(/TOP\s*\d+\s*$/, 'TOP ' + data.places.length);
+      if (top15Title) top15Title.textContent = titleText;
       if (top15Sub) top15Sub.textContent = data.subtitle;
       if (top15Hint) top15Hint.textContent = '총 ' + data.places.length + '곳 · 아래로 스크롤';
-      top15List.setAttribute('aria-label', data.title + ' 목록');
+      top15List.setAttribute('aria-label', titleText + ' 목록');
       top15List.replaceChildren();
       data.places.forEach(function (p) { top15List.appendChild(buildTop30Item(p)); });
       top15List.scrollTop = 0;
@@ -3911,8 +3941,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       var waitMsg = liveError[lk] ? liveError[lk] : ('‘' + r.name + '’ ' + noun + '을 네이버 지역 검색에서 찾는 중이에요…');
       if (top15Title) top15Title.textContent = '‘' + r.name + '’ ' + noun;
       if (top15Sub) top15Sub.textContent = r.name + (isCafe
-        ? ' · 네이버 지역 검색 실시간 · 카페 (최대 30곳)'
-        : ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)');
+        ? ' · 네이버 지역 검색 실시간 · 카페 (최대 50곳)'
+        : ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 50곳)');
       if (top15Hint) top15Hint.textContent = liveError[lk] ? '검색 결과 없음' : '찾는 중…';
       top15List.setAttribute('aria-label', '‘' + r.name + '’ ' + noun + ' 목록');
       top15List.replaceChildren();

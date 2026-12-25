@@ -1,16 +1,16 @@
-/* 나의 맛집 노트 — 6개 지역 Google 지도 평점순 카페 TOP 30 (2026-12-25 조회)
-   실제 maps places API 응답으로 생성한 data/cafes30.js. 직접 수정하지 말고 생성 스크립트(build_v2.py)를 고치세요. */
+/* 나의 맛집 노트 — 6개 지역 Google 지도 평점순 카페 TOP 70 (2026-12-26 조회)
+   실제 maps places API 응답으로 생성한 data/cafes30.js. 직접 수정하지 말고 생성 스크립트(build_v3.py)를 고치세요. */
 window.FOODMAP_CAFE30 = {
- "generatedAt": "2026-12-25",
+ "generatedAt": "2026-12-26",
  "source": "Google 지도",
  "kind": "cafe",
  "regions": {
   "부산 동래구": {
    "name": "부산 동래구",
    "short": "동래구",
-   "title": "동래구 평점 높은 카페 TOP 23",
-   "subtitle": "부산 동래구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
-   "minReviews": 20,
+   "title": "동래구 평점 높은 카페 TOP 70",
+   "subtitle": "부산 동래구 · Google 지도 평점 높은 순 (카페 · 리뷰 수 제한 없음, 동점이면 리뷰 많은 순)",
+   "minReviews": 0,
    "places": [
     {
      "rank": 1,
@@ -25,6 +25,116 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 2,
+     "name": "Juline heris bagel",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 11,
+     "address": "부산광역시 동래구 여고로11번길",
+     "lat": 35.1958218,
+     "lng": 129.0652084,
+     "link": "https://maps.google.com/?cid=847253105065587039&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 3,
+     "name": "Basecoffee",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 8,
+     "address": "부산광역시 동래구 복천로51번길 28",
+     "lat": 35.2088516,
+     "lng": 129.0904458,
+     "link": "https://maps.google.com/?cid=11607738064413953049&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 4,
+     "name": "여기굿커피 동래점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 4,
+     "address": "부산광역시 동래구 미남로 124",
+     "lat": 35.2050608,
+     "lng": 129.0697479,
+     "link": "https://maps.google.com/?cid=16695202133609010782&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 5,
+     "name": "카페이나향기",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 3,
+     "address": "부산광역시 동래구 명장동 144-47 1층",
+     "lat": 35.2034271,
+     "lng": 129.1064945,
+     "link": "https://maps.google.com/?cid=8216239561514273828&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 6,
+     "name": "로스팅샵아지트",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "부산광역시 동래구 안락동 434-40 1층",
+     "lat": 35.1963277,
+     "lng": 129.0990904,
+     "link": "https://maps.google.com/?cid=2823198881124740742&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 7,
+     "name": "북카페다락",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "부산광역시 동래구 명장로 109-3",
+     "lat": 35.2017187,
+     "lng": 129.1114438,
+     "link": "https://maps.google.com/?cid=9275932948851336840&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 8,
+     "name": "근화당 갤러리카페",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "부산광역시 동래구 충렬대로 175-8",
+     "lat": 35.2043207,
+     "lng": 129.0793201,
+     "link": "https://maps.google.com/?cid=157252202231680104&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 9,
+     "name": "카페로쏘",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "부산광역시 동래구 반송로341번길 12 1층",
+     "lat": 35.2102857,
+     "lng": 129.1038371,
+     "link": "https://maps.google.com/?cid=14970416388067355484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 10,
+     "name": "카페미뇽동래역점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "부산광역시 동래구 명륜동 533-229",
+     "lat": 35.2048859,
+     "lng": 129.0789877,
+     "link": "https://maps.google.com/?cid=11215957006170235711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
+     "name": "텐퍼센트커피 사직롯데캐슬점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "부산광역시 동래구 아시아드대로 146 1층",
+     "lat": 35.1974128,
+     "lng": 129.0658171,
+     "link": "https://maps.google.com/?cid=16390820964332233808&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 12,
      "name": "코르커피",
      "cat": "카페",
      "rating": 4.9,
@@ -35,7 +145,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7620828071422201603&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 3,
+     "rank": 13,
      "name": "쌀빵맨",
      "cat": "카페",
      "rating": 4.9,
@@ -46,7 +156,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6407612775146657439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 4,
+     "rank": 14,
+     "name": "티볼리커피",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 37,
+     "address": "부산광역시 동래구 충렬대로107번길 45 1층 TIVOLI 커피전문점",
+     "lat": 35.2088037,
+     "lng": 129.072937,
+     "link": "https://maps.google.com/?cid=8674573422918673918&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 15,
      "name": "카페히타로",
      "cat": "카페",
      "rating": 4.9,
@@ -57,7 +178,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=1640507492388698325&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 5,
+     "rank": 16,
+     "name": "탱자나무431",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 7,
+     "address": "부산광역시 동래구 석사로 43-1 탱자나무431",
+     "lat": 35.2003407,
+     "lng": 129.063961,
+     "link": "https://maps.google.com/?cid=14174529814840227912&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 17,
      "name": "레이지모먼트 커피스탠드",
      "cat": "카페",
      "rating": 4.8,
@@ -68,7 +200,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4712397615498779646&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 6,
+     "rank": 18,
      "name": "얼룩개",
      "cat": "카페",
      "rating": 4.8,
@@ -79,7 +211,62 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17291680995117050332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 7,
+     "rank": 19,
+     "name": "몽벨쉘터 온천천카페거리점",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 12,
+     "address": "부산광역시 동래구 온천천로 435-1 1-2층",
+     "lat": 35.1919926,
+     "lng": 129.1006645,
+     "link": "https://maps.google.com/?cid=9567432122998727607&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 20,
+     "name": "마주",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 10,
+     "address": "부산광역시 동래구 아시아드대로114번길 28-1 1층",
+     "lat": 35.1950374,
+     "lng": 129.0685255,
+     "link": "https://maps.google.com/?cid=5781079596111662501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 21,
+     "name": "그레인",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 5,
+     "address": "부산광역시 동래구 아시아드대로171번길 87 1층",
+     "lat": 35.1972744,
+     "lng": 129.0614803,
+     "link": "https://maps.google.com/?cid=17270490821660992227&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 22,
+     "name": "화이트리에 동래점",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 5,
+     "address": "부산광역시 동래구 충렬대로107번길 104",
+     "lat": 35.2113638,
+     "lng": 129.0735072,
+     "link": "https://maps.google.com/?cid=6364350096004241835&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 23,
+     "name": "라운드어바웃 커피",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 4,
+     "address": "부산광역시 동래구 충렬대로 296 1층 라운드어바웃커피",
+     "lat": 35.199846,
+     "lng": 129.091308,
+     "link": "https://maps.google.com/?cid=7311789305825113086&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 24,
      "name": "빌라빌레쿨라",
      "cat": "카페",
      "rating": 4.7,
@@ -90,7 +277,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7611262559512018591&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 8,
+     "rank": 25,
      "name": "티앤북스 사직점",
      "cat": "카페",
      "rating": 4.7,
@@ -101,7 +288,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=13753002731745048484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 9,
+     "rank": 26,
      "name": "더네스트커피",
      "cat": "카페",
      "rating": 4.7,
@@ -112,7 +299,128 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10042510263054671501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 10,
+     "rank": 27,
+     "name": "blushaak Oncheoncheon 블루샥 온천천점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 20,
+     "address": "부산광역시 동래구 수안로8번길 38",
+     "lat": 35.1941625,
+     "lng": 129.0901699,
+     "link": "https://maps.google.com/?cid=8546382364778756717&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "왓섭커피",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 16,
+     "address": "부산광역시 동래구 충렬대로428번길 62",
+     "lat": 35.1939666,
+     "lng": 129.1038151,
+     "link": "https://maps.google.com/?cid=9612505653447818488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "사운즈커피 온천장래미안포레스티지점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 9,
+     "address": "부산광역시 동래구 금강공원로 53",
+     "lat": 35.218453,
+     "lng": 129.0786678,
+     "link": "https://maps.google.com/?cid=3204936934390558029&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "이홍델 브런치바",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 6,
+     "address": "부산광역시 동래구 충렬대로181번길 7",
+     "lat": 35.2041033,
+     "lng": 129.0796338,
+     "link": "https://maps.google.com/?cid=17873955110727713021&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 31,
+     "name": "낫스소스",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 3,
+     "address": "부산광역시 동래구 금강로10번길 18 2 층",
+     "lat": 35.2119981,
+     "lng": 129.0726361,
+     "link": "https://maps.google.com/?cid=16532373932884632157&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 32,
+     "name": "컴포즈커피 수안역점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 3,
+     "address": "부산광역시 동래구 명륜로75번길 12",
+     "lat": 35.2007611,
+     "lng": 129.0833853,
+     "link": "https://maps.google.com/?cid=15449051658535547828&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 33,
+     "name": "Off rir (오프리르)",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 25,
+     "address": "부산광역시 동래구 온천천로431번길 12-14",
+     "lat": 35.1922076,
+     "lng": 129.1007705,
+     "link": "https://maps.google.com/?cid=1230273737147928530&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 34,
+     "name": "장스카페",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 18,
+     "address": "부산광역시 동래구 충렬대로359번길 14",
+     "lat": 35.1985858,
+     "lng": 129.0985762,
+     "link": "https://maps.google.com/?cid=1404285673889531865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 35,
+     "name": "칠드아웃커피",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 12,
+     "address": "부산광역시 동래구 동래로 94-5 1층",
+     "lat": 35.2072694,
+     "lng": 129.0826962,
+     "link": "https://maps.google.com/?cid=793735366785313723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 36,
+     "name": "로스터리늘",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 11,
+     "address": "부산광역시 동래구 여고로 126번길 68 백산아파트 상가동 1층 1호",
+     "lat": 35.2019334,
+     "lng": 129.075491,
+     "link": "https://maps.google.com/?cid=1419994801403820953&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 37,
+     "name": "래이호 베이커리",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 5,
+     "address": "부산광역시 동래구 중앙대로1333번길 22",
+     "lat": 35.2061987,
+     "lng": 129.0761244,
+     "link": "https://maps.google.com/?cid=12142661453626751974&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 38,
      "name": "수안커피컴퍼니 커피하우스",
      "cat": "카페",
      "rating": 4.5,
@@ -123,7 +431,62 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11234903705537464767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 39,
+     "name": "어반플로우",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 60,
+     "address": "부산광역시 동래구 안연로 56-4",
+     "lat": 35.1924408,
+     "lng": 129.0995507,
+     "link": "https://maps.google.com/?cid=320255548823956271&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 40,
+     "name": "칙 투 칙",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 58,
+     "address": "부산광역시 동래구 온천천로441번길 17",
+     "lat": 35.192464,
+     "lng": 129.1015025,
+     "link": "https://maps.google.com/?cid=13315532375718228829&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 41,
+     "name": "레망 파티쓰리",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 17,
+     "address": "부산광역시 동래구 온천천로471번가길 38",
+     "lat": 35.1923135,
+     "lng": 129.1029306,
+     "link": "https://maps.google.com/?cid=11190165100086297281&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 42,
+     "name": "다대드라 동래 안락점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 4,
+     "address": "부산광역시 동래구 충렬대로 420",
+     "lat": 35.1963518,
+     "lng": 129.1039254,
+     "link": "https://maps.google.com/?cid=7165494329780143143&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 43,
+     "name": "텐퍼센트커피 동래명륜점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 4,
+     "address": "부산광역시 동래구 명륜로187번길 4",
+     "lat": 35.2105582,
+     "lng": 129.0822905,
+     "link": "https://maps.google.com/?cid=2072330308026960738&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 44,
      "name": "쿠루미과자점",
      "cat": "카페",
      "rating": 4.4,
@@ -134,7 +497,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14387000533853928392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 45,
+     "name": "파나카F",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 176,
+     "address": "부산광역시 동래구 온천동 금정마을로 54",
+     "lat": 35.2121673,
+     "lng": 129.0627797,
+     "link": "https://maps.google.com/?cid=916770542741583832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 46,
      "name": "코모도테이블",
      "cat": "카페",
      "rating": 4.4,
@@ -145,7 +519,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10487705222629377633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 47,
      "name": "thecafe 그린내",
      "cat": "카페",
      "rating": 4.4,
@@ -156,7 +530,51 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=925178315254918051&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 48,
+     "name": "빽다방베이커리부산미남역점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 32,
+     "address": "부산광역시 동래구 우장춘로 7 보민빌딩 1층, 2층",
+     "lat": 35.2087406,
+     "lng": 129.069597,
+     "link": "https://maps.google.com/?cid=1085987014457710529&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
+     "name": "올어바웃커피바",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 19,
+     "address": "부산광역시 동래구 온천장로 108-6 1층 올어바웃커피바",
+     "lat": 35.2201662,
+     "lng": 129.0846827,
+     "link": "https://maps.google.com/?cid=1850846420584591766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 50,
+     "name": "흐를류 온천천카페거리",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 12,
+     "address": "부산광역시 동래구 온천천로431번길 4-9",
+     "lat": 35.1921098,
+     "lng": 129.1007255,
+     "link": "https://maps.google.com/?cid=156020908153227647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 51,
+     "name": "르쎄",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 352,
+     "address": "부산광역시 동래구 온천천로 467-1",
+     "lat": 35.1913793,
+     "lng": 129.1041676,
+     "link": "https://maps.google.com/?cid=16763403650953747198&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 52,
      "name": "경성코페",
      "cat": "카페",
      "rating": 4.3,
@@ -167,7 +585,51 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18295043275317646015&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 53,
+     "name": "빌리지40",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 39,
+     "address": "부산광역시 동래구 금정마을로 40",
+     "lat": 35.2125472,
+     "lng": 129.0611487,
+     "link": "https://maps.google.com/?cid=17933074840737314614&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 54,
+     "name": "Coffee Ora",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 25,
+     "address": "부산광역시 동래구 온천제1동 192-14",
+     "lat": 35.2171559,
+     "lng": 129.0787943,
+     "link": "https://maps.google.com/?cid=2708921862177107625&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 55,
+     "name": "오토카페 부산동래점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 6,
+     "address": "부산광역시 동래구 명륜동 충렬대로181번길 62",
+     "lat": 35.2064746,
+     "lng": 129.0800935,
+     "link": "https://maps.google.com/?cid=17314249740417272128&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 56,
+     "name": "스타벅스 동래미남DT점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 681,
+     "address": "부산광역시 동래구 충렬대로 101",
+     "lat": 35.2072099,
+     "lng": 129.0719754,
+     "link": "https://maps.google.com/?cid=14676497385676668909&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 57,
      "name": "멜버른",
      "cat": "카페",
      "rating": 4.2,
@@ -178,7 +640,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=227545112353555030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 58,
+     "name": "밀한줌 온천천점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 149,
+     "address": "부산광역시 동래구 온천천로471번길 7 1층 104 호",
+     "lat": 35.1915109,
+     "lng": 129.1045606,
+     "link": "https://maps.google.com/?cid=10397723444046441856&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 59,
      "name": "이지요",
      "cat": "카페",
      "rating": 4.2,
@@ -189,7 +662,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17487438544556762864&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 60,
      "name": "빠리쟝베이커리",
      "cat": "카페",
      "rating": 4.2,
@@ -200,7 +673,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8105564483319461724&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 61,
      "name": "시그니처 아덴블랑제리 안락점",
      "cat": "카페",
      "rating": 4.2,
@@ -211,7 +684,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11769440584563671365&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 62,
+     "name": "파스쿠찌 온천장점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 83,
+     "address": "부산광역시 동래구 온천장로 89 (온천동) 파스쿠찌",
+     "lat": 35.2192453,
+     "lng": 129.0827728,
+     "link": "https://maps.google.com/?cid=6222098111489216194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 63,
      "name": "로띠포레스트 ROTTI FOR:REST",
      "cat": "카페",
      "rating": 4.2,
@@ -222,7 +706,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9447725385366639678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 64,
+     "name": "메가커피 명장점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 13,
+     "address": "부산광역시 동래구 명장로48번길 14",
+     "lat": 35.2041794,
+     "lng": 129.1060921,
+     "link": "https://maps.google.com/?cid=16504216513006171313&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
      "name": "스타벅스 동래역점",
      "cat": "카페",
      "rating": 4.1,
@@ -233,7 +728,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=729417106170582396&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 66,
      "name": "C27",
      "cat": "카페",
      "rating": 4.1,
@@ -244,7 +739,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11804855895699165292&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 67,
      "name": "카페유니",
      "cat": "카페",
      "rating": 4.1,
@@ -255,7 +750,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10816780739163794355&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 68,
+     "name": "하삼동커피 동래수안점",
+     "cat": "카페",
+     "rating": 4.1,
+     "reviews": 12,
+     "address": "부산광역시 동래구 수안동 충렬대로 239",
+     "lat": 35.2016491,
+     "lng": 129.0856415,
+     "link": "https://maps.google.com/?cid=13117733007183616488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
+     "name": "브로쓰마카롱",
+     "cat": "카페",
+     "rating": 4.0,
+     "reviews": 2,
+     "address": "부산광역시 동래구 충렬대로237번길 122 1층",
+     "lat": 35.2067197,
+     "lng": 129.0833895,
+     "link": "https://maps.google.com/?cid=14413624002660770846&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 70,
      "name": "투썸플레이스 동래역점",
      "cat": "카페",
      "rating": 3.9,
@@ -270,9 +787,9 @@ window.FOODMAP_CAFE30 = {
   "부산 해운대구": {
    "name": "부산 해운대구",
    "short": "해운대구",
-   "title": "해운대구 평점 높은 카페 TOP 30",
-   "subtitle": "부산 해운대구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
-   "minReviews": 20,
+   "title": "해운대구 평점 높은 카페 TOP 70",
+   "subtitle": "부산 해운대구 · Google 지도 평점 높은 순 (카페 · 리뷰 10건 이상, 동점이면 리뷰 많은 순)",
+   "minReviews": 10,
    "places": [
     {
      "rank": 1,
@@ -342,6 +859,17 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 7,
+     "name": "은쏨",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 40,
+     "address": "부산광역시 해운대구 우동1로38번길 2 1층 일부호(계단쪽)",
+     "lat": 35.1647378,
+     "lng": 129.1573797,
+     "link": "https://maps.google.com/?cid=4625979328942270291&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 8,
      "name": "Hirr Coffee",
      "cat": "카페",
      "rating": 5.0,
@@ -352,7 +880,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11588922675330285795&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 8,
+     "rank": 9,
+     "name": "트루먼커피 로스터리",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 15,
+     "address": "부산광역시 해운대구 우제1동 마린시티2로 33",
+     "lat": 35.1562552,
+     "lng": 129.1439991,
+     "link": "https://maps.google.com/?cid=11059993047568558786&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 10,
+     "name": "오설록 티하우스 해운대",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 1031,
+     "address": "부산광역시 해운대구 구남로 36-1 1F-2F",
+     "lat": 35.16093,
+     "lng": 129.1608786,
+     "link": "https://maps.google.com/?cid=9148270341862508357&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
      "name": "루시앙 베이커리 해운대구청점",
      "cat": "카페",
      "rating": 4.9,
@@ -363,7 +913,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9083617940398411752&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 9,
+     "rank": 12,
      "name": "카페 그린리본",
      "cat": "카페",
      "rating": 4.9,
@@ -374,7 +924,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3908862436955917283&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 10,
+     "rank": 13,
      "name": "캐버린하우스",
      "cat": "카페",
      "rating": 4.9,
@@ -385,7 +935,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18139095542828638156&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 14,
+     "name": "Oh!Crepe coffee",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 434,
+     "address": "부산광역시 해운대구 구남로 21 301동 112호",
+     "lat": 35.1628177,
+     "lng": 129.1609018,
+     "link": "https://maps.google.com/?cid=1701183800226964404&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 15,
      "name": "로우앤스윗 베이커리",
      "cat": "카페",
      "rating": 4.9,
@@ -396,7 +957,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14035574344195203147&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 16,
      "name": "타이드",
      "cat": "카페",
      "rating": 4.9,
@@ -407,7 +968,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18180939527710388286&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 17,
      "name": "바다당 해운대 청사포역",
      "cat": "카페",
      "rating": 4.9,
@@ -418,7 +979,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18402069315819536979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 18,
      "name": "청사포바다라면카페",
      "cat": "카페",
      "rating": 4.9,
@@ -429,7 +990,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=526113373270088756&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 19,
+     "name": "마더린러 베이글 해운대점",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 95,
+     "address": "부산광역시 해운대구 우동1로20번길 7 1층",
+     "lat": 35.1639038,
+     "lng": 129.1571119,
+     "link": "https://maps.google.com/?cid=6682926530710679445&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 20,
      "name": "오이라",
      "cat": "카페",
      "rating": 4.9,
@@ -440,7 +1012,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12439774664958359274&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 21,
      "name": "키친테라스 브런치카페",
      "cat": "카페",
      "rating": 4.9,
@@ -451,7 +1023,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=15017583915087657993&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 22,
+     "name": "백년된 한옥카페",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 36,
+     "address": "부산광역시 해운대구 청사포로58번길 123",
+     "lat": 35.1607641,
+     "lng": 129.1913173,
+     "link": "https://maps.google.com/?cid=13242029493138167407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 23,
      "name": "Small Good Coffee Marine City",
      "cat": "카페",
      "rating": 4.9,
@@ -462,7 +1045,73 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7036229815867654671&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 24,
+     "name": "오버띵크커피바",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 15,
+     "address": "부산광역시 해운대구 대천로42번길 10",
+     "lat": 35.1706357,
+     "lng": 129.1703027,
+     "link": "https://maps.google.com/?cid=15237031866638439091&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
+     "name": "신세계백화점 센텀시티점 태양커피",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 12,
+     "address": "부산광역시 해운대구 센텀4로 15 길",
+     "lat": 35.1700157,
+     "lng": 129.1285211,
+     "link": "https://maps.google.com/?cid=1809918787661015856&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "oels espresso bar",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 109,
+     "address": "부산광역시 해운대구 달맞이길117번나길 55 A동 101호",
+     "lat": 35.1595858,
+     "lng": 129.1816255,
+     "link": "https://maps.google.com/?cid=17205035408898036409&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "버니빈 카페",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 74,
+     "address": "부산광역시 해운대구 해운대로 1240-1",
+     "lat": 35.195559,
+     "lng": 129.2057538,
+     "link": "https://maps.google.com/?cid=11946273022988834341&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "메이로즈마카롱",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 16,
+     "address": "부산광역시 해운대구 우동1로38번가길 19",
+     "lat": 35.1648546,
+     "lng": 129.1585454,
+     "link": "https://maps.google.com/?cid=10238655868445859160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "해운대 안집",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 12,
+     "address": "부산광역시 해운대구 중동2로10번길 32-16",
+     "lat": 35.1634358,
+     "lng": 129.1667413,
+     "link": "https://maps.google.com/?cid=13891957016447144773&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
      "name": "수월경화",
      "cat": "카페",
      "rating": 4.7,
@@ -473,7 +1122,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4694304110580595349&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 31,
      "name": "리베르타 청사포점",
      "cat": "카페",
      "rating": 4.7,
@@ -484,7 +1133,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=1514077191389613880&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 32,
      "name": "듀플릿 해운대 해리단길",
      "cat": "카페",
      "rating": 4.7,
@@ -495,7 +1144,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17084531617120825190&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 33,
+     "name": "루프탑키키",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 82,
+     "address": "부산광역시 해운대구 달맞이길50번길 16 2층",
+     "lat": 35.1606137,
+     "lng": 129.1705493,
+     "link": "https://maps.google.com/?cid=12631590941828106104&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 34,
      "name": "고재 해운대 해리단길",
      "cat": "카페",
      "rating": 4.7,
@@ -506,7 +1166,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7516090297192716755&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 35,
+     "name": "마리봉",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 57,
+     "address": "부산광역시 해운대구 마린시티1로 91",
+     "lat": 35.1548667,
+     "lng": 129.1446528,
+     "link": "https://maps.google.com/?cid=5620622872789131285&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 36,
      "name": "더소가 해운대",
      "cat": "카페",
      "rating": 4.7,
@@ -517,7 +1188,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9130338575684342626&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 37,
      "name": "모모스커피 마린시티점",
      "cat": "카페",
      "rating": 4.6,
@@ -528,7 +1199,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3985984005231788003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 24,
+     "rank": 38,
      "name": "오션브리즈",
      "cat": "카페",
      "rating": 4.6,
@@ -539,7 +1210,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16680906634835452174&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 25,
+     "rank": 39,
      "name": "On The Hill Cafe, Haeundae 온더힐",
      "cat": "카페",
      "rating": 4.6,
@@ -550,7 +1221,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10541903310402073983&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 26,
+     "rank": 40,
      "name": "노부스테라",
      "cat": "카페",
      "rating": 4.6,
@@ -561,7 +1232,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17566787137429323627&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 27,
+     "rank": 41,
+     "name": "The Rest Marine",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 38,
+     "address": "부산광역시 해운대구 송정해변로 11-14",
+     "lat": 35.1793231,
+     "lng": 129.2051049,
+     "link": "https://maps.google.com/?cid=10948988987784568811&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 42,
+     "name": "노스커피 리마스터 센텀시티점",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 17,
+     "address": "부산광역시 해운대구 센텀2로 20",
+     "lat": 35.1673702,
+     "lng": 129.1321008,
+     "link": "https://maps.google.com/?cid=3127169851605771077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 43,
      "name": "올드머그",
      "cat": "카페",
      "rating": 4.5,
@@ -572,7 +1265,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16340661783726643687&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 28,
+     "rank": 44,
      "name": "AND COFFEE",
      "cat": "카페",
      "rating": 4.5,
@@ -583,7 +1276,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8834264636287530249&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 29,
+     "rank": 45,
      "name": "룩앳더바리스타 송정점",
      "cat": "카페",
      "rating": 4.5,
@@ -594,7 +1287,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8438189122183922830&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 30,
+     "rank": 46,
      "name": "브알라 Cafe 부산 해운대 마린시티",
      "cat": "카페",
      "rating": 4.5,
@@ -603,15 +1296,279 @@ window.FOODMAP_CAFE30 = {
      "lat": 35.1539441,
      "lng": 129.14559,
      "link": "https://maps.google.com/?cid=14642995445255817694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 47,
+     "name": "카페리프 송정해수욕장",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 57,
+     "address": "부산광역시 해운대구 송정해변로 30 1 층",
+     "lat": 35.180834,
+     "lng": 129.2029059,
+     "link": "https://maps.google.com/?cid=10788155088548290125&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 48,
+     "name": "프롬티",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 26,
+     "address": "부산광역시 해운대구 중동 좌동순환로8번길 22",
+     "lat": 35.1677594,
+     "lng": 129.168526,
+     "link": "https://maps.google.com/?cid=13306790384871205478&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
+     "name": "초정커피",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 24,
+     "address": "부산광역시 해운대구 재반로11번길 68-5",
+     "lat": 35.1821392,
+     "lng": 129.1246143,
+     "link": "https://maps.google.com/?cid=4571220868782335318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 50,
+     "name": "카멜커피 신세계 센텀시티몰점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 21,
+     "address": "부산광역시 해운대구 센텀4로 15",
+     "lat": 35.1698588,
+     "lng": 129.1282597,
+     "link": "https://maps.google.com/?cid=10911634620754825848&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 51,
+     "name": "커피콩알",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 16,
+     "address": "부산광역시 해운대구 반송동 아랫반송로59번길 57 1층",
+     "lat": 35.2237033,
+     "lng": 129.15241,
+     "link": "https://maps.google.com/?cid=17250999272034520915&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 52,
+     "name": "아미코커피 반여점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 15,
+     "address": "부산광역시 해운대구 선수촌로 73",
+     "lat": 35.2003265,
+     "lng": 129.1190393,
+     "link": "https://maps.google.com/?cid=9184732396532893426&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 53,
+     "name": "비비비당",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 1145,
+     "address": "부산광역시 해운대구 달맞이길 239-16",
+     "lat": 35.1624833,
+     "lng": 129.1850753,
+     "link": "https://maps.google.com/?cid=5554433685586822380&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 54,
+     "name": "자연도소금빵&자연도해",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 651,
+     "address": "부산광역시 해운대구 달맞이길62번길 12-1",
+     "lat": 35.1603382,
+     "lng": 129.1706577,
+     "link": "https://maps.google.com/?cid=18127148190779801209&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 55,
+     "name": "디아트 커피",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 611,
+     "address": "부산광역시 해운대구 청사포로128번길 12",
+     "lat": 35.1607381,
+     "lng": 129.1918892,
+     "link": "https://maps.google.com/?cid=1506184513829649317&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 56,
+     "name": "카페 벨라비",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 224,
+     "address": "부산광역시 해운대구 송정광어골로 25",
+     "lat": 35.1788373,
+     "lng": 129.1979619,
+     "link": "https://maps.google.com/?cid=4086522259310577630&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 57,
+     "name": "까사 부사노 해운대점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 214,
+     "address": "부산광역시 해운대구 구남로 17 1 1F",
+     "lat": 35.1624635,
+     "lng": 129.1601466,
+     "link": "https://maps.google.com/?cid=18312486246467451664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 58,
+     "name": "엔제리너스 해운대마린시티점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 161,
+     "address": "부산광역시 해운대구 마린시티3로 51 201호",
+     "lat": 35.1541923,
+     "lng": 129.1462914,
+     "link": "https://maps.google.com/?cid=1046733511686014358&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 59,
+     "name": "SHINNI COFFEE COMPANY",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 151,
+     "address": "부산광역시 해운대구 구남로 37 1층",
+     "lat": 35.1610329,
+     "lng": 129.1613795,
+     "link": "https://maps.google.com/?cid=6550040564237731934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 60,
+     "name": "Cafe Milieu",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 121,
+     "address": "부산광역시 해운대구 대천로 187 화목타운 분산상가 102호",
+     "lat": 35.1727445,
+     "lng": 129.1787082,
+     "link": "https://maps.google.com/?cid=1793901955831225735&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 61,
+     "name": "해운대달맞이찻집",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 34,
+     "address": "부산광역시 해운대구 달맞이길 193",
+     "lat": 35.1582387,
+     "lng": 129.182406,
+     "link": "https://maps.google.com/?cid=15740373352521942046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 62,
+     "name": "티앤북스",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 18,
+     "address": "부산광역시 해운대구 세실로27번길 21-1 지봉빌딩 3층",
+     "lat": 35.1687996,
+     "lng": 129.1778381,
+     "link": "https://maps.google.com/?cid=16747598177423605949&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 63,
+     "name": "엣지993",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 804,
+     "address": "부산광역시 해운대구 달맞이길62번길 78",
+     "lat": 35.1564176,
+     "lng": 129.1752149,
+     "link": "https://maps.google.com/?cid=6853949512835414041&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 64,
+     "name": "블랙업커피 해운대점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 524,
+     "address": "부산광역시 해운대구 중동2로 16 온천센터 1층",
+     "lat": 35.1633954,
+     "lng": 129.1645474,
+     "link": "https://maps.google.com/?cid=2064055988493237250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
+     "name": "부산당 해운대본점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 104,
+     "address": "부산광역시 해운대구 해운대로570번길 45",
+     "lat": 35.1602188,
+     "lng": 129.1590494,
+     "link": "https://maps.google.com/?cid=2247429384921728596&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 66,
+     "name": "폴바셋 신세계 센텀시티몰점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 73,
+     "address": "부산광역시 해운대구 센텀4로 15 센텀시티몰 지하2층",
+     "lat": 35.1698588,
+     "lng": 129.1282597,
+     "link": "https://maps.google.com/?cid=13316306471886021704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 67,
+     "name": "BLUE GROVE Bakery Cafe",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 37,
+     "address": "부산광역시 해운대구 송정구덕포길",
+     "lat": 35.1717849,
+     "lng": 129.1974645,
+     "link": "https://maps.google.com/?cid=2580225384338434441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 68,
+     "name": "카페스페이스",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 34,
+     "address": "부산광역시 해운대구 해운대로781번길 11 카페스페이스",
+     "lat": 35.1693246,
+     "lng": 129.1739054,
+     "link": "https://maps.google.com/?cid=712982425767521212&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
+     "name": "영커피 본점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 21,
+     "address": "부산광역시 해운대구 재반로165번길 121 1층 영커피",
+     "lat": 35.1912639,
+     "lng": 129.1249915,
+     "link": "https://maps.google.com/?cid=11584533462336082133&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 70,
+     "name": "비커피",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 308,
+     "address": "부산광역시 해운대구 우동1로20번길 27-37",
+     "lat": 35.1647646,
+     "lng": 129.1575814,
+     "link": "https://maps.google.com/?cid=4499108656973215740&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "부산 부산진구": {
    "name": "부산 부산진구",
    "short": "부산진구",
-   "title": "부산진구 평점 높은 카페 TOP 30",
-   "subtitle": "부산 부산진구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
-   "minReviews": 20,
+   "title": "부산진구 평점 높은 카페 TOP 70",
+   "subtitle": "부산 부산진구 · Google 지도 평점 높은 순 (카페 · 리뷰 10건 이상, 동점이면 리뷰 많은 순)",
+   "minReviews": 10,
    "places": [
     {
      "rank": 1,
@@ -670,6 +1627,39 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 6,
+     "name": "베베케이크하우스",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 14,
+     "address": "부산광역시 부산진구 전포동 서전로58번길 93",
+     "lat": 35.153599,
+     "lng": 129.0662726,
+     "link": "https://maps.google.com/?cid=7203206602436312837&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 7,
+     "name": "빵굽소",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 13,
+     "address": "부산광역시 부산진구 서면문화로 25-1",
+     "lat": 35.1593733,
+     "lng": 129.0559291,
+     "link": "https://maps.google.com/?cid=10378642021722526373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 8,
+     "name": "쉽커피 서면",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 12,
+     "address": "부산광역시 부산진구 서면로 22 1 층 102~103호",
+     "lat": 35.152637,
+     "lng": 129.058168,
+     "link": "https://maps.google.com/?cid=9792020326053777061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 9,
      "name": "올드몬트베이글 부산점",
      "cat": "카페",
      "rating": 4.9,
@@ -680,7 +1670,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12464017711924987253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 7,
+     "rank": 10,
+     "name": "오굳띵",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 95,
+     "address": "부산광역시 부산진구 전포대로246번길 14 1층",
+     "lat": 35.1584759,
+     "lng": 129.0663297,
+     "link": "https://maps.google.com/?cid=18134894640660665558&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
      "name": "달달한놀이터 전포점",
      "cat": "카페",
      "rating": 4.9,
@@ -691,7 +1692,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4088502464900339002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 8,
+     "rank": 12,
      "name": "넌슬립",
      "cat": "카페",
      "rating": 4.9,
@@ -702,7 +1703,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3987900813936775668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 9,
+     "rank": 13,
      "name": "피켄드",
      "cat": "카페",
      "rating": 4.9,
@@ -713,7 +1714,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16601262593631371924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 10,
+     "rank": 14,
      "name": "데이오브위크",
      "cat": "카페",
      "rating": 4.9,
@@ -724,7 +1725,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8715062519389151901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 15,
      "name": "베이커스 범내골",
      "cat": "카페",
      "rating": 4.9,
@@ -735,7 +1736,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=305877599211892972&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 16,
+     "name": "이디야 개금역점",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 13,
+     "address": "부산광역시 부산진구 가야대로 450",
+     "lat": 35.1530003,
+     "lng": 129.0208897,
+     "link": "https://maps.google.com/?cid=18353402241178316285&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 17,
+     "name": "연의양과",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 232,
+     "address": "부산광역시 부산진구 동천로 56 1층",
+     "lat": 35.153619,
+     "lng": 129.06273,
+     "link": "https://maps.google.com/?cid=6043234879072783302&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 18,
      "name": "페이버커피",
      "cat": "카페",
      "rating": 4.8,
@@ -746,7 +1769,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6059367364556883533&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 19,
      "name": "히떼로스터리",
      "cat": "카페",
      "rating": 4.8,
@@ -757,7 +1780,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10248197901568735697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 20,
      "name": "Lasoop Rosters&Bakery (라숲)",
      "cat": "카페",
      "rating": 4.8,
@@ -768,7 +1791,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7924208936397827500&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 21,
      "name": "Coffee Nine",
      "cat": "카페",
      "rating": 4.8,
@@ -779,7 +1802,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12065495061118224335&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 22,
+     "name": "카페 데니스",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 40,
+     "address": "부산광역시 부산진구 전포대로306번길 36",
+     "lat": 35.1659713,
+     "lng": 129.0666672,
+     "link": "https://maps.google.com/?cid=18138069792021767736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 23,
      "name": "카페 하마정",
      "cat": "카페",
      "rating": 4.8,
@@ -790,7 +1824,84 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9538610925396632787&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 24,
+     "name": "비망록",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 19,
+     "address": "부산광역시 부산진구 중앙대로680번가길 12-14",
+     "lat": 35.153887,
+     "lng": 129.06157,
+     "link": "https://maps.google.com/?cid=12284270695261827861&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
+     "name": "Cafe Milo 카페마일로 범내골점",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 17,
+     "address": "부산광역시 부산진구 황령대로7번길 37 1층",
+     "lat": 35.1493094,
+     "lng": 129.0599135,
+     "link": "https://maps.google.com/?cid=16031055431175730252&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "올선데이 부암직영점",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 16,
+     "address": "부산광역시 부산진구 당감로 102 1층",
+     "lat": 35.1707041,
+     "lng": 129.0381564,
+     "link": "https://maps.google.com/?cid=9819714649150039160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "타임슬래시",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 15,
+     "address": "부산광역시 부산진구 황령대로64번길 25-1 1층",
+     "lat": 35.1485003,
+     "lng": 129.067241,
+     "link": "https://maps.google.com/?cid=5676089804580897767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "마르지모크",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 12,
+     "address": "부산광역시 부산진구 대학로 84-1",
+     "lat": 35.1483701,
+     "lng": 129.0344671,
+     "link": "https://maps.google.com/?cid=4820924858912964336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "LIGHTCOFFEE",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 11,
+     "address": "부산광역시 부산진구 가야동 635-2",
+     "lat": 35.1512577,
+     "lng": 129.0276865,
+     "link": "https://maps.google.com/?cid=5234290645340429969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "아쿠아카페 봄",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 11,
+     "address": "부산광역시 부산진구 가야공원로52번길 12",
+     "lat": 35.1484064,
+     "lng": 129.0296586,
+     "link": "https://maps.google.com/?cid=12902572706197578574&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 31,
      "name": "브런치카페 라함",
      "cat": "카페",
      "rating": 4.7,
@@ -801,7 +1912,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=1303175292892702598&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 32,
      "name": "퍼프 PUFF 베이커리",
      "cat": "카페",
      "rating": 4.7,
@@ -812,7 +1923,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=327850551260150821&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 33,
      "name": "메르시마담",
      "cat": "카페",
      "rating": 4.7,
@@ -823,7 +1934,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=2968646516362467327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 34,
+     "name": "먼스커피바",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 60,
+     "address": "부산광역시 부산진구 동성로87번길 5",
+     "lat": 35.158185,
+     "lng": 129.0679102,
+     "link": "https://maps.google.com/?cid=698466729599320288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 35,
+     "name": "신스하우스",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 47,
+     "address": "부산광역시 부산진구 새싹로8번길 35-8 1층 신스하우스",
+     "lat": 35.1600148,
+     "lng": 129.0594829,
+     "link": "https://maps.google.com/?cid=6858297937091260577&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 36,
      "name": "샬롯디저트",
      "cat": "카페",
      "rating": 4.7,
@@ -834,7 +1967,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10525474885699740077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 37,
      "name": "몬나니",
      "cat": "카페",
      "rating": 4.7,
@@ -845,7 +1978,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7799864752955708283&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 38,
+     "name": "커피콜121",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 18,
+     "address": "부산광역시 부산진구 백양관문로77번길 41 1층-2층",
+     "lat": 35.1642025,
+     "lng": 129.0277192,
+     "link": "https://maps.google.com/?cid=10291228889531634122&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 39,
      "name": "스트럿커피",
      "cat": "카페",
      "rating": 4.6,
@@ -856,7 +2000,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12522603370018388818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 40,
+     "name": "나이브브류어스",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 145,
+     "address": "부산광역시 부산진구 전포대로186번길 37",
+     "lat": 35.1531466,
+     "lng": 129.0675958,
+     "link": "https://maps.google.com/?cid=13556159486932376984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 41,
      "name": "라푀유크로와상",
      "cat": "카페",
      "rating": 4.6,
@@ -867,7 +2022,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16249551356762730474&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 24,
+     "rank": 42,
+     "name": "커비 커피",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 37,
+     "address": "부산광역시 부산진구 부전로 165 1층",
+     "lat": 35.162884,
+     "lng": 129.0590026,
+     "link": "https://maps.google.com/?cid=762361325213993992&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 43,
+     "name": "Breath coffee",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 15,
+     "address": "부산광역시 부산진구 개금제2동 633-3",
+     "lat": 35.1457109,
+     "lng": 129.019696,
+     "link": "https://maps.google.com/?cid=17596846176183489149&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 44,
      "name": "블랙업커피 서면본점",
      "cat": "카페",
      "rating": 4.5,
@@ -878,7 +2055,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5132975769687778077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 25,
+     "rank": 45,
      "name": "에프엠 커피",
      "cat": "카페",
      "rating": 4.5,
@@ -889,7 +2066,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14193359038957061654&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 26,
+     "rank": 46,
+     "name": "모던테이블",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 284,
+     "address": "부산광역시 부산진구 중앙대로680번길 45-9",
+     "lat": 35.153893,
+     "lng": 129.0616361,
+     "link": "https://maps.google.com/?cid=7863775959726957053&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 47,
      "name": "cafe 브룩스 [BROOKS Bakery & Coffee]",
      "cat": "카페",
      "rating": 4.5,
@@ -900,7 +2088,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17185343496841096912&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 27,
+     "rank": 48,
+     "name": "로띠번신개금점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 84,
+     "address": "부산광역시 부산진구 백양대로320번길 10",
+     "lat": 35.1544904,
+     "lng": 129.0164304,
+     "link": "https://maps.google.com/?cid=12626365557954498147&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
      "name": "리짙커피로스터스",
      "cat": "카페",
      "rating": 4.5,
@@ -911,7 +2110,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=2206778392398690258&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 28,
+     "rank": 50,
      "name": "바이스벌사 로스터리",
      "cat": "카페",
      "rating": 4.5,
@@ -922,7 +2121,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=17817637053363247634&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 29,
+     "rank": 51,
      "name": "콩카페 부산서면점",
      "cat": "카페",
      "rating": 4.5,
@@ -933,7 +2132,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4487557431740710806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 30,
+     "rank": 52,
+     "name": "노아스로스팅 롯데백화점 부산본점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 32,
+     "address": "부산광역시 부산진구 가야대로 7729F",
+     "lat": 35.1566418,
+     "lng": 129.0560026,
+     "link": "https://maps.google.com/?cid=3659355160853175915&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 53,
+     "name": "디저트39 부산시민공원점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 25,
+     "address": "부산광역시 부산진구 새싹로 83-2",
+     "lat": 35.1642518,
+     "lng": 129.0532649,
+     "link": "https://maps.google.com/?cid=6382688857385758726&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 54,
      "name": "해피테라스",
      "cat": "카페",
      "rating": 4.5,
@@ -942,13 +2163,189 @@ window.FOODMAP_CAFE30 = {
      "lat": 35.1560388,
      "lng": 129.0227508,
      "link": "https://maps.google.com/?cid=6338041205499562930&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 55,
+     "name": "몽벨쉘터 전포카페거리점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 14,
+     "address": "부산광역시 부산진구 동성로15번길 18",
+     "lat": 35.1518875,
+     "lng": 129.0675008,
+     "link": "https://maps.google.com/?cid=9069618532447312082&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 56,
+     "name": "카페 제이스페이스",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 10,
+     "address": "부산광역시 부산진구 국악로 22-1",
+     "lat": 35.1722133,
+     "lng": 129.0531735,
+     "link": "https://maps.google.com/?cid=17054470221321351218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 57,
+     "name": "스타벅스 서면중앙대로R점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 682,
+     "address": "부산광역시 부산진구 중앙대로 672 삼정타워 1F,2F",
+     "lat": 35.152789,
+     "lng": 129.0595155,
+     "link": "https://maps.google.com/?cid=13806919344017886855&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 58,
+     "name": "커피스가모 인 서면",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 210,
+     "address": "부산광역시 부산진구 가야대로755번길 23",
+     "lat": 35.1588412,
+     "lng": 129.0540381,
+     "link": "https://maps.google.com/?cid=17640423264439751467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 59,
+     "name": "차마당",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 80,
+     "address": "부산광역시 부산진구 서면문화로 20 2층",
+     "lat": 35.1592588,
+     "lng": 129.056891,
+     "link": "https://maps.google.com/?cid=2649392828436908785&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 60,
+     "name": "당감우체국카페",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 48,
+     "address": "부산광역시 부산진구 당감로10번길 13 1층",
+     "lat": 35.1628648,
+     "lng": 129.0405642,
+     "link": "https://maps.google.com/?cid=11879586755214118862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 61,
+     "name": "히스피커피 개금점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 13,
+     "address": "부산광역시 부산진구 개금동 551-1",
+     "lat": 35.1511864,
+     "lng": 129.0252292,
+     "link": "https://maps.google.com/?cid=15630974758389826230&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 62,
+     "name": "카페 휘고",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 440,
+     "address": "부산광역시 부산진구 성지곡로 36-1",
+     "lat": 35.185552,
+     "lng": 129.0484185,
+     "link": "https://maps.google.com/?cid=5379033098463114238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 63,
+     "name": "도시농가코페 도코",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 437,
+     "address": "부산광역시 부산진구 중앙대로666번길 17",
+     "lat": 35.1523308,
+     "lng": 129.060316,
+     "link": "https://maps.google.com/?cid=17560179341393983508&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 64,
+     "name": "서면 카페 넉아웃 빌리지",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 207,
+     "address": "부산광역시 부산진구 동천로 91-4",
+     "lat": 35.1570261,
+     "lng": 129.0619303,
+     "link": "https://maps.google.com/?cid=14718902020480498765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
+     "name": "스테이트",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 88,
+     "address": "부산광역시 부산진구 동성로71번길 28",
+     "lat": 35.156973,
+     "lng": 129.0667521,
+     "link": "https://maps.google.com/?cid=15566985749617505964&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 66,
+     "name": "반디나무",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 74,
+     "address": "부산광역시 부산진구 범일로192번길 35 1층",
+     "lat": 35.1467391,
+     "lng": 129.061825,
+     "link": "https://maps.google.com/?cid=12693347866352537890&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 67,
+     "name": "카페로프트로프트",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 57,
+     "address": "부산광역시 부산진구 양정동 257-15",
+     "lat": 35.1784894,
+     "lng": 129.0728542,
+     "link": "https://maps.google.com/?cid=1743400952568047904&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 68,
+     "name": "로띠번",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 28,
+     "address": "부산광역시 부산진구 백양대로320번길 10 거림빌딩 1층 로띠번",
+     "lat": 35.1478088,
+     "lng": 129.0236986,
+     "link": "https://maps.google.com/?cid=2499650485914640476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
+     "name": "레이븐커피로스터리",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 27,
+     "address": "부산광역시 부산진구 진연로9번길 39",
+     "lat": 35.1767487,
+     "lng": 129.0729686,
+     "link": "https://maps.google.com/?cid=11297209325017591620&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 70,
+     "name": "하삼동커피",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 17,
+     "address": "부산광역시 부산진구 동천로 91-1",
+     "lat": 35.1475441,
+     "lng": 129.0298668,
+     "link": "https://maps.google.com/?cid=8048614515150092991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "서울 마포구": {
    "name": "서울 마포구",
    "short": "마포구",
-   "title": "마포구 평점 높은 카페 TOP 30",
+   "title": "마포구 평점 높은 카페 TOP 70",
    "subtitle": "서울 마포구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 20,
    "places": [
@@ -1031,6 +2428,39 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 8,
+     "name": "포티윙크스",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 77,
+     "address": "서울특별시 마포구 와우산로29길 26-8 가볼래빌딩 1층",
+     "lat": 37.5553492,
+     "lng": 126.9286615,
+     "link": "https://maps.google.com/?cid=15345106449554076334&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 9,
+     "name": "샌드스톤커피랩",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 37,
+     "address": "서울특별시 마포구 성미산로23안길 21 1 층",
+     "lat": 37.5661111,
+     "lng": 126.9209337,
+     "link": "https://maps.google.com/?cid=3457276584022923441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 10,
+     "name": "환대커피워크",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 36,
+     "address": "서울특별시 마포구 독막로34길 4-4",
+     "lat": 37.5465511,
+     "lng": 126.9399344,
+     "link": "https://maps.google.com/?cid=1357797262665015181&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
      "name": "코리코카페",
      "cat": "카페",
      "rating": 4.9,
@@ -1041,7 +2471,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9734174188391124048&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 9,
+     "rank": 12,
      "name": "치플레",
      "cat": "카페",
      "rating": 4.9,
@@ -1052,7 +2482,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4934416774136521018&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 10,
+     "rank": 13,
+     "name": "수상한베이글",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 715,
+     "address": "서울특별시 마포구 와우산로15길 22",
+     "lat": 37.5496123,
+     "lng": 126.921906,
+     "link": "https://maps.google.com/?cid=6927203375336451106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 14,
      "name": "티노마드",
      "cat": "카페",
      "rating": 4.9,
@@ -1063,7 +2504,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6833845545365371946&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 15,
      "name": "토라비",
      "cat": "카페",
      "rating": 4.9,
@@ -1074,7 +2515,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3483720213125071924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 16,
      "name": "버터앤쉘터 연남점",
      "cat": "카페",
      "rating": 4.9,
@@ -1085,7 +2526,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=162337832056554121&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 17,
      "name": "구우움 베이커리",
      "cat": "카페",
      "rating": 4.9,
@@ -1096,7 +2537,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8201911442516488552&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 18,
+     "name": "저스트단비 크레페",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 181,
+     "address": "서울특별시 마포구 잔다리로6길 30 1층",
+     "lat": 37.5522266,
+     "lng": 126.9208247,
+     "link": "https://maps.google.com/?cid=6285441545948323462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 19,
+     "name": "오베이글 하우스",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 167,
+     "address": "서울특별시 마포구 월드컵로7길 41 오베이글하우스",
+     "lat": 37.552794,
+     "lng": 126.9097688,
+     "link": "https://maps.google.com/?cid=4573828789342599120&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 20,
      "name": "런이트 로스터리 카페",
      "cat": "카페",
      "rating": 4.9,
@@ -1107,7 +2570,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4637137477910706621&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 21,
      "name": "카페 공명 망원책빵",
      "cat": "카페",
      "rating": 4.9,
@@ -1118,7 +2581,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16633764818470124246&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 22,
+     "name": "커피하우스 마이샤",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 104,
+     "address": "서울특별시 마포구 포은로 52 1층",
+     "lat": 37.5520738,
+     "lng": 126.9069495,
+     "link": "https://maps.google.com/?cid=1142858953266964529&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 23,
      "name": "베어스덴베이커리",
      "cat": "카페",
      "rating": 4.9,
@@ -1129,7 +2603,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=15728314771231998232&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 24,
      "name": "이어커피 로스터스",
      "cat": "카페",
      "rating": 4.9,
@@ -1140,7 +2614,40 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4632922258278826112&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 25,
+     "name": "Talk about coffee brewers 토커바웃커피브루어스",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 98,
+     "address": "서울특별시 마포구 동교로 185 2층",
+     "lat": 37.557081,
+     "lng": 126.9218661,
+     "link": "https://maps.google.com/?cid=3369047120989073829&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "오디너리 커피",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 75,
+     "address": "서울특별시 마포구 와우산로29바길 6 2층",
+     "lat": 37.5560806,
+     "lng": 126.9262394,
+     "link": "https://maps.google.com/?cid=4080109955908243767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "버드커피랩",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 63,
+     "address": "서울특별시 마포구 월드컵북로9길 14 101호 버드커피랩",
+     "lat": 37.5589116,
+     "lng": 126.9166026,
+     "link": "https://maps.google.com/?cid=8877700851032135325&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
      "name": "행복커피",
      "cat": "카페",
      "rating": 4.9,
@@ -1151,7 +2658,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3553307202009912300&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 29,
      "name": "모닝캄커피랩 연남점",
      "cat": "카페",
      "rating": 4.9,
@@ -1162,7 +2669,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12104434850637763599&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 30,
+     "name": "포담 티하우스",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 53,
+     "address": "서울특별시 마포구 성미산로 165-6 2층",
+     "lat": 37.5647803,
+     "lng": 126.9247333,
+     "link": "https://maps.google.com/?cid=2662636027506749051&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 31,
      "name": "FB COFFEE ROASTERS",
      "cat": "카페",
      "rating": 4.9,
@@ -1173,7 +2691,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=10666743039145720039&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 32,
+     "name": "Nu Roasting Haus",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 30,
+     "address": "서울특별시 마포구 서교동 375-1",
+     "lat": 37.5546618,
+     "lng": 126.9188503,
+     "link": "https://maps.google.com/?cid=8667946080017055371&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 33,
      "name": "프로토콜 상수점",
      "cat": "카페",
      "rating": 4.9,
@@ -1184,7 +2713,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=2975726217246250314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 34,
      "name": "코페아신드롬 마포점",
      "cat": "카페",
      "rating": 4.9,
@@ -1195,7 +2724,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=15716291066193185557&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 35,
      "name": "아날로그 가든",
      "cat": "카페",
      "rating": 4.8,
@@ -1206,7 +2735,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5223036585832217265&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 24,
+     "rank": 36,
      "name": "Balcony Garden(발코니가든)",
      "cat": "카페",
      "rating": 4.8,
@@ -1217,7 +2746,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9808773914104279670&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 25,
+     "rank": 37,
      "name": "카페 공명 홍대점",
      "cat": "카페",
      "rating": 4.8,
@@ -1228,7 +2757,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11768683905851658528&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 26,
+     "rank": 38,
      "name": "빈브라더스 커피하우스 서울",
      "cat": "카페",
      "rating": 4.8,
@@ -1239,7 +2768,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3193234096741214423&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 27,
+     "rank": 39,
      "name": "블러",
      "cat": "카페",
      "rating": 4.8,
@@ -1250,7 +2779,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6595898450226732684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 28,
+     "rank": 40,
+     "name": "히트커피로스터스 서교",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 183,
+     "address": "서울특별시 마포구 동교로 146",
+     "lat": 37.555216,
+     "lng": 126.918357,
+     "link": "https://maps.google.com/?cid=9021073852824121464&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 41,
      "name": "폴리 합정",
      "cat": "카페",
      "rating": 4.8,
@@ -1261,7 +2801,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3447219141363212271&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 29,
+     "rank": 42,
      "name": "마사비스 카페 연남점",
      "cat": "카페",
      "rating": 4.8,
@@ -1272,7 +2812,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6620038461125252548&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 30,
+     "rank": 43,
+     "name": "도래노트",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 62,
+     "address": "서울특별시 마포구 방울내로 72",
+     "lat": 37.5601034,
+     "lng": 126.9034464,
+     "link": "https://maps.google.com/?cid=3519366433593865605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 44,
      "name": "79 FOUNYARD coffee&bakeshop Hapjeong",
      "cat": "카페",
      "rating": 4.8,
@@ -1281,13 +2832,299 @@ window.FOODMAP_CAFE30 = {
      "lat": 37.5483194,
      "lng": 126.9185177,
      "link": "https://maps.google.com/?cid=3938766822842278455&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 45,
+     "name": "범골커피虎谷咖啡廳",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 26,
+     "address": "서울특별시 마포구 망원동 414-67",
+     "lat": 37.5568156,
+     "lng": 126.9058274,
+     "link": "https://maps.google.com/?cid=13202505711601239838&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 46,
+     "name": "리벌티 망원",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 25,
+     "address": "서울특별시 마포구 망원로7길 65 1층",
+     "lat": 37.560207,
+     "lng": 126.904012,
+     "link": "https://maps.google.com/?cid=12917472605710130311&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 47,
+     "name": "카페 살리다",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 24,
+     "address": "서울특별시 마포구 노고산동 56-42",
+     "lat": 37.5548668,
+     "lng": 126.9329673,
+     "link": "https://maps.google.com/?cid=15835723854143241237&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 48,
+     "name": "콜로라도 프로젝트",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 23,
+     "address": "서울특별시 마포구 대흥로20안길 20 1층",
+     "lat": 37.5496485,
+     "lng": 126.9448938,
+     "link": "https://maps.google.com/?cid=3509461931700783028&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
+     "name": "홉 커피",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 21,
+     "address": "서울특별시 마포구 백범로16길 8-5 1층 HOPcoffee",
+     "lat": 37.5473346,
+     "lng": 126.9419745,
+     "link": "https://maps.google.com/?cid=11916954274057162279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 50,
+     "name": "연남동 브런치 맛집 잼잼",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 509,
+     "address": "서울특별시 마포구 성미산로29길 24",
+     "lat": 37.5650597,
+     "lng": 126.9223926,
+     "link": "https://maps.google.com/?cid=6568848292499483586&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 51,
+     "name": "연남동 벚꽃집",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 448,
+     "address": "서울특별시 마포구 동교로29길 50",
+     "lat": 37.5626398,
+     "lng": 126.9226781,
+     "link": "https://maps.google.com/?cid=17137184414526054818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 52,
+     "name": "연남동 히포 브런치하우스",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 402,
+     "address": "서울특별시 마포구 성미산로17길 85 1층",
+     "lat": 37.565171,
+     "lng": 126.9171708,
+     "link": "https://maps.google.com/?cid=6718181266558852220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 53,
+     "name": "터틀힙 연남 turtlehip Yeonnam Dessert Cafe 延南洞甜品咖啡厅 延南洞デザートカフェ",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 254,
+     "address": "서울특별시 마포구 연남동 565-19",
+     "lat": 37.5597604,
+     "lng": 126.9205876,
+     "link": "https://maps.google.com/?cid=527392534348254096&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 54,
+     "name": "데코아발림",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 204,
+     "address": "서울특별시 마포구 독막로15길 13-6",
+     "lat": 37.5484025,
+     "lng": 126.9217779,
+     "link": "https://maps.google.com/?cid=14189883621688348083&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 55,
+     "name": "러빈허 플라워카페",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 183,
+     "address": "서울특별시 마포구 신촌로6길 22",
+     "lat": 37.5563841,
+     "lng": 126.9297812,
+     "link": "https://maps.google.com/?cid=8314311291204114364&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 56,
+     "name": "카페게이트 동교점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 163,
+     "address": "서울특별시 마포구 동교로 203",
+     "lat": 37.5582736,
+     "lng": 126.923047,
+     "link": "https://maps.google.com/?cid=14130990354907754185&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 57,
+     "name": "Cafederabbit",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 155,
+     "address": "서울특별시 마포구 연남동 동교로29길 10",
+     "lat": 37.5611015,
+     "lng": 126.923902,
+     "link": "https://maps.google.com/?cid=9146766969781273797&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 58,
+     "name": "까페빈틈M",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 47,
+     "address": "서울특별시 마포구 망원로7길 3-6",
+     "lat": 37.5577065,
+     "lng": 126.9052777,
+     "link": "https://maps.google.com/?cid=13230220823036845898&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 59,
+     "name": "카우프 로스터스",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 45,
+     "address": "서울특별시 마포구 백범로 36-1",
+     "lat": 37.5514983,
+     "lng": 126.9371178,
+     "link": "https://maps.google.com/?cid=15336272164131910212&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 60,
+     "name": "작업실01",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 25,
+     "address": "서울특별시 마포구 홍익로2길 27-17",
+     "lat": 37.555553,
+     "lng": 126.9242844,
+     "link": "https://maps.google.com/?cid=1381898260427681080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 61,
+     "name": "스트로베리32 연남본점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 20,
+     "address": "서울특별시 마포구 연남로5길 8 스트로베리 1층 32",
+     "lat": 37.5621865,
+     "lng": 126.9213387,
+     "link": "https://maps.google.com/?cid=1641492994948512701&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 62,
+     "name": "블루보틀 홍대 카페",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 308,
+     "address": "서울특별시 마포구 양화로 130",
+     "lat": 37.5545544,
+     "lng": 126.921231,
+     "link": "https://maps.google.com/?cid=14376782763335584118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 63,
+     "name": "블랑제리코팡",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 259,
+     "address": "서울특별시 마포구 희우정로 115",
+     "lat": 37.5548704,
+     "lng": 126.9004735,
+     "link": "https://maps.google.com/?cid=16881168140250091924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 64,
+     "name": "카페 공명 연남점",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 227,
+     "address": "서울특별시 마포구 연희로 11 1 층",
+     "lat": 37.5599071,
+     "lng": 126.9262452,
+     "link": "https://maps.google.com/?cid=13528360569015583986&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
+     "name": "공미학 마포홍대점",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 190,
+     "address": "서울특별시 마포구 양화로 162",
+     "lat": 37.5563994,
+     "lng": 126.9238793,
+     "link": "https://maps.google.com/?cid=16767455229752318876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 66,
+     "name": "푸글렌서울",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 140,
+     "address": "서울특별시 마포구 와우산로 43",
+     "lat": 37.5483964,
+     "lng": 126.9228213,
+     "link": "https://maps.google.com/?cid=8724275097403547721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 67,
+     "name": "버터베이커리",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 125,
+     "address": "서울특별시 마포구 동교로 226",
+     "lat": 37.5599952,
+     "lng": 126.9240035,
+     "link": "https://maps.google.com/?cid=13297391609041613046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 68,
+     "name": "후엘고",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 112,
+     "address": "서울특별시 마포구 마포대로11길 118 1층후엘고",
+     "lat": 37.5489972,
+     "lng": 126.9477832,
+     "link": "https://maps.google.com/?cid=18192819138754492705&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
+     "name": "타이프 한강점",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 92,
+     "address": "서울특별시 마포구 토정로 128",
+     "lat": 37.5448952,
+     "lng": 126.9253375,
+     "link": "https://maps.google.com/?cid=2407699861582035027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 70,
+     "name": "한강 에스프레소",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 82,
+     "address": "서울특별시 마포구 희우정로 97",
+     "lat": 37.5539067,
+     "lng": 126.9018517,
+     "link": "https://maps.google.com/?cid=1485898571525762050&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "대구 수성구": {
    "name": "대구 수성구",
    "short": "수성구",
-   "title": "수성구 평점 높은 카페 TOP 30",
+   "title": "수성구 평점 높은 카페 TOP 70",
    "subtitle": "대구 수성구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 20,
    "places": [
@@ -1392,6 +3229,17 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 10,
+     "name": "까페페르보이",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 26,
+     "address": "대구광역시 수성구 달구벌대로 3105",
+     "lat": 35.8431124,
+     "lng": 128.696837,
+     "link": "https://maps.google.com/?cid=10042122042383134253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
      "name": "오솔라",
      "cat": "카페",
      "rating": 4.7,
@@ -1402,7 +3250,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12128227824029068475&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 12,
+     "name": "teo,",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 34,
+     "address": "대구광역시 수성구 범어4동 청호로95길 13",
+     "lat": 35.857921,
+     "lng": 128.6436601,
+     "link": "https://maps.google.com/?cid=13601881846478184779&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 13,
      "name": "선향다예관",
      "cat": "카페",
      "rating": 4.7,
@@ -1413,7 +3272,40 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18283662102575780030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 14,
+     "name": "디카프리 커피로스터스",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 28,
+     "address": "대구광역시 수성구 달구벌대로522길 50 1층",
+     "lat": 35.8559274,
+     "lng": 128.6468456,
+     "link": "https://maps.google.com/?cid=9062392793238944614&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 15,
+     "name": "텐퍼센트커피 대구수성1가점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 20,
+     "address": "대구광역시 수성구 수성1가동 수성로75길 16",
+     "lat": 35.8578358,
+     "lng": 128.6137126,
+     "link": "https://maps.google.com/?cid=17101730531278538649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 16,
+     "name": "핸즈커피 대구미술관점",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 178,
+     "address": "대구광역시 수성구 미술관로 40",
+     "lat": 35.8271899,
+     "lng": 128.6752743,
+     "link": "https://maps.google.com/?cid=2184713565901425963&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 17,
      "name": "폴바셋 대구수성못점",
      "cat": "카페",
      "rating": 4.6,
@@ -1424,7 +3316,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8112048215550787609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 18,
      "name": "폴바셋 만촌DT",
      "cat": "카페",
      "rating": 4.6,
@@ -1435,7 +3327,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=15568789794400402312&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 19,
      "name": "나비다드 481-1",
      "cat": "카페",
      "rating": 4.6,
@@ -1446,7 +3338,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5296631478853844792&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 20,
      "name": "브리튼헨지 수성못본점",
      "cat": "카페",
      "rating": 4.6,
@@ -1457,7 +3349,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14779948832430444125&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 21,
      "name": "블루밍커피",
      "cat": "카페",
      "rating": 4.6,
@@ -1468,7 +3360,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14713268283909366011&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 22,
      "name": "데우스 커피",
      "cat": "카페",
      "rating": 4.5,
@@ -1479,7 +3371,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14994226208016391003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 23,
      "name": "라봉봉제과점",
      "cat": "카페",
      "rating": 4.5,
@@ -1490,7 +3382,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6882957371185139870&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 24,
+     "name": "고요의숲",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 122,
+     "address": "대구광역시 수성구 파동 파동로3길 104",
+     "lat": 35.8134783,
+     "lng": 128.6155469,
+     "link": "https://maps.google.com/?cid=8302221090319176219&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
      "name": "다천산방",
      "cat": "카페",
      "rating": 4.5,
@@ -1501,7 +3404,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6070013808559465534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 26,
      "name": "목련양과",
      "cat": "카페",
      "rating": 4.5,
@@ -1512,7 +3415,73 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5141318722649912952&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 27,
+     "name": "이디야커피 대구수성알파시티점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 84,
+     "address": "대구광역시 수성구 시지로 22",
+     "lat": 35.8407277,
+     "lng": 128.692419,
+     "link": "https://maps.google.com/?cid=12519589938450466913&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "사운즈 프리미어",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 70,
+     "address": "대구광역시 수성구 들안로73길 50-10 1층 사운즈프리미어",
+     "lat": 35.864355,
+     "lng": 128.6157323,
+     "link": "https://maps.google.com/?cid=6561863528051610945&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "카페동이 수성1가점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 68,
+     "address": "대구광역시 수성구 수성로69길 65 상가 7동 106호",
+     "lat": 35.8549676,
+     "lng": 128.6096015,
+     "link": "https://maps.google.com/?cid=16835840612565805910&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "위드모데스티",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 58,
+     "address": "대구광역시 수성구 지산동 동대구로14길 41",
+     "lat": 35.8369746,
+     "lng": 128.626427,
+     "link": "https://maps.google.com/?cid=3738848945924461730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 31,
+     "name": "인간미",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 46,
+     "address": "대구광역시 수성구 달구벌대로627길 14-11",
+     "lat": 35.8424836,
+     "lng": 128.7020163,
+     "link": "https://maps.google.com/?cid=8225179743318614830&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 32,
+     "name": "안시 프랑스 카페",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 39,
+     "address": "대구광역시 수성구 만촌3동 달구벌대로522길 32",
+     "lat": 35.856709,
+     "lng": 128.6471456,
+     "link": "https://maps.google.com/?cid=8317526643688689770&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 33,
      "name": "라 파테",
      "cat": "카페",
      "rating": 4.5,
@@ -1523,7 +3492,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3822480987293183494&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 34,
+     "name": "산너머그집 꿀카페",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 28,
+     "address": "대구광역시 수성구 팔현길 128 산너머그집 꿀까페",
+     "lat": 35.8693206,
+     "lng": 128.6666876,
+     "link": "https://maps.google.com/?cid=3873628691561602092&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 35,
      "name": "포브",
      "cat": "카페",
      "rating": 4.5,
@@ -1534,7 +3514,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3409291682315146098&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 36,
      "name": "랩에쏘",
      "cat": "카페",
      "rating": 4.5,
@@ -1545,7 +3525,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5195474477303433670&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 24,
+     "rank": 37,
      "name": "카페포켓",
      "cat": "카페",
      "rating": 4.4,
@@ -1556,7 +3536,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3092133180256720782&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 25,
+     "rank": 38,
      "name": "무화커피",
      "cat": "카페",
      "rating": 4.4,
@@ -1567,7 +3547,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=1743460340413443798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 26,
+     "rank": 39,
      "name": "카페부바스 두산점(본점)",
      "cat": "카페",
      "rating": 4.4,
@@ -1578,7 +3558,62 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=367017567428585897&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 27,
+     "rank": 40,
+     "name": "시레나커피",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 137,
+     "address": "대구광역시 수성구 고산로 104-1 1층 시레나커피",
+     "lat": 35.8398624,
+     "lng": 128.7051717,
+     "link": "https://maps.google.com/?cid=3864927435053602845&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 41,
+     "name": "라우스터프",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 132,
+     "address": "대구광역시 수성구 달구벌대로489길 77 1층",
+     "lat": 35.8597711,
+     "lng": 128.6343071,
+     "link": "https://maps.google.com/?cid=8593580910602375352&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 42,
+     "name": "IWLT",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 131,
+     "address": "대구광역시 수성구 지산1동 1049-10",
+     "lat": 35.8337854,
+     "lng": 128.6245534,
+     "link": "https://maps.google.com/?cid=1280378059152928261&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 43,
+     "name": "네시앙",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 128,
+     "address": "대구광역시 수성구 동대구로 394 네시앙",
+     "lat": 35.8655565,
+     "lng": 128.6275664,
+     "link": "https://maps.google.com/?cid=14757390667734686414&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 44,
+     "name": "카페 벨리시모",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 114,
+     "address": "대구광역시 수성구 상동 413-7",
+     "lat": 35.8296071,
+     "lng": 128.6125888,
+     "link": "https://maps.google.com/?cid=996388168197331075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 45,
      "name": "오크커피",
      "cat": "카페",
      "rating": 4.4,
@@ -1589,7 +3624,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16597398109415351987&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 28,
+     "rank": 46,
      "name": "카페 아이올리",
      "cat": "카페",
      "rating": 4.4,
@@ -1600,7 +3635,40 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=11757523505005764324&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 29,
+     "rank": 47,
+     "name": "데일리 호스 브라운",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 91,
+     "address": "대구광역시 수성구 천을로 191",
+     "lat": 35.8425429,
+     "lng": 128.7114366,
+     "link": "https://maps.google.com/?cid=579888165221085140&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 48,
+     "name": "켑트 베이커스",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 80,
+     "address": "대구광역시 수성구 달구벌대로650길 15",
+     "lat": 35.836906,
+     "lng": 128.7106626,
+     "link": "https://maps.google.com/?cid=721945617586445663&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
+     "name": "올브",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 63,
+     "address": "대구광역시 수성구 상동 상화로 49",
+     "lat": 35.8349778,
+     "lng": 128.6124835,
+     "link": "https://maps.google.com/?cid=9003176383474724981&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 50,
      "name": "디저트39 대구수성못점",
      "cat": "카페",
      "rating": 4.4,
@@ -1611,7 +3679,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8901270394530148499&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 30,
+     "rank": 51,
      "name": "온리두 커피",
      "cat": "카페",
      "rating": 4.4,
@@ -1620,15 +3688,224 @@ window.FOODMAP_CAFE30 = {
      "lat": 35.8440882,
      "lng": 128.638224,
      "link": "https://maps.google.com/?cid=4335260177872979695&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 52,
+     "name": "플라네",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 35,
+     "address": "대구광역시 수성구 진밭길 54 플라네 Flaner 카페 1층, 2층",
+     "lat": 35.8163978,
+     "lng": 128.6544152,
+     "link": "https://maps.google.com/?cid=16265641063118078137&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 53,
+     "name": "오마모리 수성",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 34,
+     "address": "대구광역시 수성구 들안로 27 1층",
+     "lat": 35.8323444,
+     "lng": 128.6164882,
+     "link": "https://maps.google.com/?cid=3761295055434402691&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 54,
+     "name": "말카커피",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 33,
+     "address": "대구광역시 수성구 지범로46길 19",
+     "lat": 35.8159913,
+     "lng": 128.6434439,
+     "link": "https://maps.google.com/?cid=7346310556458438887&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 55,
+     "name": "카페파잠리",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 25,
+     "address": "대구광역시 수성구 파동로48길 11",
+     "lat": 35.8242269,
+     "lng": 128.6112402,
+     "link": "https://maps.google.com/?cid=10751521070231896732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 56,
+     "name": "읍천리 카페 시지점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 24,
+     "address": "대구광역시 수성구 시지동 587-2",
+     "lat": 35.8398654,
+     "lng": 128.6931566,
+     "link": "https://maps.google.com/?cid=1035501005574526711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 57,
+     "name": "사운즈커피미니 수성구청점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 20,
+     "address": "대구광역시 수성구 범어4동 달구벌대로492길 47-4",
+     "lat": 35.8574859,
+     "lng": 128.6355,
+     "link": "https://maps.google.com/?cid=15016994535338018126&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 58,
+     "name": "룰리커피 고모점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 1002,
+     "address": "대구광역시 수성구 고모로 188",
+     "lat": 35.8566019,
+     "lng": 128.6797652,
+     "link": "https://maps.google.com/?cid=2093557188326113043&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 59,
+     "name": "커피맛을조금아는남자 본점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 747,
+     "address": "대구광역시 수성구 수성4가동 범어천로 153",
+     "lat": 35.8606229,
+     "lng": 128.6221608,
+     "link": "https://maps.google.com/?cid=5952476982090597924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 60,
+     "name": "삼송1957",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 317,
+     "address": "대구광역시 수성구 수성못2길 26",
+     "lat": 35.8253098,
+     "lng": 128.6241103,
+     "link": "https://maps.google.com/?cid=3628147184709092767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 61,
+     "name": "아눅베이커스",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 180,
+     "address": "대구광역시 수성구 범어1동 동대구로58길",
+     "lat": 35.8563125,
+     "lng": 128.6267338,
+     "link": "https://maps.google.com/?cid=1565735459148582635&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 62,
+     "name": "우니카트",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 177,
+     "address": "대구광역시 수성구 수성4가동 범어천로 151-4",
+     "lat": 35.8604985,
+     "lng": 128.6219915,
+     "link": "https://maps.google.com/?cid=18103474373784578473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 63,
+     "name": "투썸플레이스 대구범물점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 162,
+     "address": "대구광역시 수성구 범물2동 지범로52길 61",
+     "lat": 35.8138174,
+     "lng": 128.6449131,
+     "link": "https://maps.google.com/?cid=3790368865156911980&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 64,
+     "name": "PACEPOPO",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 101,
+     "address": "대구광역시 수성구 시지동 196-2",
+     "lat": 35.843483,
+     "lng": 128.6877872,
+     "link": "https://maps.google.com/?cid=446665572029011323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
+     "name": "카페다이브",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 74,
+     "address": "대구광역시 수성구 청수로40길 48 1층, 2층",
+     "lat": 35.8374273,
+     "lng": 128.6298692,
+     "link": "https://maps.google.com/?cid=8894861910786592341&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 66,
+     "name": "제이콥아츠",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 66,
+     "address": "대구광역시 수성구 상가 범어천로 90 카페",
+     "lat": 35.8560622,
+     "lng": 128.6224985,
+     "link": "https://maps.google.com/?cid=1108835977413539796&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 67,
+     "name": "하이나우",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 62,
+     "address": "대구광역시 수성구 진밭길 411-12",
+     "lat": 35.7988474,
+     "lng": 128.6727274,
+     "link": "https://maps.google.com/?cid=4652075970698155587&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 68,
+     "name": "굴리아카페 수성못점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 28,
+     "address": "대구광역시 수성구 두산동 171-1",
+     "lat": 35.8313827,
+     "lng": 128.6175373,
+     "link": "https://maps.google.com/?cid=10237833054058891989&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
+     "name": "핸즈커피 수성못점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 794,
+     "address": "대구광역시 수성구 용학로 106-5 1층",
+     "lat": 35.824692,
+     "lng": 128.6205541,
+     "link": "https://maps.google.com/?cid=17111581407274362477&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 70,
+     "name": "스타벅스 대구황금DT점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 506,
+     "address": "대구광역시 수성구 청수로 164",
+     "lat": 35.8390688,
+     "lng": 128.625797,
+     "link": "https://maps.google.com/?cid=9927817769683856576&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "인천 연수구": {
    "name": "인천 연수구",
    "short": "연수구",
-   "title": "연수구 평점 높은 카페 TOP 30",
-   "subtitle": "인천 연수구 · Google 지도 평점 높은 순 (카페 · 리뷰 20건 이상, 동점이면 리뷰 많은 순)",
-   "minReviews": 20,
+   "title": "연수구 평점 높은 카페 TOP 70",
+   "subtitle": "인천 연수구 · Google 지도 평점 높은 순 (카페 · 리뷰 수 제한 없음, 동점이면 리뷰 많은 순)",
+   "minReviews": 0,
    "places": [
     {
      "rank": 1,
@@ -1643,6 +3920,160 @@ window.FOODMAP_CAFE30 = {
     },
     {
      "rank": 2,
+     "name": "브라운폴",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 11,
+     "address": "인천광역시 연수구 벚꽃로 114 1층 109호 브라운폴",
+     "lat": 37.4170853,
+     "lng": 126.678105,
+     "link": "https://maps.google.com/?cid=2117761518488097936&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 3,
+     "name": "카페 세이버리",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 6,
+     "address": "인천광역시 연수구 학나래로29번길 26 1층 102호",
+     "lat": 37.4237042,
+     "lng": 126.6961444,
+     "link": "https://maps.google.com/?cid=323072625295444086&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 4,
+     "name": "티라미숲",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 6,
+     "address": "인천광역시 연수구 청명로 34 1 층",
+     "lat": 37.4181718,
+     "lng": 126.6763991,
+     "link": "https://maps.google.com/?cid=16336707424254201546&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 5,
+     "name": "달마다",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 3,
+     "address": "인천광역시 연수구 함박뫼로12번길 28-7",
+     "lat": 37.4177789,
+     "lng": 126.672851,
+     "link": "https://maps.google.com/?cid=16990051810603349826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 6,
+     "name": "slow espresso bar",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "인천광역시 연수구 송도동 20-20",
+     "lat": 37.3978631,
+     "lng": 126.6496154,
+     "link": "https://maps.google.com/?cid=9667625079734186754&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 7,
+     "name": "발도스커피 송도커낼워크점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "인천광역시 연수구 아트센터대로 131",
+     "lat": 37.3992579,
+     "lng": 126.6372303,
+     "link": "https://maps.google.com/?cid=6604741896644090785&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 8,
+     "name": "시월의오후",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "인천광역시 연수구 아트센터대로168번길 101 랜드마크푸르지오시티 B동 227호",
+     "lat": 37.4050143,
+     "lng": 126.6281043,
+     "link": "https://maps.google.com/?cid=14282911180726073909&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 9,
+     "name": "하우그레잇 디저트카페 위드 마카롱 송도",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 2,
+     "address": "인천광역시 연수구 센트럴로 194, B동 108호",
+     "lat": 37.3946302,
+     "lng": 126.6407177,
+     "link": "https://maps.google.com/?cid=8433945189154974123&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 10,
+     "name": "갤러리카페71",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 능허대로167번길 71",
+     "lat": 37.4204743,
+     "lng": 126.6516294,
+     "link": "https://maps.google.com/?cid=4031843859612369926&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 11,
+     "name": "마음북카페",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 신송로 165-19 대경스위트리아 2층",
+     "lat": 37.3966177,
+     "lng": 126.6471252,
+     "link": "https://maps.google.com/?cid=269508731057068546&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 12,
+     "name": "메가MGC커피 연수구청점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 원인재로 124 한양1차상가 2층 203호",
+     "lat": 37.4096004,
+     "lng": 126.6796874,
+     "link": "https://maps.google.com/?cid=3203637859778247807&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 13,
+     "name": "베이글",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 센트럴로 232 E동 1층 183호~187호 글로벌레인보우유치원 맞은편",
+     "lat": 37.3948805,
+     "lng": 126.6515593,
+     "link": "https://maps.google.com/?cid=13499437706061279298&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 14,
+     "name": "북카페시오리",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 용담로 115 파크타워 401호",
+     "lat": 37.4150724,
+     "lng": 126.677781,
+     "link": "https://maps.google.com/?cid=6366107871906000328&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 15,
+     "name": "웁스어데이지 현대프리미엄아울렛 송도점",
+     "cat": "카페",
+     "rating": 5.0,
+     "reviews": 1,
+     "address": "인천광역시 연수구 송도국제대로 123 3층",
+     "lat": 37.382378,
+     "lng": 126.6585576,
+     "link": "https://maps.google.com/?cid=2262316382847882341&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 16,
      "name": "커피화",
      "cat": "카페",
      "rating": 4.9,
@@ -1653,7 +4084,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4485183318738594375&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 3,
+     "rank": 17,
      "name": "지구본 비건베이커리 송도",
      "cat": "카페",
      "rating": 4.9,
@@ -1664,7 +4095,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12921819410804314892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 4,
+     "rank": 18,
      "name": "커피화 랜드마크시티점",
      "cat": "카페",
      "rating": 4.9,
@@ -1675,7 +4106,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4209697650409603938&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 5,
+     "rank": 19,
+     "name": "Matheson Coffee",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 37,
+     "address": "인천광역시 연수구 송도동 92",
+     "lat": 37.3895371,
+     "lng": 126.6388746,
+     "link": "https://maps.google.com/?cid=4208036284397759345&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 20,
      "name": "코펜하겐 티아틀리에",
      "cat": "카페",
      "rating": 4.9,
@@ -1686,7 +4128,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=18441655671616985806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 6,
+     "rank": 21,
+     "name": "Herge(에르제 송도)",
+     "cat": "카페",
+     "rating": 4.9,
+     "reviews": 11,
+     "address": "인천광역시 연수구 신송로 165-17 120호",
+     "lat": 37.3965217,
+     "lng": 126.6477111,
+     "link": "https://maps.google.com/?cid=16628941193675145783&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 22,
      "name": "스탠다드 스퀘어",
      "cat": "카페",
      "rating": 4.8,
@@ -1697,7 +4150,62 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8525973965700754463&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 7,
+     "rank": 23,
+     "name": "벨유커피",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 14,
+     "address": "인천광역시 연수구 연수동 525 1층",
+     "lat": 37.4243327,
+     "lng": 126.6847662,
+     "link": "https://maps.google.com/?cid=17062649372129915775&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 24,
+     "name": "그로브인송도",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 12,
+     "address": "인천광역시 연수구 인천타워대로 257 A동 108,109호",
+     "lat": 37.393553,
+     "lng": 126.632966,
+     "link": "https://maps.google.com/?cid=4291621361235999087&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
+     "name": "라운지25",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 10,
+     "address": "인천광역시 연수구 센트럴로 232",
+     "lat": 37.3967342,
+     "lng": 126.6376916,
+     "link": "https://maps.google.com/?cid=1603172585067913348&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "요셉의창고",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 9,
+     "address": "인천광역시 연수구 함박뫼로50번길 99 1층 요셉의 창고",
+     "lat": 37.418945,
+     "lng": 126.6782574,
+     "link": "https://maps.google.com/?cid=1263109033030213291&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "SONG °C dessert cafe (송도씨)",
+     "cat": "카페",
+     "rating": 4.8,
+     "reviews": 5,
+     "address": "인천광역시 연수구 송도동 하모니로 158 타임스페이스",
+     "lat": 37.3839876,
+     "lng": 126.6416353,
+     "link": "https://maps.google.com/?cid=9105582166915124908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
      "name": "디벨로핑룸 연수점",
      "cat": "카페",
      "rating": 4.7,
@@ -1708,7 +4216,40 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14102150429095168720&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 8,
+     "rank": 29,
+     "name": "컵피",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 45,
+     "address": "인천광역시 연수구 송도동 과학로28번길 8 1층 143호",
+     "lat": 37.3821904,
+     "lng": 126.6605726,
+     "link": "https://maps.google.com/?cid=12371298139161696885&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "카페 디플라워",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 7,
+     "address": "인천광역시 연수구 선학동 학나래로46번길 19",
+     "lat": 37.4253921,
+     "lng": 126.697764,
+     "link": "https://maps.google.com/?cid=14125529815478692256&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 31,
+     "name": "파란만잔 송도 트리플스트리트점",
+     "cat": "카페",
+     "rating": 4.7,
+     "reviews": 3,
+     "address": "인천광역시 연수구 송도동 과학로16번길 33 2, B동 107호",
+     "lat": 37.3806214,
+     "lng": 126.6602343,
+     "link": "https://maps.google.com/?cid=16605921425632061705&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 32,
      "name": "델핀커피 로스터스",
      "cat": "카페",
      "rating": 4.6,
@@ -1719,7 +4260,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4026841810184483564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 9,
+     "rank": 33,
      "name": "카페드모임",
      "cat": "카페",
      "rating": 4.6,
@@ -1730,7 +4271,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12566129375863969417&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 10,
+     "rank": 34,
+     "name": "송도커피",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 86,
+     "address": "인천광역시 연수구 송도동 컨벤시아대로 60 월드마크푸르지오2단지 1층",
+     "lat": 37.397488,
+     "lng": 126.6506254,
+     "link": "https://maps.google.com/?cid=4096905767406815772&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 35,
      "name": "Cafesomemore",
      "cat": "카페",
      "rating": 4.6,
@@ -1741,7 +4293,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9466652258917466542&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 11,
+     "rank": 36,
+     "name": "엘그레 에스프레소 바",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 12,
+     "address": "인천광역시 연수구 인천타워대로132번길 24 카페",
+     "lat": 37.3856811,
+     "lng": 126.6432445,
+     "link": "https://maps.google.com/?cid=10161318266320538861&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 37,
+     "name": "알라메종",
+     "cat": "카페",
+     "rating": 4.6,
+     "reviews": 5,
+     "address": "인천광역시 연수구 청능대로 210",
+     "lat": 37.4058173,
+     "lng": 126.6830576,
+     "link": "https://maps.google.com/?cid=2602076775366776733&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 38,
      "name": "카페꼼마 송도점",
      "cat": "카페",
      "rating": 4.5,
@@ -1752,7 +4326,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9733767255675578650&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 12,
+     "rank": 39,
+     "name": "린치핀",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 51,
+     "address": "인천광역시 연수구 송도동 과학로28번길 8 트리플타워 EAST 130,131호",
+     "lat": 37.3825548,
+     "lng": 126.6606819,
+     "link": "https://maps.google.com/?cid=1937116579194546896&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 40,
+     "name": "커피코너스톤",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 44,
+     "address": "인천광역시 연수구 먼우금로 19 동남아파트상가 146,147호",
+     "lat": 37.4004225,
+     "lng": 126.6688691,
+     "link": "https://maps.google.com/?cid=2086888766335106649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 41,
      "name": "인천카페 온음",
      "cat": "카페",
      "rating": 4.5,
@@ -1763,7 +4359,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=3018594805935474190&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 13,
+     "rank": 42,
+     "name": "카페, 연두콩",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 6,
+     "address": "인천광역시 연수구 컨벤시아대로42번길 20 302동 116호",
+     "lat": 37.3996467,
+     "lng": 126.6502519,
+     "link": "https://maps.google.com/?cid=3329381785419426899&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 43,
+     "name": "텐퍼센트커피 선학역점",
+     "cat": "카페",
+     "rating": 4.5,
+     "reviews": 2,
+     "address": "인천광역시 연수구 경원대로467번길 10",
+     "lat": 37.4260811,
+     "lng": 126.6980055,
+     "link": "https://maps.google.com/?cid=9024874366348540172&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 44,
      "name": "포레스트아웃팅스 송도점",
      "cat": "카페",
      "rating": 4.4,
@@ -1774,7 +4392,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=16360426142529602978&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 14,
+     "rank": 45,
+     "name": "커피빈 송도트리플스트리트점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 291,
+     "address": "인천광역시 연수구 송도동 과학로16번길 33 4 D동 119호,207호",
+     "lat": 37.3788247,
+     "lng": 126.6618014,
+     "link": "https://maps.google.com/?cid=11997710401872951569&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 46,
+     "name": "폴바셋 송도 트리플스트리트점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 282,
+     "address": "인천광역시 연수구 송도동 과학로16번길 33-3 트리플스트리트 C동 112호",
+     "lat": 37.3799669,
+     "lng": 126.6609347,
+     "link": "https://maps.google.com/?cid=16430080401632386672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 47,
      "name": "브런치빈 송도점",
      "cat": "카페",
      "rating": 4.4,
@@ -1785,7 +4425,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=198153193458758384&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 15,
+     "rank": 48,
+     "name": "할리스 인천대입구역점",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 51,
+     "address": "인천광역시 연수구 인천타워대로 132번길 34 1층 104,105호",
+     "lat": 37.3864411,
+     "lng": 126.6439651,
+     "link": "https://maps.google.com/?cid=13857036741239791216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 49,
      "name": "투썸플레이스인천동춘점",
      "cat": "카페",
      "rating": 4.4,
@@ -1796,7 +4447,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5617980856916304379&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 16,
+     "rank": 50,
+     "name": "셀프이스팀 커피 로스터스",
+     "cat": "카페",
+     "rating": 4.4,
+     "reviews": 36,
+     "address": "인천광역시 연수구 경원대로534번길 15 1층",
+     "lat": 37.4317771,
+     "lng": 126.6995002,
+     "link": "https://maps.google.com/?cid=881416054585158415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 51,
      "name": "메가MGC커피 연수역점",
      "cat": "카페",
      "rating": 4.4,
@@ -1807,7 +4469,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=556745161536689389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 17,
+     "rank": 52,
      "name": "바다쏭",
      "cat": "카페",
      "rating": 4.3,
@@ -1818,7 +4480,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=9102592765452083746&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 18,
+     "rank": 53,
      "name": "샹끄발레르",
      "cat": "카페",
      "rating": 4.3,
@@ -1829,7 +4491,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6814076615154636928&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 19,
+     "rank": 54,
      "name": "기노스코",
      "cat": "카페",
      "rating": 4.3,
@@ -1840,7 +4502,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=15361450095292365955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 20,
+     "rank": 55,
      "name": "크로마이트커피",
      "cat": "카페",
      "rating": 4.3,
@@ -1851,7 +4513,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=13468276922717707939&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 21,
+     "rank": 56,
      "name": "하연재",
      "cat": "카페",
      "rating": 4.3,
@@ -1862,7 +4524,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=7799246847398560621&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 22,
+     "rank": 57,
      "name": "베이커리 율교P3120",
      "cat": "카페",
      "rating": 4.3,
@@ -1873,7 +4535,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5458425239539832447&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 23,
+     "rank": 58,
      "name": "더스탈릿",
      "cat": "카페",
      "rating": 4.3,
@@ -1884,7 +4546,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=12080904012059770556&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 24,
+     "rank": 59,
      "name": "빵쌤 베이커리 카페 송도",
      "cat": "카페",
      "rating": 4.3,
@@ -1895,7 +4557,29 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=14967413590919565516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 25,
+     "rank": 60,
+     "name": "빽다방 인천선학역점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 7,
+     "address": "인천광역시 연수구 학나래로118번길 47 1층",
+     "lat": 37.4261303,
+     "lng": 126.6982268,
+     "link": "https://maps.google.com/?cid=4782242223116104612&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 61,
+     "name": "쉬즈베이글 송도점",
+     "cat": "카페",
+     "rating": 4.3,
+     "reviews": 4,
+     "address": "인천광역시 연수구 아트센터대로168번길 101 B동 쉬즈베이글 랜드마크점",
+     "lat": 37.3996774,
+     "lng": 126.6496433,
+     "link": "https://maps.google.com/?cid=2108750912659958963&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 62,
      "name": "디저트39 송도트리플스트리트점",
      "cat": "카페",
      "rating": 4.2,
@@ -1906,7 +4590,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=1764798668632120497&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 26,
+     "rank": 63,
      "name": "안스베이커리 송도점",
      "cat": "카페",
      "rating": 4.2,
@@ -1917,7 +4601,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=5069942912155259279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 27,
+     "rank": 64,
+     "name": "스타벅스 송도캠퍼스타운역점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 615,
+     "address": "인천광역시 연수구 송도과학로27번길 55",
+     "lat": 37.387407,
+     "lng": 126.663851,
+     "link": "https://maps.google.com/?cid=6921337824989643020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 65,
      "name": "송도아트리움",
      "cat": "카페",
      "rating": 4.2,
@@ -1928,7 +4623,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=6151146038127858195&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 28,
+     "rank": 66,
+     "name": "티티카카",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 105,
+     "address": "인천광역시 연수구 솔밭로70번길 29",
+     "lat": 37.4145878,
+     "lng": 126.6572915,
+     "link": "https://maps.google.com/?cid=14794732179043221785&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 67,
      "name": "봉블레",
      "cat": "카페",
      "rating": 4.2,
@@ -1939,7 +4645,18 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=8475590067791416175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 29,
+     "rank": 68,
+     "name": "윤군커피 옥련점",
+     "cat": "카페",
+     "rating": 4.2,
+     "reviews": 65,
+     "address": "인천광역시 연수구 청량로 217 인하빌딩 1층",
+     "lat": 37.4261461,
+     "lng": 126.6525679,
+     "link": "https://maps.google.com/?cid=5129906721958177995&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 69,
      "name": "스타벅스 송도센트럴파크점",
      "cat": "카페",
      "rating": 4.1,
@@ -1950,7 +4667,7 @@ window.FOODMAP_CAFE30 = {
      "link": "https://maps.google.com/?cid=4526480173917614710&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "rank": 30,
+     "rank": 70,
      "name": "세인트커피1980",
      "cat": "카페",
      "rating": 4.1,
