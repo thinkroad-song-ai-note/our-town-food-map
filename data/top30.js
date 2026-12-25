@@ -1,14 +1,15 @@
-/* 우리 동네 맛집 지도 — 6개 지역 Google 지도 평점순 TOP 30 (2026-12-25 조회)
-   실제 maps places API 응답으로 생성한 data/top30.js. 직접 수정하지 말고 생성 스크립트를 고치세요. */
+/* 나의 맛집 노트 — 6개 지역 Google 지도 평점순 식당(카페 제외) TOP 30 (2026-12-25 조회)
+   실제 maps places API 응답으로 생성한 data/top30.js. 직접 수정하지 말고 생성 스크립트(build_v2.py)를 고치세요. */
 window.FOODMAP_TOP30 = {
  "generatedAt": "2026-12-25",
  "source": "Google 지도",
+ "kind": "restaurant",
  "regions": {
   "부산 동래구": {
    "name": "부산 동래구",
    "short": "동래구",
-   "title": "동래구 평점 높은 맛집 TOP 30",
-   "subtitle": "부산 동래구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "동래구 평점 높은 식당 TOP 30",
+   "subtitle": "부산 동래구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -101,17 +102,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 9,
-     "name": "코르커피",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 135,
-     "address": "부산광역시 동래구 여고로 66 1층",
-     "lat": 35.1960512,
-     "lng": 129.0710839,
-     "link": "https://maps.google.com/?cid=7620828071422201603&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 10,
      "name": "이우철한방누룽지삼계탕",
      "cat": "한식",
      "rating": 4.9,
@@ -122,18 +112,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=12295886115275065451&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 11,
-     "name": "쌀빵맨",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 103,
-     "address": "부산광역시 동래구 사직북로63번길 55 1층",
-     "lat": 35.1979696,
-     "lng": 129.0581734,
-     "link": "https://maps.google.com/?cid=6407612775146657439&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 12,
+     "rank": 10,
      "name": "육밀도",
      "cat": "한식",
      "rating": 4.9,
@@ -144,7 +123,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17485839626068426026&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 13,
+     "rank": 11,
      "name": "조개대교 동래점",
      "cat": "한식",
      "rating": 4.9,
@@ -155,7 +134,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15737178045012016424&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 14,
+     "rank": 12,
      "name": "온천하다",
      "cat": "한식",
      "rating": 4.9,
@@ -166,7 +145,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2459672997401040796&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 13,
      "name": "더바른식당 온천직영점",
      "cat": "한식",
      "rating": 4.9,
@@ -177,7 +156,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=1149234177108807821&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
+     "rank": 14,
      "name": "장수마을돼지국밥 사직점",
      "cat": "한식",
      "rating": 4.9,
@@ -188,7 +167,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9069858740043493735&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 17,
+     "rank": 15,
      "name": "누리마을 감자탕 사직점",
      "cat": "한식",
      "rating": 4.9,
@@ -199,7 +178,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4663696092056031729&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 18,
+     "rank": 16,
      "name": "온천천 산책",
      "cat": "기타",
      "rating": 4.9,
@@ -210,7 +189,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11450835134439576552&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
+     "rank": 17,
      "name": "하이바 동래점",
      "cat": "기타",
      "rating": 4.9,
@@ -221,18 +200,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3595091442199888954&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 20,
-     "name": "레이지모먼트 커피스탠드",
-     "cat": "카페",
-     "rating": 4.8,
-     "reviews": 126,
-     "address": "부산광역시 동래구 온천천로285번길 19 세븐일레븐 건물 2층",
-     "lat": 35.1961567,
-     "lng": 129.0857382,
-     "link": "https://maps.google.com/?cid=4712397615498779646&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 21,
+     "rank": 18,
      "name": "하선옥돼지숯불구이전문점",
      "cat": "한식",
      "rating": 4.8,
@@ -243,7 +211,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9480019046163015937&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 19,
      "name": "키치마루",
      "cat": "일식",
      "rating": 4.8,
@@ -254,7 +222,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16485889906151018847&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 20,
      "name": "달래해장 부산동래점",
      "cat": "한식",
      "rating": 4.8,
@@ -265,7 +233,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11336782471191053835&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
+     "rank": 21,
      "name": "부산참치상회",
      "cat": "일식",
      "rating": 4.8,
@@ -276,7 +244,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8750825556274708097&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 25,
+     "rank": 22,
      "name": "19버거테이블(동래점)",
      "cat": "양식",
      "rating": 4.8,
@@ -287,7 +255,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2001685973648068772&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 26,
+     "rank": 23,
      "name": "샤브애작 온천장점",
      "cat": "한식",
      "rating": 4.8,
@@ -298,7 +266,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8506733544455919512&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 27,
+     "rank": 24,
      "name": "엄용백 돼지구이 동래점",
      "cat": "한식",
      "rating": 4.7,
@@ -309,7 +277,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=12371573194864303749&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
+     "rank": 25,
      "name": "승리의통닭",
      "cat": "한식",
      "rating": 4.7,
@@ -320,18 +288,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=12841997828102376999&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 29,
-     "name": "빌라빌레쿨라",
-     "cat": "카페",
-     "rating": 4.7,
-     "reviews": 50,
-     "address": "부산광역시 동래구 사직동 125-39",
-     "lat": 35.198323,
-     "lng": 129.0696328,
-     "link": "https://maps.google.com/?cid=7611262559512018591&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 30,
+     "rank": 26,
      "name": "이반풀",
      "cat": "양식",
      "rating": 4.7,
@@ -340,14 +297,58 @@ window.FOODMAP_TOP30 = {
      "lat": 35.2004229,
      "lng": 129.0986924,
      "link": "https://maps.google.com/?cid=13276623472930144300&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+    },
+    {
+     "rank": 27,
+     "name": "요코 동래본점",
+     "cat": "일식",
+     "rating": 4.6,
+     "reviews": 233,
+     "address": "부산광역시 동래구 명륜로139번길 17",
+     "lat": 35.2062377,
+     "lng": 129.0810706,
+     "link": "https://maps.google.com/?cid=4140073554716881515&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "먹음직 온천천점",
+     "cat": "한식",
+     "rating": 4.6,
+     "reviews": 153,
+     "address": "부산광역시 동래구 온천천로431번길 4-1",
+     "lat": 35.1921939,
+     "lng": 129.1002806,
+     "link": "https://maps.google.com/?cid=8305522254063026492&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "고혼",
+     "cat": "한식",
+     "rating": 4.6,
+     "reviews": 113,
+     "address": "부산광역시 동래구 반송로 299",
+     "lat": 35.2067735,
+     "lng": 129.1023679,
+     "link": "https://maps.google.com/?cid=13034173313526954318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "돈까스톤짱",
+     "cat": "일식",
+     "rating": 4.6,
+     "reviews": 100,
+     "address": "부산광역시 동래구 온천동 1433-30",
+     "lat": 35.2064253,
+     "lng": 129.0758683,
+     "link": "https://maps.google.com/?cid=6364974622165727630&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "부산 해운대구": {
    "name": "부산 해운대구",
    "short": "해운대구",
-   "title": "해운대구 평점 높은 맛집 TOP 30",
-   "subtitle": "부산 해운대구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "해운대구 평점 높은 식당 TOP 30",
+   "subtitle": "부산 해운대구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -374,17 +375,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 3,
-     "name": "오야츠",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 296,
-     "address": "부산광역시 해운대구 우동 1407",
-     "lat": 35.1566275,
-     "lng": 129.1450724,
-     "link": "https://maps.google.com/?cid=2174566142677777422&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 4,
      "name": "메리윤",
      "cat": "양식",
      "rating": 5.0,
@@ -395,7 +385,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15131425563017345781&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 5,
+     "rank": 4,
      "name": "요미우돈교자 해리단길점",
      "cat": "일식",
      "rating": 5.0,
@@ -406,7 +396,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=1518393420016362001&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 6,
+     "rank": 5,
      "name": "파스타클럽",
      "cat": "양식",
      "rating": 5.0,
@@ -417,7 +407,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=704097936975992122&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 7,
+     "rank": 6,
      "name": "타라코소바",
      "cat": "일식",
      "rating": 5.0,
@@ -428,7 +418,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14875111298739957382&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 8,
+     "rank": 7,
      "name": "364 Grilled Lamb&Hanwoo Dumplings",
      "cat": "중식",
      "rating": 5.0,
@@ -439,18 +429,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11918790933431490001&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 9,
-     "name": "Potion Brunch Cafe & Wine Bistro",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 140,
-     "address": "부산광역시 해운대구 우동1로20번길 7 2층 포션",
-     "lat": 35.1639038,
-     "lng": 129.1571119,
-     "link": "https://maps.google.com/?cid=6503115624593725267&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 10,
+     "rank": 8,
      "name": "이자카야 원",
      "cat": "일식",
      "rating": 5.0,
@@ -461,7 +440,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2312698669209140876&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 11,
+     "rank": 9,
      "name": "대맥 해운대 본점",
      "cat": "한식",
      "rating": 5.0,
@@ -472,18 +451,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9894622028131434212&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 12,
-     "name": "금송덕미 해운대 해리단길점",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 56,
-     "address": "부산광역시 해운대구 우동1로38번가길 19 2층",
-     "lat": 35.1648546,
-     "lng": 129.1585454,
-     "link": "https://maps.google.com/?cid=5810860395648955222&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 13,
+     "rank": 10,
      "name": "강남돼지해운대점",
      "cat": "한식",
      "rating": 5.0,
@@ -494,7 +462,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2671154872170762279&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 14,
+     "rank": 11,
      "name": "조개뷰 해운대본점",
      "cat": "한식",
      "rating": 4.9,
@@ -505,7 +473,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=13670694976097506784&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 12,
      "name": "구남로스",
      "cat": "한식",
      "rating": 4.9,
@@ -516,7 +484,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2675860398727765770&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
+     "rank": 13,
      "name": "해운대 해적쌀롱 횟집",
      "cat": "한식",
      "rating": 4.9,
@@ -527,7 +495,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=12550250417481881758&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 17,
+     "rank": 14,
      "name": "풍천만민물장어 해운대본점",
      "cat": "한식",
      "rating": 4.9,
@@ -538,7 +506,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11069684082202054459&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 18,
+     "rank": 15,
      "name": "해운대 하선집",
      "cat": "한식",
      "rating": 4.9,
@@ -549,18 +517,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11605499535107938986&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
-     "name": "오설록 티하우스 해운대",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 1031,
-     "address": "부산광역시 해운대구 구남로 36-1 1F-2F",
-     "lat": 35.16093,
-     "lng": 129.1608786,
-     "link": "https://maps.google.com/?cid=9148270341862508357&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 20,
+     "rank": 16,
      "name": "쇼미더고기",
      "cat": "한식",
      "rating": 4.9,
@@ -571,7 +528,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14547337407717002511&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 21,
+     "rank": 17,
      "name": "초일육",
      "cat": "한식",
      "rating": 4.9,
@@ -582,7 +539,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8442869165929256142&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 18,
      "name": "정희 해리단길점",
      "cat": "한식",
      "rating": 4.9,
@@ -593,7 +550,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7000292992838117987&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 19,
      "name": "푸라닭 해운대역점",
      "cat": "한식",
      "rating": 4.9,
@@ -604,18 +561,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16298373845587295942&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
-     "name": "루시앙 베이커리 해운대구청점",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 595,
-     "address": "부산광역시 해운대구 중동2로 12-1",
-     "lat": 35.1631358,
-     "lng": 129.1645716,
-     "link": "https://maps.google.com/?cid=9083617940398411752&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 25,
+     "rank": 20,
      "name": "송정돌짬뽕",
      "cat": "중식",
      "rating": 4.9,
@@ -626,7 +572,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4489479297077206467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 26,
+     "rank": 21,
      "name": "파라다이스호텔 부산 라 스칼라",
      "cat": "양식",
      "rating": 4.9,
@@ -637,7 +583,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16311921122839936840&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 27,
+     "rank": 22,
      "name": "부엌간 차이니즈 마린시티점",
      "cat": "중식",
      "rating": 4.9,
@@ -648,18 +594,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=10029867117233323471&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
-     "name": "캐버린하우스",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 449,
-     "address": "부산광역시 해운대구 우동1로38번가길 14-5 1층",
-     "lat": 35.1645337,
-     "lng": 129.1580765,
-     "link": "https://maps.google.com/?cid=18139095542828638156&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 29,
+     "rank": 23,
      "name": "수수하지만 굉장해 해운대점",
      "cat": "일식",
      "rating": 4.9,
@@ -670,23 +605,89 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=18192353161559079042&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 30,
-     "name": "로우앤스윗 베이커리",
-     "cat": "카페",
+     "rank": 24,
+     "name": "스게",
+     "cat": "일식",
      "rating": 4.9,
-     "reviews": 411,
-     "address": "부산광역시 해운대구 우동1로38번가길 1 1층",
-     "lat": 35.1651124,
-     "lng": 129.1580704,
-     "link": "https://maps.google.com/?cid=14035574344195203147&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+     "reviews": 312,
+     "address": "부산광역시 해운대구 대천로 116",
+     "lat": 35.174833,
+     "lng": 129.174868,
+     "link": "https://maps.google.com/?cid=15755231135589565548&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
+     "name": "운단수산",
+     "cat": "한식",
+     "rating": 4.9,
+     "reviews": 238,
+     "address": "부산광역시 해운대구 중동2로 31",
+     "lat": 35.1645735,
+     "lng": 129.1632075,
+     "link": "https://maps.google.com/?cid=11748046996704446001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "남천집 중동점",
+     "cat": "기타",
+     "rating": 4.9,
+     "reviews": 233,
+     "address": "부산광역시 해운대구 중제1동 1376-9",
+     "lat": 35.1637158,
+     "lng": 129.1637941,
+     "link": "https://maps.google.com/?cid=17154537777601471034&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "하숙집 센텀본점",
+     "cat": "한식",
+     "rating": 4.9,
+     "reviews": 230,
+     "address": "부산광역시 해운대구 재송동 1212",
+     "lat": 35.1754921,
+     "lng": 129.1260013,
+     "link": "https://maps.google.com/?cid=5647201706407228998&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "도머",
+     "cat": "기타",
+     "rating": 4.9,
+     "reviews": 195,
+     "address": "부산광역시 해운대구 구남로 11-2",
+     "lat": 35.1628636,
+     "lng": 129.1598419,
+     "link": "https://maps.google.com/?cid=12939994442343964640&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "엘부스 바이 수블",
+     "cat": "양식",
+     "rating": 4.9,
+     "reviews": 193,
+     "address": "부산광역시 해운대구 미포클라우드 3F",
+     "lat": 35.1580356,
+     "lng": 129.17254,
+     "link": "https://maps.google.com/?cid=12473381250202652894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "계영상회 해운대점",
+     "cat": "기타",
+     "rating": 4.9,
+     "reviews": 175,
+     "address": "부산광역시 해운대구 구남로12번길 11 1층",
+     "lat": 35.1622972,
+     "lng": 129.1591292,
+     "link": "https://maps.google.com/?cid=6151074171939535730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "부산 부산진구": {
    "name": "부산 부산진구",
    "short": "부산진구",
-   "title": "부산진구 평점 높은 맛집 TOP 30",
-   "subtitle": "부산 부산진구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "부산진구 평점 높은 식당 TOP 30",
+   "subtitle": "부산 부산진구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -735,17 +736,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 5,
-     "name": "어퍼이스트베이커리",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 571,
-     "address": "부산광역시 부산진구 서전로46번길 62-14 2층",
-     "lat": 35.1550391,
-     "lng": 129.064153,
-     "link": "https://maps.google.com/?cid=17881754744041672482&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 6,
      "name": "길촌숯불갈비 서면 본점",
      "cat": "한식",
      "rating": 5.0,
@@ -756,7 +746,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16230755781812132624&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 7,
+     "rank": 6,
      "name": "자유인",
      "cat": "일식",
      "rating": 5.0,
@@ -767,7 +757,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2321416185076684162&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 8,
+     "rank": 7,
      "name": "헝그리몬스터 부산",
      "cat": "양식",
      "rating": 5.0,
@@ -778,7 +768,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=13446485154811565042&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 9,
+     "rank": 8,
      "name": "복순쪽갈비 서면직영점",
      "cat": "한식",
      "rating": 5.0,
@@ -789,7 +779,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11943663356991449493&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 10,
+     "rank": 9,
      "name": "일류고기 전포본점",
      "cat": "한식",
      "rating": 5.0,
@@ -800,29 +790,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9971629006808609616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 11,
-     "name": "힙피",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 296,
-     "address": "부산광역시 부산진구 동성로25번길 12",
-     "lat": 35.1528064,
-     "lng": 129.0678394,
-     "link": "https://maps.google.com/?cid=10480815574548104347&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 12,
-     "name": "스위디",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 275,
-     "address": "부산광역시 부산진구 전포대로199번길 40-5 2 층",
-     "lat": 35.1545747,
-     "lng": 129.0629433,
-     "link": "https://maps.google.com/?cid=3831379402344816745&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 13,
+     "rank": 10,
      "name": "이태리피자",
      "cat": "양식",
      "rating": 5.0,
@@ -833,7 +801,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=12260935759030961271&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 14,
+     "rank": 11,
      "name": "돈제이",
      "cat": "한식",
      "rating": 5.0,
@@ -844,7 +812,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16572062746898800860&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 12,
      "name": "옛날통닭앤탕 서면점",
      "cat": "한식",
      "rating": 5.0,
@@ -855,7 +823,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=5663026691896209054&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
+     "rank": 13,
      "name": "덕수파스타 전포",
      "cat": "양식",
      "rating": 5.0,
@@ -866,18 +834,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14432338962258865787&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 17,
-     "name": "이지요드누보",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 194,
-     "address": "부산광역시 부산진구 전포동 308 8번지",
-     "lat": 35.1556892,
-     "lng": 129.0662204,
-     "link": "https://maps.google.com/?cid=5746112631033574547&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 18,
+     "rank": 14,
      "name": "고상봉",
      "cat": "한식",
      "rating": 5.0,
@@ -888,7 +845,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8769187674747926892&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
+     "rank": 15,
      "name": "Sura Banjeom",
      "cat": "중식",
      "rating": 5.0,
@@ -899,7 +856,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17129658857681416828&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 20,
+     "rank": 16,
      "name": "용두산숯불쭈꾸미 전포본점",
      "cat": "한식",
      "rating": 5.0,
@@ -910,7 +867,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=1364946505278557845&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 21,
+     "rank": 17,
      "name": "카츠키친 프리미엄 전포 본점",
      "cat": "일식",
      "rating": 5.0,
@@ -921,7 +878,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15580978474720898716&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 18,
      "name": "멘지 부산서면점",
      "cat": "일식",
      "rating": 5.0,
@@ -932,7 +889,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14532114221863296276&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 19,
      "name": "죠죠 서면전포점",
      "cat": "일식",
      "rating": 5.0,
@@ -943,7 +900,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11987138725116001349&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
+     "rank": 20,
      "name": "부싯돌",
      "cat": "한식",
      "rating": 5.0,
@@ -954,7 +911,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17015281678880674204&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 25,
+     "rank": 21,
      "name": "미친막창 부산서면점",
      "cat": "한식",
      "rating": 5.0,
@@ -965,7 +922,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8066800528715061171&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 26,
+     "rank": 22,
      "name": "브라스웨이",
      "cat": "양식",
      "rating": 5.0,
@@ -976,7 +933,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=5098672368159451228&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 27,
+     "rank": 23,
      "name": "연막창서면점",
      "cat": "한식",
      "rating": 5.0,
@@ -987,7 +944,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=349842513190132737&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
+     "rank": 24,
      "name": "야키토리로만전포",
      "cat": "일식",
      "rating": 5.0,
@@ -998,7 +955,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7177813088366716942&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 29,
+     "rank": 25,
      "name": "금나리",
      "cat": "기타",
      "rating": 5.0,
@@ -1009,7 +966,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=200444601501658458&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 30,
+     "rank": 26,
      "name": "설야멱 부산서면",
      "cat": "한식",
      "rating": 4.9,
@@ -1018,14 +975,58 @@ window.FOODMAP_TOP30 = {
      "lat": 35.157959,
      "lng": 129.062781,
      "link": "https://maps.google.com/?cid=13530560405426864635&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+    },
+    {
+     "rank": 27,
+     "name": "올드맨션",
+     "cat": "한식",
+     "rating": 4.9,
+     "reviews": 1565,
+     "address": "부산광역시 부산진구 전포대로209번길 17-6 1층",
+     "lat": 35.1551648,
+     "lng": 129.064489,
+     "link": "https://maps.google.com/?cid=3171132724244278711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "돼지나무 사랑걸렸네 서면 본점",
+     "cat": "한식",
+     "rating": 4.9,
+     "reviews": 784,
+     "address": "부산광역시 부산진구 중앙대로756번길 16",
+     "lat": 35.1592846,
+     "lng": 129.0615195,
+     "link": "https://maps.google.com/?cid=3938406154455764909&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "흑쇠 서면본점",
+     "cat": "한식",
+     "rating": 4.9,
+     "reviews": 778,
+     "address": "부산광역시 부산진구 서전로10번길 32-1",
+     "lat": 35.1566925,
+     "lng": 129.0598289,
+     "link": "https://maps.google.com/?cid=15851309978340759574&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "융캉찌에 서면직영점",
+     "cat": "기타",
+     "rating": 4.9,
+     "reviews": 706,
+     "address": "부산광역시 부산진구 서전로9번길 60",
+     "lat": 35.1601641,
+     "lng": 129.0620329,
+     "link": "https://maps.google.com/?cid=18108419293796521991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "서울 마포구": {
    "name": "서울 마포구",
    "short": "마포구",
-   "title": "마포구 평점 높은 맛집 TOP 30",
-   "subtitle": "서울 마포구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "마포구 평점 높은 식당 TOP 30",
+   "subtitle": "서울 마포구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -1041,17 +1042,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 2,
-     "name": "센트럴사이트 연남점",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 1353,
-     "address": "서울특별시 마포구 연희로 29-1",
-     "lat": 37.5615587,
-     "lng": 126.9268353,
-     "link": "https://maps.google.com/?cid=11390049236941433987&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 3,
      "name": "한공간",
      "cat": "중식",
      "rating": 5.0,
@@ -1062,7 +1052,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=1656884683583274322&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 4,
+     "rank": 3,
      "name": "규도 마포 본점",
      "cat": "일식",
      "rating": 5.0,
@@ -1073,7 +1063,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=10482516000226463551&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 5,
+     "rank": 4,
      "name": "우수 공덕점",
      "cat": "한식",
      "rating": 5.0,
@@ -1084,7 +1074,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9084295072071032959&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 6,
+     "rank": 5,
      "name": "국보감 홍대본점",
      "cat": "한식",
      "rating": 5.0,
@@ -1095,7 +1085,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8960246395291342314&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 7,
+     "rank": 6,
      "name": "형제특수부위 연남점",
      "cat": "한식",
      "rating": 5.0,
@@ -1106,18 +1096,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3662956783621378150&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 8,
-     "name": "플러피베이크샵",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 801,
-     "address": "서울특별시 마포구 백범로31길 8",
-     "lat": 37.5451055,
-     "lng": 126.9497845,
-     "link": "https://maps.google.com/?cid=5305684969067717548&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 9,
+     "rank": 7,
      "name": "헤이죠지",
      "cat": "양식",
      "rating": 5.0,
@@ -1128,7 +1107,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4857651779034018708&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 10,
+     "rank": 8,
      "name": "우주집 홍대본점",
      "cat": "한식",
      "rating": 5.0,
@@ -1139,18 +1118,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4105561473536402623&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 11,
-     "name": "베니케이크",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 663,
-     "address": "서울특별시 마포구 독막로15길 17 1층",
-     "lat": 37.5484909,
-     "lng": 126.9219406,
-     "link": "https://maps.google.com/?cid=4148947985630973129&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 12,
+     "rank": 9,
      "name": "홍대족발",
      "cat": "한식",
      "rating": 5.0,
@@ -1161,7 +1129,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14358993915454493189&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 13,
+     "rank": 10,
      "name": "제일곱창 홍대직영점",
      "cat": "한식",
      "rating": 5.0,
@@ -1172,7 +1140,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14488970560676642538&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 14,
+     "rank": 11,
      "name": "풍년숯불갈비",
      "cat": "한식",
      "rating": 5.0,
@@ -1183,7 +1151,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=10015533746841770077&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 12,
      "name": "수림식당 홍대점",
      "cat": "중식",
      "rating": 5.0,
@@ -1194,18 +1162,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17506463844037675192&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
-     "name": "누크녹",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 468,
-     "address": "서울특별시 마포구 성미산로 190-31",
-     "lat": 37.56253,
-     "lng": 126.9258324,
-     "link": "https://maps.google.com/?cid=4928626750215120278&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 17,
+     "rank": 13,
      "name": "대목 합정점",
      "cat": "한식",
      "rating": 5.0,
@@ -1216,7 +1173,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7211663169424693707&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 18,
+     "rank": 14,
      "name": "죠죠 연남점",
      "cat": "일식",
      "rating": 5.0,
@@ -1227,7 +1184,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3359644928791978717&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
+     "rank": 15,
      "name": "퐁타이",
      "cat": "양식",
      "rating": 5.0,
@@ -1238,7 +1195,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15736843090067658450&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 20,
+     "rank": 16,
      "name": "올데이우동 연남점",
      "cat": "일식",
      "rating": 5.0,
@@ -1249,7 +1206,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11191887947384380470&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 21,
+     "rank": 17,
      "name": "와이스타브 다이어트 공덕본점",
      "cat": "양식",
      "rating": 5.0,
@@ -1260,7 +1217,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11459920123384225355&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 18,
      "name": "연주방어페어",
      "cat": "일식",
      "rating": 5.0,
@@ -1271,7 +1228,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=5103689402874153071&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 19,
      "name": "블루쇼파스타 연남",
      "cat": "양식",
      "rating": 5.0,
@@ -1282,7 +1239,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15677436701434916053&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
+     "rank": 20,
      "name": "레드브릭",
      "cat": "기타",
      "rating": 5.0,
@@ -1293,18 +1250,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16888913757560900287&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 25,
-     "name": "짙은산",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 200,
-     "address": "서울특별시 마포구 성미산로29안길 27",
-     "lat": 37.5655629,
-     "lng": 126.9234971,
-     "link": "https://maps.google.com/?cid=5401342436174903412&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 26,
+     "rank": 21,
      "name": "NOJU",
      "cat": "양식",
      "rating": 5.0,
@@ -1315,7 +1261,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=5704172892742295395&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 27,
+     "rank": 22,
      "name": "이오 한우구이 스키야키 연남점",
      "cat": "일식",
      "rating": 5.0,
@@ -1326,7 +1272,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16213503302392554983&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
+     "rank": 23,
      "name": "루아진",
      "cat": "양식",
      "rating": 5.0,
@@ -1337,7 +1283,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9572921055637816966&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 29,
+     "rank": 24,
      "name": "스시사카바 합정",
      "cat": "일식",
      "rating": 5.0,
@@ -1348,7 +1294,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4699308796135329698&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 30,
+     "rank": 25,
      "name": "호랭이양꼬치 홍대점",
      "cat": "중식",
      "rating": 5.0,
@@ -1357,14 +1303,69 @@ window.FOODMAP_TOP30 = {
      "lat": 37.5531501,
      "lng": 126.9220227,
      "link": "https://maps.google.com/?cid=17329284430376514780&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+    },
+    {
+     "rank": 26,
+     "name": "옥된장 상암점",
+     "cat": "한식",
+     "rating": 5.0,
+     "reviews": 152,
+     "address": "서울특별시 마포구 월드컵북로44길 63",
+     "lat": 37.5772363,
+     "lng": 126.8941367,
+     "link": "https://maps.google.com/?cid=17242106187106047175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "원조감자탕 일미집 홍대점",
+     "cat": "한식",
+     "rating": 5.0,
+     "reviews": 144,
+     "address": "서울특별시 마포구 동교로19길 4 1층",
+     "lat": 37.5555941,
+     "lng": 126.917992,
+     "link": "https://maps.google.com/?cid=3681082965853619709&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "굽네치킨 홍대 레드로드점",
+     "cat": "한식",
+     "rating": 5.0,
+     "reviews": 136,
+     "address": "서울특별시 마포구 잔다리로2길 17 1",
+     "lat": 37.5517246,
+     "lng": 126.9208219,
+     "link": "https://maps.google.com/?cid=6596648882001400707&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "우시장국밥",
+     "cat": "한식",
+     "rating": 5.0,
+     "reviews": 95,
+     "address": "서울특별시 마포구 도화동 203-2 1층",
+     "lat": 37.5391085,
+     "lng": 126.947936,
+     "link": "https://maps.google.com/?cid=7069220579291206798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "요즘",
+     "cat": "기타",
+     "rating": 5.0,
+     "reviews": 90,
+     "address": "서울특별시 마포구 연남동 260-47 3층",
+     "lat": 37.5608001,
+     "lng": 126.924628,
+     "link": "https://maps.google.com/?cid=16942254575158283675&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "대구 수성구": {
    "name": "대구 수성구",
    "short": "수성구",
-   "title": "수성구 평점 높은 맛집 TOP 30",
-   "subtitle": "대구 수성구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "수성구 평점 높은 식당 TOP 30",
+   "subtitle": "대구 수성구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -1380,17 +1381,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 2,
-     "name": "아로케 대구시지점",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 269,
-     "address": "대구광역시 수성구 달구벌대로 3058",
-     "lat": 35.842588,
-     "lng": 128.6916057,
-     "link": "https://maps.google.com/?cid=3314397800730515375&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 3,
      "name": "클랩피자 대구빌리브헤리티지",
      "cat": "양식",
      "rating": 5.0,
@@ -1401,7 +1391,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17448914861569586190&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 4,
+     "rank": 3,
      "name": "장프로 한우갈빗살",
      "cat": "한식",
      "rating": 5.0,
@@ -1412,7 +1402,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=898660929228356146&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 5,
+     "rank": 4,
      "name": "몬도카츠 범어점",
      "cat": "일식",
      "rating": 5.0,
@@ -1423,7 +1413,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=11529020135781880689&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 6,
+     "rank": 5,
      "name": "카오루",
      "cat": "일식",
      "rating": 5.0,
@@ -1434,7 +1424,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7373502926188895228&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 7,
+     "rank": 6,
      "name": "이타국시전골수성점",
      "cat": "한식",
      "rating": 5.0,
@@ -1445,7 +1435,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2186589212671616294&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 8,
+     "rank": 7,
      "name": "반월당부자식당 수성점",
      "cat": "한식",
      "rating": 5.0,
@@ -1456,7 +1446,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=15595915994471745962&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 9,
+     "rank": 8,
      "name": "연막창 대구본점",
      "cat": "한식",
      "rating": 4.9,
@@ -1467,51 +1457,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14445564251379486631&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 10,
-     "name": "메종오브 베이커리",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 328,
-     "address": "대구광역시 수성구 욱수동 263-3",
-     "lat": 35.8335912,
-     "lng": 128.7092555,
-     "link": "https://maps.google.com/?cid=5444416417579640556&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 11,
-     "name": "카페동이시지점",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 290,
-     "address": "대구광역시 수성구 신매동 573 17번지",
-     "lat": 35.8383643,
-     "lng": 128.709971,
-     "link": "https://maps.google.com/?cid=4170203416162124226&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 12,
-     "name": "메종루이 베이커리",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 211,
-     "address": "대구광역시 수성구 587 1",
-     "lat": 35.8395865,
-     "lng": 128.6929296,
-     "link": "https://maps.google.com/?cid=7594173618350880553&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 13,
-     "name": "베이크오이",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 158,
-     "address": "대구광역시 수성구 충의로 24",
-     "lat": 35.8639138,
-     "lng": 128.647056,
-     "link": "https://maps.google.com/?cid=8306236090213320069&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 14,
+     "rank": 9,
      "name": "연막창 황금직영점",
      "cat": "한식",
      "rating": 4.9,
@@ -1522,7 +1468,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=6523475911107679544&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 10,
      "name": "솥토 수성 본점",
      "cat": "일식",
      "rating": 4.9,
@@ -1533,7 +1479,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8381791360703645209&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
+     "rank": 11,
      "name": "와코안",
      "cat": "일식",
      "rating": 4.9,
@@ -1544,7 +1490,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14601386829059986980&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 17,
+     "rank": 12,
      "name": "수성못 닭뱅이",
      "cat": "한식",
      "rating": 4.9,
@@ -1555,7 +1501,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=16959087577288682119&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 18,
+     "rank": 13,
      "name": "골목냉면1966대구",
      "cat": "한식",
      "rating": 4.9,
@@ -1566,7 +1512,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9382173834484662443&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
+     "rank": 14,
      "name": "길천인생면옥 본점",
      "cat": "한식",
      "rating": 4.9,
@@ -1577,7 +1523,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=10722709941817724765&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 20,
+     "rank": 15,
      "name": "손수돈가스",
      "cat": "일식",
      "rating": 4.9,
@@ -1588,7 +1534,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14107680132212752807&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 21,
+     "rank": 16,
      "name": "시골어탕",
      "cat": "한식",
      "rating": 4.9,
@@ -1599,7 +1545,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7830880917236713790&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 17,
      "name": "호감동",
      "cat": "양식",
      "rating": 4.9,
@@ -1610,7 +1556,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17595085660520162954&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 18,
      "name": "앙뜨레누보",
      "cat": "양식",
      "rating": 4.8,
@@ -1621,7 +1567,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3020744256530595804&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
+     "rank": 19,
      "name": "회성각 중동직영점",
      "cat": "중식",
      "rating": 4.8,
@@ -1632,18 +1578,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=13229583728028499627&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 25,
-     "name": "사이커피 수성못",
-     "cat": "카페",
-     "rating": 4.8,
-     "reviews": 72,
-     "address": "대구광역시 수성구 무학로 123",
-     "lat": 35.8304769,
-     "lng": 128.6222082,
-     "link": "https://maps.google.com/?cid=12055268109252711214&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 26,
+     "rank": 20,
      "name": "정술술",
      "cat": "기타",
      "rating": 4.8,
@@ -1654,7 +1589,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=10778506370353589011&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 27,
+     "rank": 21,
      "name": "만계화",
      "cat": "한식",
      "rating": 4.8,
@@ -1665,18 +1600,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9846145356233487588&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
-     "name": "카페동이 1호점",
-     "cat": "카페",
-     "rating": 4.7,
-     "reviews": 500,
-     "address": "대구광역시 수성구 수성sk리더스뷰 상가",
-     "lat": 35.8390855,
-     "lng": 128.6234955,
-     "link": "https://maps.google.com/?cid=10248455299971893733&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 29,
+     "rank": 22,
      "name": "참숯삼인조 신천시장본점",
      "cat": "한식",
      "rating": 4.7,
@@ -1687,23 +1611,100 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7414959082128176616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 30,
-     "name": "오솔라",
-     "cat": "카페",
+     "rank": 23,
+     "name": "연화37",
+     "cat": "한식",
      "rating": 4.7,
-     "reviews": 69,
-     "address": "대구광역시 수성구 달구벌대로526길 22",
-     "lat": 35.8563756,
-     "lng": 128.6484756,
-     "link": "https://maps.google.com/?cid=12128227824029068475&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+     "reviews": 59,
+     "address": "대구광역시 수성구 동대구로 130",
+     "lat": 35.8418658,
+     "lng": 128.6248525,
+     "link": "https://maps.google.com/?cid=5284278702718357515&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 24,
+     "name": "참치정(정수사)",
+     "cat": "일식",
+     "rating": 4.7,
+     "reviews": 52,
+     "address": "대구광역시 수성구 지산동 용학로33길 16",
+     "lat": 35.8232132,
+     "lng": 128.6284691,
+     "link": "https://maps.google.com/?cid=14440533212777393887&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 25,
+     "name": "대구막창",
+     "cat": "한식",
+     "rating": 4.7,
+     "reviews": 47,
+     "address": "대구광역시 수성구 수성로 341",
+     "lat": 35.856055,
+     "lng": 128.6135251,
+     "link": "https://maps.google.com/?cid=14155345736403749681&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 26,
+     "name": "쭈불리 수성못점",
+     "cat": "한식",
+     "rating": 4.7,
+     "reviews": 36,
+     "address": "대구광역시 수성구 무학로 101-1",
+     "lat": 35.8302755,
+     "lng": 128.6197516,
+     "link": "https://maps.google.com/?cid=17883004937567239125&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 27,
+     "name": "한식다이닝 륜",
+     "cat": "한식",
+     "rating": 4.7,
+     "reviews": 36,
+     "address": "대구광역시 수성구 무학로 23",
+     "lat": 35.8302668,
+     "lng": 128.6159736,
+     "link": "https://maps.google.com/?cid=17834593501755290658&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 28,
+     "name": "후꾸스시",
+     "cat": "일식",
+     "rating": 4.6,
+     "reviews": 315,
+     "address": "대구광역시 수성구 지산동 967-6번지",
+     "lat": 35.8381142,
+     "lng": 128.6278926,
+     "link": "https://maps.google.com/?cid=16157121320896929362&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "하르동 본점",
+     "cat": "일식",
+     "rating": 4.6,
+     "reviews": 148,
+     "address": "대구광역시 수성구 지범로40길 6 범물에덴,신화아파트",
+     "lat": 35.8195939,
+     "lng": 128.6409166,
+     "link": "https://maps.google.com/?cid=15855718131826849336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "쿠마램 범어점",
+     "cat": "일식",
+     "rating": 4.6,
+     "reviews": 129,
+     "address": "대구광역시 수성구 범어4동 261-33",
+     "lat": 35.8567396,
+     "lng": 128.6353235,
+     "link": "https://maps.google.com/?cid=9893114507256073234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   },
   "인천 연수구": {
    "name": "인천 연수구",
    "short": "연수구",
-   "title": "연수구 평점 높은 맛집 TOP 30",
-   "subtitle": "인천 연수구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)",
+   "title": "연수구 평점 높은 식당 TOP 30",
+   "subtitle": "인천 연수구 · Google 지도 평점 높은 순 (식당 · 리뷰 30건 이상, 동점이면 리뷰 많은 순)",
    "minReviews": 30,
    "places": [
     {
@@ -1723,7 +1724,7 @@ window.FOODMAP_TOP30 = {
      "cat": "일식",
      "rating": 5.0,
      "reviews": 361,
-     "address": "인천광역시 연수구 송도국제대로",
+     "address": "인천광역시 연수구 송도국제대로 157 오네스타몰 2층",
      "lat": 37.3810363,
      "lng": 126.656554,
      "link": "https://maps.google.com/?cid=11248299405764992056&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
@@ -1785,17 +1786,6 @@ window.FOODMAP_TOP30 = {
     },
     {
      "rank": 8,
-     "name": "송도 토모루 베이커리",
-     "cat": "카페",
-     "rating": 5.0,
-     "reviews": 66,
-     "address": "인천광역시 연수구 해돋이로120번길 23",
-     "lat": 37.3942534,
-     "lng": 126.6507574,
-     "link": "https://maps.google.com/?cid=15999748184583996320&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 9,
      "name": "캡틴루이 인천송도본점",
      "cat": "한식",
      "rating": 5.0,
@@ -1806,7 +1796,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3265977209232902511&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 10,
+     "rank": 9,
      "name": "보승회관 연수점",
      "cat": "한식",
      "rating": 5.0,
@@ -1817,7 +1807,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8761604679576781124&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 11,
+     "rank": 10,
      "name": "소소헌 미역국정찬",
      "cat": "한식",
      "rating": 5.0,
@@ -1828,7 +1818,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=6301842005422903387&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 12,
+     "rank": 11,
      "name": "캐스크앤뀌베 & Bar 인천송도점",
      "cat": "기타",
      "rating": 5.0,
@@ -1839,7 +1829,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=7427096814426201205&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 13,
+     "rank": 12,
      "name": "연막창 송도타임스페이스점",
      "cat": "한식",
      "rating": 5.0,
@@ -1850,7 +1840,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3661151310181048936&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 14,
+     "rank": 13,
      "name": "오마카세 오사이초밥 송도점",
      "cat": "일식",
      "rating": 5.0,
@@ -1861,29 +1851,18 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3899200307661645932&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 15,
+     "rank": 14,
      "name": "에이직 피자",
      "cat": "양식",
      "rating": 4.9,
      "reviews": 426,
-     "address": "인천광역시 연수구 트리플스트리트",
+     "address": "인천광역시 연수구 송도과학로16번길 33-2 B동 1층 126호 azziq pizza",
      "lat": 37.3804518,
      "lng": 126.6600216,
      "link": "https://maps.google.com/?cid=9083257756071526741&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 16,
-     "name": "커피화",
-     "cat": "카페",
-     "rating": 4.9,
-     "reviews": 409,
-     "address": "인천광역시 연수구 송도동 과학로 27번길 70 롯데 캐슬 상가 112동 107호",
-     "lat": 37.3861197,
-     "lng": 126.6671791,
-     "link": "https://maps.google.com/?cid=4485183318738594375&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 17,
+     "rank": 15,
      "name": "본대가",
      "cat": "한식",
      "rating": 4.9,
@@ -1894,7 +1873,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17191820532377122317&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 18,
+     "rank": 16,
      "name": "스시이안앤 인천 송도점",
      "cat": "일식",
      "rating": 4.9,
@@ -1905,7 +1884,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4522106939082334533&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 19,
+     "rank": 17,
      "name": "을왕리꾸덕집 송도직영점",
      "cat": "한식",
      "rating": 4.9,
@@ -1916,7 +1895,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=9176973863970479196&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 20,
+     "rank": 18,
      "name": "잇소",
      "cat": "한식",
      "rating": 4.9,
@@ -1927,7 +1906,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=17554461919312568303&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 21,
+     "rank": 19,
      "name": "마초스테이크 송도직영점",
      "cat": "양식",
      "rating": 4.9,
@@ -1938,7 +1917,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4597031326763181241&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 22,
+     "rank": 20,
      "name": "대왕판떡볶이 송도트리플점",
      "cat": "분식",
      "rating": 4.9,
@@ -1949,7 +1928,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=13930974261371111123&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 23,
+     "rank": 21,
      "name": "대왕판떡볶이",
      "cat": "분식",
      "rating": 4.9,
@@ -1960,7 +1939,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=2028051354086555374&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 24,
+     "rank": 22,
      "name": "노군꼬치 인천연수점",
      "cat": "일식",
      "rating": 4.9,
@@ -1971,7 +1950,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=3800956848601313661&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 25,
+     "rank": 23,
      "name": "단막 송도트리플스트리트점",
      "cat": "한식",
      "rating": 4.9,
@@ -1982,18 +1961,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=1319823144277528749&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 26,
-     "name": "스탠다드 스퀘어",
-     "cat": "카페",
-     "rating": 4.8,
-     "reviews": 269,
-     "address": "인천광역시 연수구 송도동 20-22 푸르지오월드마크 1층 101호",
-     "lat": 37.3979933,
-     "lng": 126.6517304,
-     "link": "https://maps.google.com/?cid=8525973965700754463&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
-    },
-    {
-     "rank": 27,
+     "rank": 24,
      "name": "스시사쿠 송도",
      "cat": "일식",
      "rating": 4.8,
@@ -2004,7 +1972,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=8480180285438778348&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 28,
+     "rank": 25,
      "name": "오수옥",
      "cat": "한식",
      "rating": 4.8,
@@ -2015,7 +1983,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=14366968036979276112&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 29,
+     "rank": 26,
      "name": "들밥차반 송도점",
      "cat": "한식",
      "rating": 4.8,
@@ -2026,7 +1994,7 @@ window.FOODMAP_TOP30 = {
      "link": "https://maps.google.com/?cid=4686170073944198175&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
     },
     {
-     "rank": 30,
+     "rank": 27,
      "name": "봄설 송도국제도시점",
      "cat": "한식",
      "rating": 4.8,
@@ -2035,6 +2003,39 @@ window.FOODMAP_TOP30 = {
      "lat": 37.3702709,
      "lng": 126.6503262,
      "link": "https://maps.google.com/?cid=13320242991953254867&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"
+    },
+    {
+     "rank": 28,
+     "name": "스시요로코부",
+     "cat": "일식",
+     "rating": 4.8,
+     "reviews": 46,
+     "address": "인천광역시 연수구 송도동 센트럴로 194",
+     "lat": 37.3938244,
+     "lng": 126.6418682,
+     "link": "https://maps.google.com/?cid=16469954477301768622&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 29,
+     "name": "청기와타운 송도점",
+     "cat": "한식",
+     "rating": 4.7,
+     "reviews": 169,
+     "address": "인천광역시 연수구 동춘동 769-1",
+     "lat": 37.411659,
+     "lng": 126.6547006,
+     "link": "https://maps.google.com/?cid=6925274353349422666&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "rank": 30,
+     "name": "솔트 스테이크",
+     "cat": "양식",
+     "rating": 4.7,
+     "reviews": 79,
+     "address": "인천광역시 연수구 송도동 아트센터대로 203 센트럴 푸르지오 시티 B동 137호",
+     "lat": 37.3953131,
+     "lng": 126.6322821,
+     "link": "https://maps.google.com/?cid=3867847332483293241&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
    ]
   }

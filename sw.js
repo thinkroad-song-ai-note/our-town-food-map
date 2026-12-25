@@ -1,8 +1,8 @@
-/* 나의 맛집 노트 — 기본 캐시 서비스워커 (v4: '나의 맛집 노트' 리뉴얼 반영)
+/* 나의 맛집 노트 — 기본 캐시 서비스워커 (v5: 내 위치 핀 수정 + 식당/카페 토글·카페 데이터 반영)
    앱 껍데기(index.html, 히어로 이미지, 아이콘, manifest)만 캐시하고
    네이버 지도 스크립트·타일 같은 외부 요청은 그대로 인터넷으로 보냅니다. */
-var CACHE_NAME = 'our-town-food-map-v4';
-var APP_SHELL = ['./', './index.html', './data/top30.js', './hero-food.jpg', './manifest.json', './icon-192.png', './icon-512.png'];
+var CACHE_NAME = 'our-town-food-map-v5';
+var APP_SHELL = ['./', './index.html', './data/top30.js', './data/cafes30.js', './hero-food.jpg', './manifest.json', './icon-192.png', './icon-512.png'];
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;
