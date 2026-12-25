@@ -451,8 +451,7 @@ main { margin-top: 12px; }
 }
 
 /* ---------- 맛집 찾기 ---------- */
-.find-grid { display: grid; gap: 14px; }
-.side-stack { display: grid; gap: 14px; align-content: start; }
+.find-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 
 .region-links { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; min-width: 0; }
 .search-actions { display: grid; gap: 8px; }
@@ -515,8 +514,6 @@ main { margin-top: 12px; }
 .district-map-link .ic { width: 16px; height: 16px; flex: 0 0 auto; }
 .district-map-link .dml-text { text-decoration: underline; text-underline-offset: 3px; }
 
-.rule-card .rule-strong { margin: 10px 0 0; }
-.rule-text { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 .ext-badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 5px 10px;
@@ -1195,7 +1192,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .wrap { padding-left: 24px; padding-right: 24px; }
   .map-frame { height: 340px; }
   .record-cta { max-width: 520px; }
-  .find-grid { grid-template-columns: 1.12fr 0.88fr; align-items: start; }
   .place-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .empty-state { grid-column: 1 / -1; }
   .card { padding: 18px; }
@@ -1256,41 +1252,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   box-shadow: var(--shadow-sm);
 }
 .map-zoom-btn:active { transform: scale(0.96); }
-.map-frame.has-info .map-zoom { opacity: 0; visibility: hidden; pointer-events: none; }
-.map-zoom { transition: opacity 0.15s ease; }
-
-.map-info {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8;
-  background: var(--card-solid);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 11px 44px 10px 13px;
-  box-shadow: var(--shadow-lg);
-  animation: sheetUp 0.18s ease-out;
-}
-.map-info-close {
-  position: absolute; right: 6px; top: 6px;
-  width: 38px; height: 38px; padding: 0;
-  border-radius: 50%; border: 0;
-  background: var(--ground-2); color: var(--ink);
-  display: grid; place-items: center;
-}
-.map-info-close svg { width: 17px; height: 17px; stroke-width: 2.2; }
-.mi-top { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
-.mi-kind {
-  display: inline-flex; align-items: center;
-  padding: 2px 8px; border-radius: 999px;
-  background: var(--coral-soft); color: var(--coral-text);
-  font-size: 11.5px; font-weight: 800; line-height: 1.4;
-}
-.mi-kind.mine { background: var(--green-soft); color: var(--green-text); }
-.mi-name { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
-.mi-score { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: var(--amber-ink); line-height: 1.4; overflow-wrap: anywhere; }
-.mi-score.mine { font-size: 14px; }
-.mi-review { margin: 4px 0 0; padding-left: 8px; border-left: 3px solid var(--coral); font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.mi-meta { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
-.mi-actions { display: flex; gap: 8px; margin-top: 8px; }
-.mi-actions .mini-btn { flex: 1 1 0; justify-content: center; min-height: 44px; text-decoration: none; min-width: 0; }
 
 .map-notice {
   display: flex; align-items: flex-start; gap: 8px;
@@ -1371,8 +1332,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
 @media (min-width: 760px) {
   .map-frame { height: 380px; }
-  .map-info { left: 12px; right: 12px; bottom: 12px; padding: 13px 50px 12px 16px; }
-  .mi-name { font-size: 20px; }
 }
 
 </style>
@@ -1465,20 +1424,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
             <button type="button" class="map-zoom-btn" id="btnZoomIn" aria-label="지도 확대">+</button>
             <button type="button" class="map-zoom-btn" id="btnZoomOut" aria-label="지도 축소">−</button>
           </div>
-          <div class="map-info" id="mapInfo" role="dialog" aria-label="선택한 맛집 정보" hidden>
-            <button type="button" class="map-info-close" id="mapInfoClose" aria-label="정보 카드 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
-            <div class="mi-top">
-              <span class="mi-kind" id="mapInfoKind">추천 맛집</span>
-              <h3 class="mi-name" id="mapInfoName"></h3>
-            </div>
-            <p class="mi-score" id="mapInfoScore"></p>
-            <p class="mi-review" id="mapInfoReview" hidden></p>
-            <p class="mi-meta" id="mapInfoMeta"></p>
-            <div class="mi-actions">
-              <button type="button" class="mini-btn soft mi-primary" id="mapInfoPrimary">+ 내 노트</button>
-              <a class="mini-btn mi-naver" id="mapInfoNaver" href="https://map.naver.com" target="_blank" rel="noopener">네이버 지도 ↗</a>
-            </div>
-          </div>
         </div>
 
         <div class="map-notice" id="mapNotice" role="status" hidden>
@@ -1496,7 +1441,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         <div class="map-foot">
           <div class="map-foot-text">
             <h2 class="map-title" id="mapTitle">부산 동래구 지도</h2>
-            <p class="map-caption" id="mapCaption">부산 동래구 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.</p>
+            <p class="map-caption" id="mapCaption">부산 동래구 중심을 지도로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.</p>
           </div>
           <button type="button" class="map-reset" id="mapReset" hidden>지역 중심으로</button>
         </div>
@@ -1515,7 +1460,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <ol class="t15-list" id="top15List" aria-label="평점 높은 맛집 TOP 30 목록"></ol>
           <div class="t15-fade" id="top15Fade" aria-hidden="true"></div>
         </div>
-        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요. 외부 평점은 내 점수와 합산하지 않고 따로 보여드려요. 목록은 2곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.</p>
+        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요.</p>
       </section>
 
       <button type="button" class="record-cta" id="btnRecord">
@@ -1736,13 +1681,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           </div>
         </section>
 
-        <div class="side-stack">
-          <section class="card rule-card" aria-labelledby="ruleTitle">
-            <h2 id="ruleTitle">외부 평점 안내</h2>
-            <p class="rule-strong"><span class="ext-badge">외부 평점: 정보 없음</span></p>
-            <p class="rule-text">내가 노트에 적은 가게의 외부 평점은 아직 ‘정보 없음’으로 표시해요. 위 ‘<span id="ruleTopName">동래구 평점 높은 맛집 TOP 30</span>’만 Google 지도 공개 평점을 출처와 함께 따로 보여드려요. 외부 평점은 0점으로 바꾸거나 내 점수와 더하지 않고, 내 노트 순서를 바꾸지도 않아요.</p>
-          </section>
-        </div>
       </div>
     </section>
 
@@ -2190,15 +2128,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   var locStatus = $('locStatus');
   var btnZoomIn = $('btnZoomIn');
   var btnZoomOut = $('btnZoomOut');
-  var mapInfo = $('mapInfo');
-  var mapInfoClose = $('mapInfoClose');
-  var mapInfoKind = $('mapInfoKind');
-  var mapInfoName = $('mapInfoName');
-  var mapInfoScore = $('mapInfoScore');
-  var mapInfoReview = $('mapInfoReview');
-  var mapInfoMeta = $('mapInfoMeta');
-  var mapInfoPrimary = $('mapInfoPrimary');
-  var mapInfoNaver = $('mapInfoNaver');
   var mapCount = $('mapCount');
   var mapNote = $('mapNote');
   var top15Section = $('top15Section');
@@ -2209,7 +2138,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   var top15Fade = $('top15Fade');
   var top15Footnote = $('top15Footnote');
   var FOOTNOTE_GOOGLE = top15Footnote ? top15Footnote.textContent : '';
-  var ruleTopName = $('ruleTopName');
   var mapTitle = $('mapTitle');
   var mapCaption = $('mapCaption');
   var mapReset = $('mapReset');
@@ -3451,50 +3379,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     });
   }
 
-  function renderMapInfo() {
-    var pin = selectedPin();
-    if (!pin) { mapInfo.hidden = true; mapFrame.classList.remove('has-info'); return; }
-    mapInfo.hidden = false;
-    mapFrame.classList.add('has-info');
-    mapInfoKind.classList.toggle('mine', pin.kind === 'mine');
-    mapInfoScore.classList.toggle('mine', pin.kind === 'mine');
-    if (pin.kind === 'rec') {
-      var recNoun = placeKind === 'cafe' ? '카페' : '맛집';
-      mapInfoKind.textContent = '추천 ' + recNoun + ' · ' + pin.rank + '위';
-      mapInfoName.textContent = pin.name;
-      var hasRating = typeof pin.rating === 'number' && isFinite(pin.rating) && pin.rating > 0;
-      mapInfoScore.textContent = hasRating
-        ? ('★ ' + pin.rating.toFixed(1) + ' · 리뷰 ' + pin.reviews + '건 · Google 지도')
-        : (placeKind === 'cafe' ? '네이버 지역 검색 · 카페' : '네이버 지역 검색 · 리뷰 많은 순');
-      mapInfoMeta.textContent = [pin.cat, pin.address].filter(Boolean).join(' · ');
-      mapInfoPrimary.textContent = '+ 내 노트';
-      mapInfoPrimary.setAttribute('aria-label', pin.name + ' 내 노트에 추가');
-      if (mapInfoReview) { mapInfoReview.hidden = true; mapInfoReview.textContent = ''; }
-    } else {
-      mapInfoKind.textContent = '내 노트';
-      mapInfoName.textContent = pin.name;
-      mapInfoScore.textContent = pin.avg != null
-        ? '★ 내 평점 ' + pin.avg.toFixed(1) + ' · 방문 ' + pin.visitCount + '회'
-        : '아직 내 평점 없음 · 방문 ' + pin.visitCount + '회';
-      var minePlace = state.places.get(pin.placeId);
-      var mineReview = '';
-      if (minePlace) {
-        var mineVisits = visitsOf(minePlace.id);
-        for (var mvi = 0; mvi < mineVisits.length; mvi++) {
-          if (mineVisits[mvi].review) { mineReview = mineVisits[mvi].review; break; }
-        }
-      }
-      if (mapInfoReview) {
-        mapInfoReview.textContent = mineReview ? '“' + mineReview + '”' : '';
-        mapInfoReview.hidden = !mineReview;
-      }
-      mapInfoMeta.textContent = [pin.cat, pin.address || '주소 없음'].filter(Boolean).join(' · ');
-      mapInfoPrimary.textContent = '상세 보기';
-      mapInfoPrimary.setAttribute('aria-label', pin.name + ' 상세 보기');
-    }
-    mapInfoNaver.setAttribute('href', 'https://map.naver.com/p/search/' + encodeURIComponent([pin.name, pin.address].filter(Boolean).join(' ')));
-  }
-
   function setMapHeaderForRegion() {
     var r = state.region;
     var isCafe = placeKind === 'cafe';
@@ -3504,11 +3388,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     if (r.kind === 'preset') {
       mapTitle.textContent = r.name + ' 지도';
       mapCaption.textContent = data
-        ? r.name + ' ' + noun + ' ' + data.places.length + '곳은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.'
-        : r.name + ' 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
+        ? r.name + ' ' + noun + ' ' + data.places.length + '곳은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.'
+        : r.name + ' 중심을 지도로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.';
     } else if (data) {
       mapTitle.textContent = '‘' + r.name + '’ ' + noun + ' 찾기';
-      mapCaption.textContent = '‘' + r.name + '’ ' + noun + ' ' + data.places.length + '곳(네이버 지역 검색' + (isCafe ? ' · 카페' : ' · 리뷰 많은 순') + ' · 최대 30곳)은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
+      mapCaption.textContent = '‘' + r.name + '’ ' + noun + ' ' + data.places.length + '곳(네이버 지역 검색' + (isCafe ? ' · 카페' : ' · 리뷰 많은 순') + ' · 최대 30곳)은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 목록 카드를 누르면 그 핀으로 지도가 옮겨가고, 핀을 누르면 목록에서 그 카드가 강조돼요.';
     } else {
       mapTitle.textContent = '‘' + r.name + '’ ' + noun + ' 찾기';
       mapCaption.textContent = '‘' + r.name + '’의 좌표는 미리 알 수 없어 지도는 ' + r.centerName + ' 중심을 보여드려요. 아래 검색 버튼으로 찾아보세요.';
@@ -3560,7 +3444,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     }
     if (mapState.mode === 'naver') renderNaverPins();
     else if (mapState.mode === 'canvas') renderCanvasMap();
-    renderMapInfo();
     updateMapCounts();
     syncTop15Selection();
     updateGeocodeNote();
@@ -3583,7 +3466,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       mapState.view.lng = pin.lng;
       mapState.view.zoom = Math.max(mapState.view.zoom, MAP_FOCUS_ZOOM);
     }
-    renderMapInfo();
     syncTop15Selection();
     setMapHeaderForPin(pin);
     mapReset.hidden = false;
@@ -3597,7 +3479,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     if (mapState.centeredOn === 'pin') mapState.centeredOn = 'region';
     if (mapState.mode === 'naver') renderNaverPins();
     else if (mapState.mode === 'canvas') renderCanvasMap();
-    renderMapInfo();
     syncTop15Selection();
     setMapHeaderForRegion();
     mapReset.hidden = false;
@@ -3612,7 +3493,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     setLocNote('');
     if (mapState.mode === 'naver') { naverCenter(false); renderNaverPins(); }
     else if (mapState.mode === 'canvas') { sizeCanvasMap(); renderCanvasMap(); }
-    renderMapInfo();
     syncTop15Selection();
     setMapHeaderForRegion();
   }
@@ -3714,7 +3594,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       sizeCanvasMap();
       renderCanvasMap();
     }
-    renderMapInfo();
     syncTop15Selection();
     mapRegionChip.textContent = '내 현재 위치';
     mapTitle.textContent = '내 현재 위치 주변 지도';
@@ -3868,7 +3747,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapReset.hidden = true;
     if (mapState.mode === 'naver') { naverCenter(false); renderNaverPins(); }
     else if (mapState.mode === 'canvas') { sizeCanvasMap(); renderCanvasMap(); }
-    renderMapInfo();
     syncTop15Selection();
     setMapHeaderForRegion();
   }
@@ -3999,7 +3877,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   }
   function naverFootnote() {
     var isCafe = placeKind === 'cafe';
-    return '출처: 네이버 지역 검색(' + (isCafe ? '카페' : '리뷰 많은 순') + ') · 최대 30곳 · 24시간 캐시 · 평점·리뷰 수는 네이버 지역 검색에 없어 표시하지 않아요. 외부 정보는 내 점수와 합산하지 않고 따로 보여드려요. 목록은 2곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.';
+    return '출처: 네이버 지역 검색 실시간' + (isCafe ? ' · 카페' : '') + ' (평점·리뷰 미제공)';
   }
   function renderTop30() {
     var r = state.region;
@@ -4019,7 +3897,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       });
     }
     top15Section.hidden = false;
-    if (ruleTopName) ruleTopName.textContent = data ? data.title : (liveError[lk] ? '‘' + r.name + '’ ' + noun + ' 검색' : '‘' + r.name + '’ ' + noun + ' 찾는 중…');
     if (!top15List) return;
     if (data) {
       if (top15Title) top15Title.textContent = data.title;
@@ -4040,7 +3917,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       top15List.setAttribute('aria-label', '‘' + r.name + '’ ' + noun + ' 목록');
       top15List.replaceChildren();
       top15List.appendChild(el('li', 't15-status', waitMsg));
-      if (top15Footnote) top15Footnote.textContent = '기본 6개 지역 밖의 동네는 입력한 지역 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 찾아 보여드려요.';
+      if (top15Footnote) top15Footnote.textContent = '출처: 네이버 지역 검색 실시간 (평점·리뷰 미제공)';
     }
     updateTop30Fade();
     enforceTop30Height();
@@ -4702,14 +4579,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     btnZoomIn.addEventListener('click', function () { zoomMapBy(1); });
     btnZoomOut.addEventListener('click', function () { zoomMapBy(-1); });
     mapReset.addEventListener('click', function () { resetMapToRegion(); });
-
-    mapInfoClose.addEventListener('click', function () { clearSelection(); });
-    mapInfoPrimary.addEventListener('click', function () {
-      var pin = selectedPin();
-      if (!pin) return;
-      if (pin.kind === 'rec') openTop15Record(pin);
-      else openDetail(pin.placeId);
-    });
 
     btnRegion.addEventListener('click', function () {
       errCustom.hidden = true;
