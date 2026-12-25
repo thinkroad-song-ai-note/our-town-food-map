@@ -2415,7 +2415,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   /* ---------- 네이버 지역 검색 Worker 연동 (localStorage 24시간 캐시 + 기본 6개 지역 폴백) ---------- */
   var FOODMAP_API_BASE = 'https://our-town-food-map-api.thinkroadsong.workers.dev'; // Cloudflare Worker (네이버 지역 검색 중계)
   var FOODMAP_API_CACHE_MS = 24 * 60 * 60 * 1000;   // 24시간
-  var FOODMAP_API_KEY = 'foodmap_api_v1_';          // + 지역명 (식당)
+  var FOODMAP_API_KEY = 'foodmap_api_v2_';          // + 지역명 (식당 · v2부터 카페 업종 제외)
   var FOODMAP_CAFE_KEY = 'foodmap_api_cafe_v1_';    // + 지역명 (카페)
   var liveCache = {};                                // 종류|지역명 -> { title, subtitle, places } (메모리 캐시)
   var liveLoading = {};                              // 종류|지역명 -> true (요청 진행 중)
@@ -2563,12 +2563,19 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     var request = isCafe
       ? fetchCafePlaces(regionName)
       : fetchWorkerSearch(regionName).then(function (payload) {
-          var places = workerItemsToPlaces(payload, regionName);
+          // 식당 탭: 카페 업종은 빼고 식당만 (카페는 카페 탭에서 보여줌)
+          var rawItems = (payload && Array.isArray(payload.items)) ? payload.items : [];
+          var restaurantItems = rawItems.filter(function (it) {
+            var cat = String((it && it.category) || '');
+            return !(CAFE_CAT_RE.test(cat) && !CAFE_BAD_CAT_RE.test(cat));
+          });
+          var places = workerItemsToPlaces({ items: restaurantItems }, regionName);
           if (!places.length) {
             var emptyErr = new Error('empty');
             emptyErr.friendly = '‘' + regionName + '’의 맛집 검색 결과가 없어요. 시·군·구 이름까지 적어 다시 시도해 주세요.';
             throw emptyErr;
           }
+          places.forEach(function (p, i) { p.rank = i + 1; });
           return { places: places, updatedAt: payload.updatedAt, cached: !!payload.cached };
         });
 
@@ -3620,6 +3627,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     if (mapState.centeredOn === 'location' && mapState.userLoc) {
       // 내 위치 기준일 땐 파란 현위치를 남긴 채 새 종류의 핀 전체가 보이도록 맞춤
       fitRegionView();
+      setLocNote('내 위치가 ‘' + state.region.name + '’로 잡혀 이 동네 ' + kindNoun() + ' 목록을 보여드려요.');
     } else {
       resetMapToRegion();
     }

@@ -41,7 +41,7 @@ python3 -m http.server 8000
 - **주소 → 좌표**: 주소만 넣고 저장한 가게는 네이버 지도가 살아 있는 환경에서 `naver.maps.Service.geocode`(Geocoder)로 좌표를 찾아 핀을 찍고, 찾은 좌표를 기기 저장소에 기억합니다.
 - **전국 실시간 검색(기본 6개 지역 밖)**: `지역 바꾸기` → `직접 시·구·동 입력해서 검색`(예: `제주 서귀포시`, `강원 강릉시`) 또는 `내 위치`로 기본 6개 지역 밖 동네가 잡힐 때 → `localStorage` 24시간 캐시 → 없으면 Cloudflare Worker `https://our-town-food-map-api.thinkroadsong.workers.dev/search?region=…` 호출(네이버 지역 검색 · 리뷰 많은 순 · 최대 30곳) → 받은 30곳을 같은 초록 번호 핀·스크롤 목록으로 표시. 부제·부기에는 `네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)` 으로 표시하고 Google 평점과 섞지 않습니다(네이버 지역 검색에는 평점·리뷰 수가 없어 표시하지 않음).
   - 카페는 현재 배포된 Worker(v1.0.0)가 `region` 하나만 받으므로, `지역 + 카페·커피·로스터리·베이커리…` 검색어 조합을 여러 번 불러 업종이 카페인 곳만 골라 중복을 빼고 최대 30곳으로 합칩니다. (Worker를 `type=cafe` 지원판으로 재배포하면 더 가벼워짐)
-- **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`, `foodmap_api_v1_<지역명>`·`foodmap_api_cafe_v1_<지역명>` 24시간 캐시). 서버 없음, 위치 좌표는 화면에 보여줄 동네 이름을 찾을 때만 OpenStreetMap Nominatim에 좌표가 전달됩니다(키 인증용 좌표 전송 외 다른 용도 없음).
+- **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`, `foodmap_api_v2_<지역명>`·`foodmap_api_cafe_v1_<지역명>` 24시간 캐시). 서버 없음, 위치 좌표는 화면에 보여줄 동네 이름을 찾을 때만 OpenStreetMap Nominatim에 좌표가 전달됩니다(키 인증용 좌표 전송 외 다른 용도 없음).
 
 ## 3. ① GitHub Pages 업로드 방법
 
