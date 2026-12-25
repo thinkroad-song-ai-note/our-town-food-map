@@ -1,8 +1,8 @@
 /* 우리 동네 맛집 지도 — 기본 캐시 서비스워커
    앱 껍데기(index.html, 히어로 이미지, 아이콘, manifest)만 캐시하고
    네이버 지도 스크립트·타일 같은 외부 요청은 그대로 인터넷으로 보냅니다. */
-var CACHE_NAME = 'our-town-food-map-v1';
-var APP_SHELL = ['./', './index.html', './hero-food.jpg', './manifest.json', './icon-192.png', './icon-512.png'];
+var CACHE_NAME = 'our-town-food-map-v2';
+var APP_SHELL = ['./', './index.html', './data/top30.js', './hero-food.jpg', './manifest.json', './icon-192.png', './icon-512.png'];
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;

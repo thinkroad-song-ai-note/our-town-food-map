@@ -918,13 +918,60 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .map-loc-row + .map-strip { padding-top: 10px; }
 .loc-status { margin: 0; flex: 1 1 150px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 
-/* ---------- 동래구 TOP 15 ---------- */
+/* ---------- 평점 높은 맛집 TOP 30 (3개 높이 스크롤 박스) ---------- */
 .top15-card { padding: 16px 14px 12px; }
-.t15-head { padding: 0 2px; }
+.t15-head { padding: 0 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.t15-head > div { min-width: 0; flex: 1 1 220px; }
+.t15-hint {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 12px; font-weight: 800; line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.t15-hint::before { content: "↕"; font-size: 12px; line-height: 1; }
 .t15-title { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.005em; }
 .t15-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-.t15-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.t15-scroll-wrap { position: relative; margin-top: 12px; min-width: 0; }
+.t15-list {
+  list-style: none; margin: 0;
+  padding: 2px 6px 6px 2px;
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 510px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 105, 74, 0.32) transparent;
+}
+.t15-list::-webkit-scrollbar { width: 6px; }
+.t15-list::-webkit-scrollbar-track { background: transparent; }
+.t15-list::-webkit-scrollbar-thumb { background: rgba(23, 105, 74, 0.28); border-radius: 999px; }
+.t15-list:hover::-webkit-scrollbar-thumb, .t15-list:focus-within::-webkit-scrollbar-thumb { background: rgba(23, 105, 74, 0.48); }
+@media (prefers-color-scheme: dark) {
+  .t15-list { scrollbar-color: rgba(134, 217, 174, 0.34) transparent; }
+  .t15-list::-webkit-scrollbar-thumb { background: rgba(134, 217, 174, 0.30); }
+  .t15-list:hover::-webkit-scrollbar-thumb, .t15-list:focus-within::-webkit-scrollbar-thumb { background: rgba(134, 217, 174, 0.55); }
+}
+.t15-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
+  pointer-events: none;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0) 0%, rgba(255, 253, 247, 0.86) 62%, var(--card-solid) 100%);
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+.t15-fade.is-hidden { opacity: 0; }
+@media (prefers-color-scheme: dark) {
+  .t15-fade { background: linear-gradient(180deg, rgba(22, 33, 27, 0) 0%, rgba(22, 33, 27, 0.86) 62%, var(--card-solid) 100%); }
+}
 .t15-item {
+  flex: 0 0 auto;
   display: flex; flex-direction: column; gap: 9px;
   padding: 12px 12px 11px;
   border: 1px solid var(--line);
@@ -950,7 +997,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .t15-rank.top { background: linear-gradient(180deg, #D0402A 0%, #C93A22 50%, #A82D1B 100%); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 10px rgba(201, 58, 34, 0.28); }
 .t15-main { flex: 1; min-width: 0; }
 .t15-name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.t15-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin-top: 5px; }
+.t15-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 4px; margin-top: 5px; }
 .t15-ext {
   display: inline-flex; align-items: center; gap: 3px;
   padding: 3px 9px 3px 7px;
@@ -961,10 +1008,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   white-space: nowrap;
 }
 .t15-ext svg { width: 13px; height: 13px; fill: var(--star); stroke: var(--star-stroke); stroke-width: 1.4; }
-.t15-reviews { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.t15-src { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.t15-reviews { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.t15-src { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .t15-memo { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
-.t15-addr { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.t15-addr { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t15-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .t15-actions .mini-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; }
 .t15-link { text-decoration: none; }
@@ -1390,7 +1437,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <li><i class="lg-dot green" aria-hidden="true"></i>초록: 추천·주변</li>
           <li><i class="lg-dot coral" aria-hidden="true"></i>코럴: 내 기록 ★</li>
           <li><i class="lg-dot blue" aria-hidden="true"></i>파랑: 현위치</li>
-          <li class="lg-count" id="mapCount">핀 15곳</li>
+          <li class="lg-count" id="mapCount">초록 30 · 코럴 0</li>
         </ul>
 
         <div class="map-foot">
@@ -1406,313 +1453,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       <section class="card top15-card" id="top15Section" aria-labelledby="top15Title">
         <div class="t15-head">
           <div>
-            <h2 class="t15-title" id="top15Title">동래구 평점 높은 맛집 TOP 15</h2>
-            <p class="t15-sub">부산 동래구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)</p>
+            <h2 class="t15-title" id="top15Title">동래구 평점 높은 맛집 TOP 30</h2>
+            <p class="t15-sub" id="top15Sub">부산 동래구 · Google 지도 평점 높은 순 (리뷰 30건 이상, 동점이면 리뷰 많은 순)</p>
           </div>
+          <span class="t15-hint" id="top15Hint">총 30곳 · 아래로 스크롤</span>
         </div>
-        <ol class="t15-list" id="top15List">
-        <li class="t15-item" data-rank="1" data-name="대장군 한우로스구이" data-cat="한식" data-address="부산광역시 동래구 명륜로129번다길 8 1층, 2층" data-lat="35.205667" data-lng="129.0796315" data-rating="5.0" data-reviews="203" tabindex="0" role="button" aria-label="1위 대장군 한우로스구이, Google 지도 평점 5.0, 리뷰 203건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank top" aria-hidden="true">1</span>
-            <div class="t15-main">
-              <h3 class="t15-name">대장군 한우로스구이</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 203건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">한우 로스구이</p>
-              <p class="t15-addr">부산광역시 동래구 명륜로129번다길 8 1층, 2층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="대장군 한우로스구이 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=10821369576778243263&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="대장군 한우로스구이 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="2" data-name="모시모시 롯데백화점 동래점" data-cat="일식" data-address="부산광역시 동래구 중앙대로 1393 8층" data-lat="35.2118021" data-lng="129.0774473" data-rating="5.0" data-reviews="172" tabindex="0" role="button" aria-label="2위 모시모시 롯데백화점 동래점, Google 지도 평점 5.0, 리뷰 172건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank top" aria-hidden="true">2</span>
-            <div class="t15-main">
-              <h3 class="t15-name">모시모시 롯데백화점 동래점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-ilsik"></use></svg>일식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 172건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">초밥·롤 · 롯데백화점 동래점 8층</p>
-              <p class="t15-addr">부산광역시 동래구 중앙대로 1393 8층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="모시모시 롯데백화점 동래점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=460704491504889282&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="모시모시 롯데백화점 동래점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="3" data-name="라운지목화 동래관" data-cat="중식" data-address="부산광역시 동래구 명륜로129번다길 37 1층" data-lat="35.2069456" data-lng="129.0793356" data-rating="5.0" data-reviews="94" tabindex="0" role="button" aria-label="3위 라운지목화 동래관, Google 지도 평점 5.0, 리뷰 94건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank top" aria-hidden="true">3</span>
-            <div class="t15-main">
-              <h3 class="t15-name">라운지목화 동래관</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-jungsik"></use></svg>중식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 94건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">홍콩풍 중식 안주 · 라운지바</p>
-              <p class="t15-addr">부산광역시 동래구 명륜로129번다길 37 1층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="라운지목화 동래관 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=14650115626524428697&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="라운지목화 동래관 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="4" data-name="풍미랑" data-cat="한식" data-address="부산광역시 동래구 온천천로 451-1" data-lat="35.1915975" data-lng="129.1023381" data-rating="5.0" data-reviews="47" tabindex="0" role="button" aria-label="4위 풍미랑, Google 지도 평점 5.0, 리뷰 47건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">4</span>
-            <div class="t15-main">
-              <h3 class="t15-name">풍미랑</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 47건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">고기·곱창·막창 · 온천천 카페거리</p>
-              <p class="t15-addr">부산광역시 동래구 온천천로 451-1</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="풍미랑 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=2869029050090025421&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="풍미랑 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="5" data-name="가음막창 온천장점" data-cat="한식" data-address="부산광역시 동래구 온천장로 65번길10 103동 108호" data-lat="35.2177243" data-lng="129.0813239" data-rating="5.0" data-reviews="42" tabindex="0" role="button" aria-label="5위 가음막창 온천장점, Google 지도 평점 5.0, 리뷰 42건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">5</span>
-            <div class="t15-main">
-              <h3 class="t15-name">가음막창 온천장점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 42건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">곱창·막창</p>
-              <p class="t15-addr">부산광역시 동래구 온천장로 65번길10 103동 108호</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="가음막창 온천장점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=5038685720564364005&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="가음막창 온천장점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="6" data-name="동래갈비" data-cat="한식" data-address="부산광역시 동래구 명륜로63번길 5" data-lat="35.1996804" data-lng="129.0842156" data-rating="5.0" data-reviews="36" tabindex="0" role="button" aria-label="6위 동래갈비, Google 지도 평점 5.0, 리뷰 36건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">6</span>
-            <div class="t15-main">
-              <h3 class="t15-name">동래갈비</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 5.0"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>5.0</span>
-                <span class="t15-reviews">리뷰 36건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">갈비</p>
-              <p class="t15-addr">부산광역시 동래구 명륜로63번길 5</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="동래갈비 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=8751978484078264434&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="동래갈비 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="7" data-name="사생활 동래점" data-cat="양식" data-address="부산광역시 동래구 사직동 141-7 A동 2층" data-lat="35.201951" data-lng="129.0740664" data-rating="4.9" data-reviews="196" tabindex="0" role="button" aria-label="7위 사생활 동래점, Google 지도 평점 4.9, 리뷰 196건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">7</span>
-            <div class="t15-main">
-              <h3 class="t15-name">사생활 동래점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-yangsik"></use></svg>양식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 196건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">양식 · 사직동</p>
-              <p class="t15-addr">부산광역시 동래구 사직동 141-7 A동 2층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="사생활 동래점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=6315044394985879825&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="사생활 동래점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="8" data-name="산성식육점" data-cat="한식" data-address="부산광역시 동래구 명륜로 145" data-lat="35.2067832" data-lng="129.0818509" data-rating="4.9" data-reviews="145" tabindex="0" role="button" aria-label="8위 산성식육점, Google 지도 평점 4.9, 리뷰 145건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">8</span>
-            <div class="t15-main">
-              <h3 class="t15-name">산성식육점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 145건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">정육식당</p>
-              <p class="t15-addr">부산광역시 동래구 명륜로 145</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="산성식육점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=1185164118366593869&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="산성식육점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="9" data-name="이우철한방누룽지삼계탕" data-cat="한식" data-address="부산광역시 동래구 사직제3동 113-1" data-lat="35.194719299999996" data-lng="129.0673086" data-rating="4.9" data-reviews="133" tabindex="0" role="button" aria-label="9위 이우철한방누룽지삼계탕, Google 지도 평점 4.9, 리뷰 133건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">9</span>
-            <div class="t15-main">
-              <h3 class="t15-name">이우철한방누룽지삼계탕</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 133건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">한방 누룽지 삼계탕</p>
-              <p class="t15-addr">부산광역시 동래구 사직제3동 113-1</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="이우철한방누룽지삼계탕 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=12295886115275065451&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="이우철한방누룽지삼계탕 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="10" data-name="쌀빵맨" data-cat="카페" data-address="부산광역시 동래구 사직북로63번길 55 1층" data-lat="35.1979696" data-lng="129.0581734" data-rating="4.9" data-reviews="103" tabindex="0" role="button" aria-label="10위 쌀빵맨, Google 지도 평점 4.9, 리뷰 103건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">10</span>
-            <div class="t15-main">
-              <h3 class="t15-name">쌀빵맨</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-cafe"></use></svg>카페</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 103건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">쌀빵 베이커리</p>
-              <p class="t15-addr">부산광역시 동래구 사직북로63번길 55 1층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="쌀빵맨 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=6407612775146657439&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="쌀빵맨 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="11" data-name="육밀도" data-cat="한식" data-address="부산광역시 동래구 충렬대로 207" data-lat="35.202657699999996" data-lng="129.08247649999998" data-rating="4.9" data-reviews="84" tabindex="0" role="button" aria-label="11위 육밀도, Google 지도 평점 4.9, 리뷰 84건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">11</span>
-            <div class="t15-main">
-              <h3 class="t15-name">육밀도</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 84건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">육류·고기</p>
-              <p class="t15-addr">부산광역시 동래구 충렬대로 207</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="육밀도 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=17485839626068426026&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="육밀도 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="12" data-name="조개대교 동래점" data-cat="한식" data-address="부산광역시 동래구 온천동 750-92" data-lat="35.210233099999996" data-lng="129.0758708" data-rating="4.9" data-reviews="79" tabindex="0" role="button" aria-label="12위 조개대교 동래점, Google 지도 평점 4.9, 리뷰 79건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">12</span>
-            <div class="t15-main">
-              <h3 class="t15-name">조개대교 동래점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 79건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">조개구이</p>
-              <p class="t15-addr">부산광역시 동래구 온천동 750-92</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="조개대교 동래점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=15737178045012016424&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="조개대교 동래점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="13" data-name="온천하다" data-cat="한식" data-address="부산광역시 동래구 금강로 101" data-lat="35.217838" data-lng="129.07902389999998" data-rating="4.9" data-reviews="74" tabindex="0" role="button" aria-label="13위 온천하다, Google 지도 평점 4.9, 리뷰 74건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">13</span>
-            <div class="t15-main">
-              <h3 class="t15-name">온천하다</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 74건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">육류·고기</p>
-              <p class="t15-addr">부산광역시 동래구 금강로 101</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="온천하다 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=2459672997401040796&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="온천하다 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="14" data-name="더바른식당 온천직영점" data-cat="한식" data-address="부산광역시 동래구 금강공원로 40-1 1층" data-lat="35.2189954" data-lng="129.08008080000002" data-rating="4.9" data-reviews="61" tabindex="0" role="button" aria-label="14위 더바른식당 온천직영점, Google 지도 평점 4.9, 리뷰 61건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">14</span>
-            <div class="t15-main">
-              <h3 class="t15-name">더바른식당 온천직영점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 61건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">한식 · 금강공원로</p>
-              <p class="t15-addr">부산광역시 동래구 금강공원로 40-1 1층</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="더바른식당 온천직영점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=1149234177108807821&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="더바른식당 온천직영점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        <li class="t15-item" data-rank="15" data-name="장수마을돼지국밥 사직점" data-cat="한식" data-address="부산광역시 동래구 아시아드대로 159" data-lat="35.1987569" data-lng="129.0650498" data-rating="4.9" data-reviews="56" tabindex="0" role="button" aria-label="15위 장수마을돼지국밥 사직점, Google 지도 평점 4.9, 리뷰 56건. 누르면 위 지도가 이 가게로 옮겨가요">
-          <div class="t15-top">
-            <span class="t15-rank" aria-hidden="true">15</span>
-            <div class="t15-main">
-              <h3 class="t15-name">장수마을돼지국밥 사직점</h3>
-              <div class="t15-tags">
-                <span class="cat-tag"><svg class="ic" aria-hidden="true"><use href="#ic-hansik"></use></svg>한식</span>
-                <span class="t15-ext" aria-label="Google 지도 평점 4.9"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>4.9</span>
-                <span class="t15-reviews">리뷰 56건</span>
-                <span class="t15-src">Google 지도</span>
-              </div>
-              <p class="t15-memo">돼지국밥</p>
-              <p class="t15-addr">부산광역시 동래구 아시아드대로 159</p>
-            </div>
-          </div>
-          <div class="t15-actions">
-            <button type="button" class="mini-btn soft t15-rec" aria-label="장수마을돼지국밥 사직점 내 기록에 추가">+ 내 기록</button>
-            <a class="mini-btn t15-link" href="https://maps.google.com/?cid=9069858740043493735&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="장수마을돼지국밥 사직점 Google 지도에서 열기">지도 링크 ↗</a>
-          </div>
-        </li>
-        </ol>
-        <p class="t15-footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요. 외부 평점은 내 점수와 합산하지 않고 따로 보여드려요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 가게 정보가 보여요.</p>
+        <div class="t15-scroll-wrap" id="top15Wrap">
+          <ol class="t15-list" id="top15List" aria-label="평점 높은 맛집 TOP 30 목록"></ol>
+          <div class="t15-fade" id="top15Fade" aria-hidden="true"></div>
+        </div>
+        <p class="t15-footnote" id="top15Footnote">출처: Google 지도 · 2026.12.25 조회 기준 · 평점·리뷰는 Google 지도에 표시된 값이에요. 외부 평점은 내 점수와 합산하지 않고 따로 보여드려요. 목록은 3곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.</p>
       </section>
 
       <div class="find-grid">
@@ -1916,7 +1666,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <section class="card rule-card" aria-labelledby="ruleTitle">
             <h2 id="ruleTitle">외부 평점 안내</h2>
             <p class="rule-strong"><span class="ext-badge">외부 평점: 정보 없음</span></p>
-            <p class="rule-text">내가 기록한 가게의 외부 평점은 아직 ‘정보 없음’으로 표시해요. 위 ‘동래구 평점 높은 맛집 TOP 15’만 Google 지도 공개 평점을 출처와 함께 따로 보여드려요. 외부 평점은 0점으로 바꾸거나 내 점수와 더하지 않고, 내 기록 순서를 바꾸지도 않아요.</p>
+            <p class="rule-text">내가 기록한 가게의 외부 평점은 아직 ‘정보 없음’으로 표시해요. 위 ‘<span id="ruleTopName">동래구 평점 높은 맛집 TOP 30</span>’만 Google 지도 공개 평점을 출처와 함께 따로 보여드려요. 외부 평점은 0점으로 바꾸거나 내 점수와 더하지 않고, 내 기록 순서를 바꾸지도 않아요.</p>
           </section>
         </div>
       </div>
@@ -2244,6 +1994,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="./data/top30.js"></script>
 <script>
 (function () {
   'use strict';
@@ -2269,7 +2020,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     { name: '인천 연수구', lat: 37.4101013788809, lng: 126.678274850516 }
   ];
   var DEFAULT_REGION = '부산 동래구';
-  var TOP15_REGION = '부산 동래구';
+  var TOP30_PAYLOAD = (window.FOODMAP_TOP30 && window.FOODMAP_TOP30.regions) ? window.FOODMAP_TOP30 : { regions: {} };
+  var TOP30_DATA = TOP30_PAYLOAD.regions || {};
   var KEY_REGION = 'foodmap_region';
   var KEY_PLACE = 'foodmap_place_';
   var KEY_VISIT = 'foodmap_visit_';
@@ -2389,6 +2141,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   var mapNote = $('mapNote');
   var top15Section = $('top15Section');
   var top15List = $('top15List');
+  var top15Title = $('top15Title');
+  var top15Sub = $('top15Sub');
+  var top15Hint = $('top15Hint');
+  var top15Fade = $('top15Fade');
+  var ruleTopName = $('ruleTopName');
   var mapTitle = $('mapTitle');
   var mapCaption = $('mapCaption');
   var mapReset = $('mapReset');
@@ -2549,14 +2306,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     var show = preset ? r.name : '__custom__';
     each(linkGroups, function (g) { g.hidden = g.getAttribute('data-region') !== show; });
     if (!preset) updateCustomLinks(r.name);
-    top15Section.hidden = !(r.kind === 'preset' && r.name === TOP15_REGION);
+    renderTop30();
   }
   function applyRegion(next, persist) {
     state.region = next;
     if (persist) store.set(KEY_REGION, JSON.stringify(next));
     renderRegion();
-    resetMapToRegion();
     renderFind();
+    resetMapToRegion();
   }
   function buildRegionGrid() {
     regionGrid.replaceChildren();
@@ -2583,7 +2340,38 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   function hasCoords(p) {
     return !!p && typeof p.lat === 'number' && typeof p.lng === 'number' && isFinite(p.lat) && isFinite(p.lng);
   }
-  function isTop15Region() { return state.region.kind === 'preset' && state.region.name === TOP15_REGION; }
+  function top30For(name) {
+    return (name && TOP30_DATA[name]) ? TOP30_DATA[name] : null;
+  }
+  function isTop30Region() {
+    return state.region.kind === 'preset' && !!top30For(state.region.name) && top15List && top15List.children.length > 0;
+  }
+  /* 지역 TOP 30과 내 기록 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
+  function regionView(r) {
+    var data = r.kind === 'preset' ? top30For(r.name) : null;
+    if (!data || !data.places || !data.places.length) return { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
+    var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    data.places.forEach(function (p) {
+      if (!isFinite(p.lat) || !isFinite(p.lng)) return;
+      if (p.lat < minLat) minLat = p.lat;
+      if (p.lat > maxLat) maxLat = p.lat;
+      if (p.lng < minLng) minLng = p.lng;
+      if (p.lng > maxLng) maxLng = p.lng;
+    });
+    if (!(maxLat > minLat) || !(maxLng > minLng)) return { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
+    var w = (mapFrame && mapFrame.clientWidth) || 358;
+    var h = (mapFrame && mapFrame.clientHeight) || 300;
+    var roomX = Math.max(120, w - 36), roomY = Math.max(120, h - 48);
+    function fits(z) {
+      var s = worldScale(z);
+      var dx = (maxLng - minLng) * s / 360;
+      var dy = (mercY(minLat) - mercY(maxLat)) * s;
+      return dx <= roomX && dy <= roomY;
+    }
+    var z = 14;
+    while (z > 11 && !fits(z)) z--;
+    return { lat: invMercY((mercY(minLat) + mercY(maxLat)) / 2), lng: (minLng + maxLng) / 2, zoom: z };
+  }
   function mercY(lat) {
     var r = lat * Math.PI / 180;
     return (1 - Math.log(Math.tan(Math.PI / 4 + r / 2)) / Math.PI) / 2;
@@ -3325,7 +3113,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   /* ---------- 핀 모델 ---------- */
   function buildPins() {
     var pins = [];
-    if (isTop15Region() && top15List) {
+    if (isTop30Region() && top15List) {
       collectTop15().forEach(function (it) {
         if (!isFinite(it.lat) || !isFinite(it.lng)) return;
         pins.push({
@@ -3407,7 +3195,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapRegionChip.textContent = r.name;
     if (r.kind === 'preset') {
       mapTitle.textContent = r.name + ' 지도';
-      mapCaption.textContent = r.name + ' 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
+      mapCaption.textContent = top30For(r.name)
+        ? r.name + ' 평점 높은 맛집 TOP 30과 내 기록을 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.'
+        : r.name + ' 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
     } else {
       mapTitle.textContent = '‘' + r.name + '’ 맛집 찾기';
       mapCaption.textContent = '‘' + r.name + '’의 좌표는 미리 알 수 없어 지도는 ' + r.centerName + ' 중심을 보여드려요. 아래 검색 버튼으로 찾아보세요.';
@@ -3482,6 +3272,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     syncTop15Selection();
     setMapHeaderForPin(pin);
     mapReset.hidden = false;
+    if (pin.kind === 'rec') scrollTop30ToRank(pin.rank);
     if (opts.scrollMap) mapCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -3501,7 +3292,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     var r = state.region;
     mapState.selectedKey = null;
     mapState.centeredOn = 'region';
-    mapState.view = { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
+    mapState.view = regionView(r);
     mapReset.hidden = true;
     setLocNote('');
     if (mapState.mode === 'naver') { naverCenter(false); renderNaverPins(); }
@@ -3605,7 +3396,95 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     } catch (e) { onLocateFail(auto); }
   }
 
-  /* ---------- 동래구 TOP 15 ---------- */
+  /* ---------- 평점 높은 맛집 TOP 30 (지역별 data/top30.js) ---------- */
+  function updateTop30Fade() {
+    if (!top15Fade || !top15List) return;
+    var max = top15List.scrollHeight - top15List.clientHeight;
+    var atEnd = max <= 1 || top15List.scrollTop >= max - 2;
+    top15Fade.classList.toggle('is-hidden', atEnd);
+  }
+  /* 핀을 누르면 스크롤 박스 안에서만 그 순위 카드로 이동 (페이지 스크롤은 건들지 않음) */
+  function scrollTop30ToRank(rank) {
+    if (!top15List) return;
+    var li = top15List.querySelector('.t15-item[data-rank="' + rank + '"]');
+    if (!li) return;
+    var lr = top15List.getBoundingClientRect();
+    var ir = li.getBoundingClientRect();
+    var pad = 6;
+    var bottomRoom = 48; // 아래 페이드에 가리지 않도록 남기는 여유
+    if (ir.top >= lr.top + pad && ir.bottom <= lr.bottom - bottomRoom) return;
+    var target = Math.max(0, top15List.scrollTop + (ir.top - lr.top) - pad);
+    var maxScroll = top15List.scrollHeight - top15List.clientHeight;
+    target = Math.min(target, Math.max(0, maxScroll));
+    try { top15List.scrollTo({ top: target, behavior: 'smooth' }); } catch (e) { top15List.scrollTop = target; }
+  }
+  function buildTop30Item(p) {
+    var ratingText = Number(p.rating).toFixed(1);
+    var cat = p.cat || '기타';
+    var li = el('li', 't15-item');
+    li.setAttribute('data-rank', String(p.rank));
+    li.setAttribute('data-name', p.name);
+    li.setAttribute('data-cat', cat);
+    li.setAttribute('data-address', p.address || '');
+    li.setAttribute('data-lat', String(p.lat));
+    li.setAttribute('data-lng', String(p.lng));
+    li.setAttribute('data-rating', ratingText);
+    li.setAttribute('data-reviews', String(p.reviews));
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-label', p.rank + '위 ' + p.name + ', Google 지도 평점 ' + ratingText + ', 리뷰 ' + p.reviews + '건. 누르면 위 지도가 이 가게로 옮겨가요');
+
+    var top = el('div', 't15-top');
+    var rankEl = el('span', 't15-rank' + (p.rank <= 3 ? ' top' : ''), String(p.rank));
+    rankEl.setAttribute('aria-hidden', 'true');
+    top.appendChild(rankEl);
+    var main = el('div', 't15-main');
+    main.appendChild(el('h3', 't15-name', p.name));
+    var tags = el('div', 't15-tags');
+    var catTag = el('span', 'cat-tag');
+    catTag.appendChild(catIcon(cat));
+    catTag.appendChild(document.createTextNode(cat));
+    tags.appendChild(catTag);
+    var ext = el('span', 't15-ext');
+    ext.setAttribute('aria-label', 'Google 지도 평점 ' + ratingText);
+    ext.appendChild(iconSvg('ic-star'));
+    ext.appendChild(document.createTextNode(ratingText));
+    tags.appendChild(ext);
+    tags.appendChild(el('span', 't15-reviews', '리뷰 ' + p.reviews + '건'));
+    tags.appendChild(el('span', 't15-src', 'Google 지도'));
+    main.appendChild(tags);
+    main.appendChild(el('p', 't15-addr', p.address || ''));
+    top.appendChild(main);
+    li.appendChild(top);
+
+    var actions = el('div', 't15-actions');
+    var recBtn = el('button', 'mini-btn soft t15-rec', '+ 내 기록');
+    recBtn.type = 'button';
+    recBtn.setAttribute('aria-label', p.name + ' 내 기록에 추가');
+    actions.appendChild(recBtn);
+    var link = el('a', 'mini-btn t15-link', '지도 링크 ↗');
+    link.setAttribute('href', p.link || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.address || ''))));
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    link.setAttribute('aria-label', p.name + ' Google 지도에서 열기');
+    actions.appendChild(link);
+    li.appendChild(actions);
+    return li;
+  }
+  function renderTop30() {
+    var r = state.region;
+    var data = r.kind === 'preset' ? top30For(r.name) : null;
+    top15Section.hidden = !data;
+    if (ruleTopName) ruleTopName.textContent = data ? data.title : '평점 높은 맛집 TOP 30';
+    if (!data || !top15List) return;
+    if (top15Title) top15Title.textContent = data.title;
+    if (top15Sub) top15Sub.textContent = data.subtitle;
+    if (top15Hint) top15Hint.textContent = '총 ' + data.places.length + '곳 · 아래로 스크롤';
+    top15List.replaceChildren();
+    data.places.forEach(function (p) { top15List.appendChild(buildTop30Item(p)); });
+    top15List.scrollTop = 0;
+    updateTop30Fade();
+  }
   function readTop15Item(li) {
     var linkEl = li.querySelector('.t15-link');
     return {
@@ -3638,28 +3517,31 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   function openTop15Record(item) {
     pendingDetailId = null;
     openSheet('new', null, null, {
-      name: item.name, cat: item.cat, address: item.address, region: TOP15_REGION,
+      name: item.name, cat: item.cat, address: item.address, region: state.region.name,
       lat: item.lat, lng: item.lng
     });
   }
+  /* 목록은 지역을 바꿀 때마다 다시 그리므로, 클릭은 목록 한 곳에서 위임으로 받는다. */
   function bindTop15() {
     if (!top15List) return;
-    each(top15List.children, function (li) {
-      var item = readTop15Item(li);
-      li.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('button, a')) return;
-        focusTop15OnMap(item);
-      });
-      li.addEventListener('keydown', function (e) {
-        if (e.target !== li) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusTop15OnMap(item); }
-      });
-      var recBtn = li.querySelector('.t15-rec');
-      if (recBtn) recBtn.addEventListener('click', function (e) {
+    top15List.addEventListener('click', function (e) {
+      var recBtn = e.target.closest ? e.target.closest('.t15-rec') : null;
+      var li = e.target.closest ? e.target.closest('.t15-item') : null;
+      if (!li) return;
+      if (recBtn) {
         e.stopPropagation();
-        openTop15Record(item);
-      });
+        openTop15Record(readTop15Item(li));
+        return;
+      }
+      if (e.target.closest('a')) return;
+      focusTop15OnMap(readTop15Item(li));
     });
+    top15List.addEventListener('keydown', function (e) {
+      var li = e.target;
+      if (!li || !li.classList || !li.classList.contains('t15-item')) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusTop15OnMap(readTop15Item(li)); }
+    });
+    top15List.addEventListener('scroll', updateTop30Fade, { passive: true });
   }
 
   /* ---------- 데이터 ---------- */
@@ -4372,6 +4254,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     bindTop15();
     bindEvents();
     renderRegion();
+    mapState.view = regionView(state.region);
     initMap();
     renderFind();
     renderList();
