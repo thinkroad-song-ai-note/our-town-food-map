@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>우리 동네 맛집 지도</title>
-<meta name="description" content="우리 동네 맛집 지도 — 추천 맛집 핀과 내가 기록한 맛집을 한 지도에서 보는 맛집 노트">
+<title>나의 맛집 노트</title>
+<meta name="description" content="나의 맛집 노트 — 나만의 평점과 기억을 쌓는 맛집 노트. 추천 맛집 핀과 내가 기록한 맛집을 한 지도에서">
 <meta name="theme-color" content="#1B6F52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="우리 동네 맛집 지도">
+<meta name="apple-mobile-web-app-title" content="나의 맛집 노트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -22,7 +22,7 @@
   2) 동네 관광소에서 접어 주는 골목 지도 전단 — 크림 종이에 초록 잉크 도장
   3) 카운터에 꽂힌 주문 전표 — 얇은 흰 종이에 빨간 고무인
   고른 것: ① 저녁 식탁. 따뜻한 쌀밥 크림 메시 바탕 위에 김 오르는 한 상 사진(hero-food.jpg)을 슬림 히어로 배너로 얹고,
-  딥 포레스트 그린(--green-grad-a → --green-grad-b)이 엠블럼·활성 탭, 구운 토마토 코랄(--coral #E84D3D → --coral-deep #C93A22)이 '맛집 기록하기',
+  딥 포레스트 그린(--green-grad-a → --green-grad-b)이 엠블럼·활성 탭, 구운 토마토 코랄(--coral #E84D3D → --coral-deep #C93A22)이 '맛집 노트 쓰기'와 내 평점 핀,
   참기름 앰버(--amber #F2A93B)가 별점과 '오늘의 기록'. 제목은 Jua, 읽는 글은 Pretendard.
   다크 모드는 같은 식탁에 불을 낮춘 차콜·에메랄드 톤.
 */
@@ -325,6 +325,21 @@ main { margin-top: 12px; }
 .inline-strong { color: var(--ink); }
 
 /* ---------- 지도 카드 ---------- */
+.map-topbar { display: flex; justify-content: flex-end; align-items: center; margin: 0 2px -4px; }
+.map-write-mini {
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, var(--green-grad-a), var(--green-grad-b));
+  color: #FFFFFF;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+  display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 14px rgba(15, 74, 53, 0.26);
+}
+.map-write-mini:active { transform: translateY(1px) scale(0.985); filter: brightness(0.96); }
+.map-write-mini:focus-visible { outline: 3px solid rgba(242, 169, 59, 0.9); outline-offset: 2px; }
 .map-card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -383,7 +398,7 @@ main { margin-top: 12px; }
 .ms-val { display: block; margin-top: 1px; font-family: var(--font-title); font-weight: 400; font-size: 22px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
 .ms-val.star { color: var(--amber-ink); }
 
-/* ---------- 내 기록 요약 (맛집 기록하기 버튼 아래) ---------- */
+/* ---------- 내 노트 요약 (맛집 노트 쓰기 버튼 아래) ---------- */
 .record-summary { padding: 13px 12px 12px; border-radius: 22px; }
 .rs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; padding: 0 4px; }
 .record-summary h2.rs-title { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 19px; line-height: 1.25; letter-spacing: -0.005em; }
@@ -484,7 +499,7 @@ main { margin-top: 12px; }
 }
 .ext-badge.small { font-size: 12px; padding: 4px 9px; }
 
-/* ---------- 내 기록 ---------- */
+/* ---------- 내 노트 ---------- */
 .toolbar { display: flex; flex-direction: column; gap: 10px; }
 .search-box { position: relative; display: block; }
 .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
@@ -1237,6 +1252,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .mi-kind.mine { background: var(--green-soft); color: var(--green-text); }
 .mi-name { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
 .mi-score { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: var(--amber-ink); line-height: 1.4; overflow-wrap: anywhere; }
+.mi-score.mine { font-size: 14px; }
+.mi-review { margin: 4px 0 0; padding-left: 8px; border-left: 3px solid var(--coral); font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mi-meta { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 .mi-actions { display: flex; gap: 8px; margin-top: 8px; }
 .mi-actions .mini-btn { flex: 1 1 0; justify-content: center; min-height: 44px; text-decoration: none; min-width: 0; }
@@ -1260,6 +1277,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4;
 }
 .map-legend li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.map-legend li.lg-coral { white-space: normal; }
 .lg-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
 .lg-dot.green { background: linear-gradient(160deg, #2A8A66, #0F4A35); }
 .lg-dot.coral { background: linear-gradient(160deg, #F46C54, #C43822); }
@@ -1292,31 +1310,23 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .nv-rec.is-sel .nv-head { box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.98); }
 .nv-rec.is-sel { transform: scale(1.16); transform-origin: 50% 100%; }
 
-.nv-pin.nv-mine { width: 84px; height: 64px; }
-.nv-mine .nv-badge {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-  height: 21px; padding: 0 8px; border-radius: 999px;
-  background: #FFFDF7; border: 1.5px solid #E84D3D; color: #AC311C;
-  font-size: 11.5px; font-weight: 800; line-height: 1; white-space: nowrap;
-  display: inline-flex; align-items: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-}
-.nv-mine .nv-head {
-  position: absolute; left: 50%; top: 23px; transform: translateX(-50%);
-  width: 32px; height: 32px; border-radius: 50%;
+.nv-pin.nv-mine { width: 104px; height: 46px; }
+.nv-mine .nv-pill {
+  position: absolute; left: 50%; bottom: 11px; transform: translateX(-50%);
+  height: 30px; padding: 0 11px; border-radius: 999px;
   background: linear-gradient(180deg, #F46C54 0%, #E2503A 55%, #C43822 100%);
   border: 2px solid #FFFFFF;
-  display: grid; place-items: center;
-  color: #FFFFFF; font-size: 16px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 5px rgba(120, 25, 10, 0.35);
 }
 .nv-mine .nv-tail {
-  position: absolute; left: 50%; top: 51px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
   width: 0; height: 0;
   border-left: 7px solid transparent; border-right: 7px solid transparent;
-  border-top: 13px solid #C43822;
+  border-top: 12px solid #C43822;
 }
-.nv-mine.is-sel .nv-head { box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.98); }
-.nv-mine.is-sel .nv-badge { background: #C93A22; border-color: #FFFFFF; color: #FFFFFF; }
+.nv-mine.is-sel .nv-pill { background: #C93A22; box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
 .nv-mine.is-sel { transform: scale(1.12); transform-origin: 50% 100%; }
 
 .nv-me {
@@ -1381,8 +1391,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         <path d="M51 4l1.9 4.7 4.7 1.9-4.7 1.9L51 17.2l-1.9-4.7-4.7-1.9 4.7-1.9Z" fill="#FFC65C"/>
       </svg>
       <div class="hero-title">
-        <h1>우리 동네 맛집 지도</h1>
-        <p class="tagline">내 입맛으로 완성하는 동네 맛집 노트</p>
+        <h1>나의 맛집 노트</h1>
+        <p class="tagline">나만의 평점과 기억을 쌓는 맛집 노트</p>
       </div>
     </div>
     <button type="button" class="region-pill" id="btnRegion" aria-label="지역 바꾸기. 지금 지역 부산 동래구">
@@ -1394,11 +1404,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
   <main>
     <section class="panel" id="panelFind" role="tabpanel" aria-labelledby="tabFind">
+      <div class="map-topbar">
+        <button type="button" class="map-write-mini" id="btnQuickRecord">+ 맛집 노트 쓰기</button>
+      </div>
       <section class="map-card" id="mapCard" aria-label="맛집 지도">
         <div class="map-frame" id="mapFrame">
           <div class="map-naver" id="naverMap" role="region" aria-label="네이버 지도" hidden></div>
           <div class="map-canvas-wrap" id="canvasMapWrap" hidden>
-            <canvas class="map-canvas" id="fallbackMap" role="img" aria-label="대체 지도 — 추천 맛집과 내 기록 핀"></canvas>
+            <canvas class="map-canvas" id="fallbackMap" role="img" aria-label="대체 지도 — 추천 맛집과 내 노트 핀"></canvas>
           </div>
           <div class="map-loading" id="mapLoading" role="status">
             <span class="map-spinner" aria-hidden="true"></span>
@@ -1421,9 +1434,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
               <h3 class="mi-name" id="mapInfoName"></h3>
             </div>
             <p class="mi-score" id="mapInfoScore"></p>
+            <p class="mi-review" id="mapInfoReview" hidden></p>
             <p class="mi-meta" id="mapInfoMeta"></p>
             <div class="mi-actions">
-              <button type="button" class="mini-btn soft mi-primary" id="mapInfoPrimary">+ 내 기록</button>
+              <button type="button" class="mini-btn soft mi-primary" id="mapInfoPrimary">+ 내 노트</button>
               <a class="mini-btn mi-naver" id="mapInfoNaver" href="https://map.naver.com" target="_blank" rel="noopener">네이버 지도 ↗</a>
             </div>
           </div>
@@ -1436,7 +1450,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
         <ul class="map-legend" aria-label="지도 핀 범례">
           <li><i class="lg-dot green" aria-hidden="true"></i>초록: 추천·주변</li>
-          <li><i class="lg-dot coral" aria-hidden="true"></i>코럴: 내 기록 ★</li>
+          <li class="lg-coral"><i class="lg-dot coral" aria-hidden="true"></i>코럴 ★: 내가 기록한 맛집(내 평점 바로 표시)</li>
           <li><i class="lg-dot blue" aria-hidden="true"></i>파랑: 현위치</li>
           <li class="lg-count" id="mapCount">초록 30 · 코럴 0</li>
         </ul>
@@ -1667,7 +1681,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           <section class="card rule-card" aria-labelledby="ruleTitle">
             <h2 id="ruleTitle">외부 평점 안내</h2>
             <p class="rule-strong"><span class="ext-badge">외부 평점: 정보 없음</span></p>
-            <p class="rule-text">내가 기록한 가게의 외부 평점은 아직 ‘정보 없음’으로 표시해요. 위 ‘<span id="ruleTopName">동래구 평점 높은 맛집 TOP 30</span>’만 Google 지도 공개 평점을 출처와 함께 따로 보여드려요. 외부 평점은 0점으로 바꾸거나 내 점수와 더하지 않고, 내 기록 순서를 바꾸지도 않아요.</p>
+            <p class="rule-text">내가 노트에 적은 가게의 외부 평점은 아직 ‘정보 없음’으로 표시해요. 위 ‘<span id="ruleTopName">동래구 평점 높은 맛집 TOP 30</span>’만 Google 지도 공개 평점을 출처와 함께 따로 보여드려요. 외부 평점은 0점으로 바꾸거나 내 점수와 더하지 않고, 내 노트 순서를 바꾸지도 않아요.</p>
           </section>
         </div>
       </div>
@@ -1675,7 +1689,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       <button type="button" class="record-cta" id="btnRecord">
         <span class="cta-ico" aria-hidden="true"><svg class="ic" style="stroke-width:2.1"><use href="#ic-pencil"/></svg></span>
         <span class="cta-text">
-          <strong>맛집 기록하기</strong>
+          <strong>맛집 노트 쓰기</strong>
           <small>다녀온 가게 이름과 내 점수를 바로 남겨요</small>
         </span>
         <span class="cta-plus" aria-hidden="true">+</span>
@@ -1683,10 +1697,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
       <section class="card record-summary" id="recordSummary" aria-labelledby="recordSummaryTitle">
         <div class="rs-head">
-          <h2 class="rs-title" id="recordSummaryTitle">내 기록 요약</h2>
-          <p class="rs-sub">이 지역 통계가 아니라, 내가 남긴 기록만 세어요</p>
+          <h2 class="rs-title" id="recordSummaryTitle">내 노트 요약</h2>
+          <p class="rs-sub">이 지역 통계가 아니라, 내가 남긴 노트만 세어요</p>
         </div>
-        <div class="map-strip" aria-label="내 기록 요약">
+        <div class="map-strip" aria-label="내 노트 요약">
           <div class="ms-item"><span class="ms-label">내 평균 점수</span><strong class="ms-val star" id="stripAvg">—</strong></div>
           <div class="ms-item"><span class="ms-label">저장 가게</span><strong class="ms-val" id="stripPlaces">0곳</strong></div>
           <div class="ms-item"><span class="ms-label">오늘의 기록</span><strong class="ms-val" id="stripToday">0건</strong></div>
@@ -1695,9 +1709,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     </section>
 
     <section class="panel" id="panelMine" role="tabpanel" aria-labelledby="tabMine" hidden>
-      <section class="card toolbar" id="listToolbar" aria-label="내 기록 검색과 정렬">
+      <section class="card toolbar" id="listToolbar" aria-label="내 노트 검색과 정렬">
         <label class="search-box">
-          <span class="sr-only">내 기록 검색</span>
+          <span class="sr-only">내 노트 검색</span>
           <svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>
           <input type="search" id="listSearch" placeholder="상호·주소·후기 검색" autocomplete="off" enterkeyhint="search">
         </label>
@@ -1729,9 +1743,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
             <circle cx="110" cy="70" r="7" fill="#FFFFFF"/>
           </svg>
         </div>
-        <h2>아직 기록한 맛집이 없어요</h2>
-        <p>다녀온 가게를 적으면 여기에 내 기록이 차곡차곡 쌓여요.</p>
-        <button type="button" class="btn btn-accent empty-btn" id="btnRecordEmpty">맛집 기록하기</button>
+        <h2>아직 쓴 맛집 노트가 없어요</h2>
+        <p>다녀온 가게를 적으면 여기에 내 노트가 차곡차곡 쌓여요.</p>
+        <button type="button" class="btn btn-accent empty-btn" id="btnRecordEmpty">맛집 노트 쓰기</button>
       </section>
 
       <section class="card empty-state" id="emptyFilter" hidden>
@@ -1749,7 +1763,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   </button>
   <button type="button" class="tab" id="tabMine" role="tab" aria-selected="false" aria-controls="panelMine">
     <svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>
-    내 기록 <span class="count" id="tabCount">0</span>
+    내 노트 <span class="count" id="tabCount">0</span>
   </button>
 </nav>
 
@@ -1758,7 +1772,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-grip" aria-hidden="true"></div>
     <header class="sheet-head">
-      <h2 id="sheetTitle">맛집 기록하기</h2>
+      <h2 id="sheetTitle">맛집 노트 쓰기</h2>
       <button type="button" class="icon-btn" id="sheetClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
     </header>
     <form id="recordForm" novalidate>
@@ -2116,6 +2130,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
   var btnRecord = $('btnRecord');
   var btnRecordEmpty = $('btnRecordEmpty');
+  var btnQuickRecord = $('btnQuickRecord');
 
   var mapCard = $('mapCard');
   var mapFrame = $('mapFrame');
@@ -2135,6 +2150,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   var mapInfoKind = $('mapInfoKind');
   var mapInfoName = $('mapInfoName');
   var mapInfoScore = $('mapInfoScore');
+  var mapInfoReview = $('mapInfoReview');
   var mapInfoMeta = $('mapInfoMeta');
   var mapInfoPrimary = $('mapInfoPrimary');
   var mapInfoNaver = $('mapInfoNaver');
@@ -2481,7 +2497,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     return /^[가-힣a-zA-Z0-9 ]+$/.test(s);
   }
 
-  /* 지역 TOP 30과 내 기록 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
+  /* 지역 TOP 30과 내 노트 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
   function regionView(r) {
     var data = top30For(r.name);
     if (!data || !data.places || !data.places.length) return { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
@@ -2750,64 +2766,64 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
   function drawCanvasMinePin(ctx, pin, x, yTip) {
     var selected = pin.key === mapState.selectedKey;
-    var r = selected ? 14.5 : 12.5;
-    var tail = selected ? 9 : 8;
-    var badgeText = pin.avg != null ? '★ ' + pin.avg.toFixed(1) : '★ 내 기록';
-    var cy = yTip - r - tail;
+    var label = pin.avg != null ? '★ ' + pin.avg.toFixed(1) : '★ 노트';
+    var pillH = selected ? 30 : 27;
+    var tailH = selected ? 12 : 11;
+    var pillCy = yTip - tailH - pillH / 2;
+    var font = '800 ' + (selected ? 14 : 13) + 'px ' + CANVAS_FONT;
 
+    ctx.save();
+    ctx.font = font;
+    var pw = Math.ceil(ctx.measureText(label).width) + 24;
+    var px = x - pw / 2;
+    var py = yTip - tailH - pillH;
+
+    /* 아래 삼각 꼬리 */
     ctx.save();
     ctx.shadowColor = 'rgba(15, 30, 20, 0.35)';
     ctx.shadowBlur = selected ? 10 : 6;
     ctx.shadowOffsetY = 3;
-    pinPath(ctx, x, yTip, r, tail);
-    var grad = ctx.createLinearGradient(x, cy - r, x, yTip);
+    ctx.beginPath();
+    ctx.moveTo(x, yTip);
+    ctx.lineTo(x - 8, yTip - tailH - 1);
+    ctx.lineTo(x + 8, yTip - tailH - 1);
+    ctx.closePath();
+    ctx.fillStyle = '#C43822';
+    ctx.fill();
+    ctx.restore();
+
+    /* 코랄 알약(pill)에 별과 내 평점 */
+    ctx.save();
+    ctx.shadowColor = 'rgba(15, 30, 20, 0.35)';
+    ctx.shadowBlur = selected ? 10 : 6;
+    ctx.shadowOffsetY = 3;
+    roundRectPath(ctx, px, py, pw, pillH, pillH / 2);
+    var grad = ctx.createLinearGradient(x, py, x, py + pillH);
     grad.addColorStop(0, '#F46C54');
     grad.addColorStop(0.55, '#E2503A');
     grad.addColorStop(1, '#C43822');
-    ctx.fillStyle = grad;
+    ctx.fillStyle = selected ? '#C93A22' : grad;
     ctx.fill();
-    ctx.shadowColor = 'transparent';
+    ctx.restore();
+
+    roundRectPath(ctx, px, py, pw, pillH, pillH / 2);
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#FFFFFF';
     ctx.stroke();
     if (selected) {
-      ctx.beginPath();
-      ctx.arc(x, cy, r + 5.5, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(242, 169, 59, 0.95)';
+      roundRectPath(ctx, px - 3.5, py - 3.5, pw + 7, pillH + 7, (pillH + 7) / 2);
       ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(242, 169, 59, 0.95)';
       ctx.stroke();
     }
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 15px ' + CANVAS_FONT;
+    ctx.font = font;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('★', x, cy + 0.5);
+    ctx.fillText(label, x, pillCy + 0.5);
     ctx.restore();
 
-    ctx.save();
-    ctx.font = '800 11px ' + CANVAS_FONT;
-    var tw = ctx.measureText(badgeText).width;
-    var bw = Math.ceil(tw) + 16;
-    var bh = 20;
-    var bx = x - bw / 2;
-    var by = cy - r - bh - 3;
-    ctx.shadowColor = 'rgba(15, 30, 20, 0.25)';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 1;
-    roundRectPath(ctx, bx, by, bw, bh, bh / 2);
-    ctx.fillStyle = selected ? '#C93A22' : '#FFFDF7';
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = selected ? '#FFFFFF' : '#E84D3D';
-    ctx.stroke();
-    ctx.fillStyle = selected ? '#FFFFFF' : '#AC311C';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badgeText, x, by + bh / 2 + 0.5);
-    ctx.restore();
-
-    mapState.canvasPins.push({ key: pin.key, hitX: x, hitY: cy, hitR: r + 9, rect: { x: bx, y: by, w: bw, h: bh } });
+    mapState.canvasPins.push({ key: pin.key, hitX: x, hitY: pillCy, hitR: pillH / 2 + 6, rect: { x: px, y: py, w: pw, h: pillH + tailH } });
   }
 
   function renderCanvasMap() {
@@ -2829,14 +2845,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     var step = view.zoom >= 16 ? 0.001 : view.zoom >= 15 ? 0.002 : view.zoom >= 13 ? 0.004 : 0.008;
     drawCanvasGrid(ctx, view, w, h, step, pal);
     drawCanvasGeography(ctx, view, w, h, pal);
-    if (mapState.userLoc) drawCanvasUserDot(ctx, view, w, h, mapState.userLoc);
 
     mapState.canvasPins = [];
     var list = mapState.pins.slice().sort(function (a, b) {
       var sa = a.key === mapState.selectedKey ? 1 : 0;
       var sb = b.key === mapState.selectedKey ? 1 : 0;
       if (sa !== sb) return sa - sb;
-      if (a.kind !== b.kind) return a.kind === 'rec' ? -1 : 1;
+      if (a.kind !== b.kind) return a.kind === 'rec' ? -1 : 1;   // 초록 추천 핀 먼저, 코럴 내 노트 핀은 그 위에
       return (a.num || 0) - (b.num || 0);
     });
     list.forEach(function (pin) {
@@ -2845,6 +2860,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       if (pin.kind === 'rec') drawCanvasRecPin(ctx, pin, pt.x, pt.y);
       else drawCanvasMinePin(ctx, pin, pt.x, pt.y);
     });
+    // 파란 현위치 점은 모든 핀보다 위에
+    if (mapState.userLoc) drawCanvasUserDot(ctx, view, w, h, mapState.userLoc);
   }
 
   function hitTestCanvas(px, py) {
@@ -3023,13 +3040,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       return { content: wrap, size: new maps.Size(34, 42), anchor: new maps.Point(17, 42) };
     }
     var wrap2 = el('div', 'nv-pin nv-mine' + (selected ? ' is-sel' : ''));
-    wrap2.appendChild(el('span', 'nv-badge', pin.avg != null ? '★ ' + pin.avg.toFixed(1) : '★ 내 기록'));
-    var head = el('span', 'nv-head');
-    head.appendChild(document.createTextNode('★'));
-    wrap2.appendChild(head);
+    wrap2.appendChild(el('span', 'nv-pill', pin.avg != null ? '★ ' + pin.avg.toFixed(1) : '★ 노트'));
     wrap2.appendChild(el('span', 'nv-tail'));
     wrap2.setAttribute('title', pin.name);
-    return { content: wrap2, size: new maps.Size(84, 64), anchor: new maps.Point(42, 64) };
+    return { content: wrap2, size: new maps.Size(104, 46), anchor: new maps.Point(52, 46) };
   }
 
   function renderNaverPins() {
@@ -3053,7 +3067,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           map: map,
           title: pin.name,
           icon: naverIconFor(pin, selected),
-          zIndex: selected ? 900 : (pin.kind === 'mine' ? 500 : 100 + (pin.num || 0))
+          zIndex: selected ? 900 : (pin.kind === 'mine' ? 200 : 10)
         });
         maps.Event.addListener(marker, 'click', function () { selectPin(pin.key, { from: 'pin' }); });
         mapState.naverMarkers.push(marker);
@@ -3073,7 +3087,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         position: new maps.LatLng(mapState.userLoc.lat, mapState.userLoc.lng),
         map: map,
         title: '현재 위치',
-        zIndex: 50,
+        zIndex: 300,
         icon: { content: dot, size: new maps.Size(18, 18), anchor: new maps.Point(9, 9) }
       });
     } catch (e) { mapState.naverUserMarker = null; }
@@ -3282,13 +3296,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapState.pins.forEach(function (p) { if (p.kind === 'rec') rec++; else mine++; });
     if (mapCount) mapCount.textContent = '초록 ' + rec + ' · 코럴 ' + mine;
     if (canvasMap) {
-      canvasMap.setAttribute('aria-label', '대체 지도 — 초록 추천 맛집 ' + rec + '곳, 코럴 내 기록 ' + mine + '곳' + (mapState.userLoc ? ', 파란 현위치 표시' : ''));
+      canvasMap.setAttribute('aria-label', '대체 지도 — 초록 추천 맛집 ' + rec + '곳, 코럴 내 노트 ' + mine + '곳' + (mapState.userLoc ? ', 파란 현위치 표시' : ''));
     }
   }
   function updateCanvasAria() {
     var rec = 0, mine = 0;
     mapState.pins.forEach(function (p) { if (p.kind === 'rec') rec++; else mine++; });
-    if (canvasMap) canvasMap.setAttribute('aria-label', '대체 지도 — 초록 추천 맛집 ' + rec + '곳, 코럴 내 기록 ' + mine + '곳' + (mapState.userLoc ? ', 파란 현위치 표시' : ''));
+    if (canvasMap) canvasMap.setAttribute('aria-label', '대체 지도 — 초록 추천 맛집 ' + rec + '곳, 코럴 내 노트 ' + mine + '곳' + (mapState.userLoc ? ', 파란 현위치 표시' : ''));
   }
 
   function syncTop15Selection() {
@@ -3305,6 +3319,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapInfo.hidden = false;
     mapFrame.classList.add('has-info');
     mapInfoKind.classList.toggle('mine', pin.kind === 'mine');
+    mapInfoScore.classList.toggle('mine', pin.kind === 'mine');
     if (pin.kind === 'rec') {
       mapInfoKind.textContent = '추천 맛집 · ' + pin.rank + '위';
       mapInfoName.textContent = pin.name;
@@ -3313,14 +3328,27 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         ? ('★ ' + pin.rating.toFixed(1) + ' · 리뷰 ' + pin.reviews + '건 · Google 지도')
         : '네이버 지역 검색 · 리뷰 많은 순';
       mapInfoMeta.textContent = [pin.cat, pin.address].filter(Boolean).join(' · ');
-      mapInfoPrimary.textContent = '+ 내 기록';
-      mapInfoPrimary.setAttribute('aria-label', pin.name + ' 내 기록에 추가');
+      mapInfoPrimary.textContent = '+ 내 노트';
+      mapInfoPrimary.setAttribute('aria-label', pin.name + ' 내 노트에 추가');
+      if (mapInfoReview) { mapInfoReview.hidden = true; mapInfoReview.textContent = ''; }
     } else {
-      mapInfoKind.textContent = '내 기록';
+      mapInfoKind.textContent = '내 노트';
       mapInfoName.textContent = pin.name;
       mapInfoScore.textContent = pin.avg != null
-        ? '★ 내 점수 ' + pin.avg.toFixed(1) + ' · 방문 ' + pin.visitCount + '회'
-        : '아직 내 점수 없음 · 방문 ' + pin.visitCount + '회';
+        ? '★ 내 평점 ' + pin.avg.toFixed(1) + ' · 방문 ' + pin.visitCount + '회'
+        : '아직 내 평점 없음 · 방문 ' + pin.visitCount + '회';
+      var minePlace = state.places.get(pin.placeId);
+      var mineReview = '';
+      if (minePlace) {
+        var mineVisits = visitsOf(minePlace.id);
+        for (var mvi = 0; mvi < mineVisits.length; mvi++) {
+          if (mineVisits[mvi].review) { mineReview = mineVisits[mvi].review; break; }
+        }
+      }
+      if (mapInfoReview) {
+        mapInfoReview.textContent = mineReview ? '“' + mineReview + '”' : '';
+        mapInfoReview.hidden = !mineReview;
+      }
       mapInfoMeta.textContent = [pin.cat, pin.address || '주소 없음'].filter(Boolean).join(' · ');
       mapInfoPrimary.textContent = '상세 보기';
       mapInfoPrimary.setAttribute('aria-label', pin.name + ' 상세 보기');
@@ -3334,11 +3362,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     if (r.kind === 'preset') {
       mapTitle.textContent = r.name + ' 지도';
       mapCaption.textContent = top30For(r.name)
-        ? r.name + ' 평점 높은 맛집 TOP 30과 내 기록을 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.'
+        ? r.name + ' 평점 높은 맛집 TOP 30은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.'
         : r.name + ' 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
     } else if (top30For(r.name)) {
       mapTitle.textContent = '‘' + r.name + '’ 맛집 찾기';
-      mapCaption.textContent = '‘' + r.name + '’의 네이버 지역 검색 맛집(리뷰 많은 순 · 최대 30곳)과 내 기록을 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
+      mapCaption.textContent = '‘' + r.name + '’의 네이버 지역 검색 맛집(리뷰 많은 순 · 최대 30곳)은 초록 핀, 내가 기록한 맛집은 내 평점이 보이는 코럴 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
     } else {
       mapTitle.textContent = '‘' + r.name + '’ 맛집 찾기';
       mapCaption.textContent = '‘' + r.name + '’의 좌표는 미리 알 수 없어 지도는 ' + r.centerName + ' 중심을 보여드려요. 아래 검색 버튼으로 찾아보세요.';
@@ -3519,7 +3547,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     syncTop15Selection();
     mapRegionChip.textContent = '내 현재 위치';
     mapTitle.textContent = '내 현재 위치 주변 지도';
-    mapCaption.textContent = '현재 위치를 중심으로 보여드려요. 초록 핀은 추천·주변 맛집, 코럴 핀은 내가 기록한 맛집이에요.';
+    mapCaption.textContent = '현재 위치를 중심으로 보여드려요. 초록 핀은 추천·주변 맛집, 내 평점이 보이는 코럴 핀은 내가 기록한 맛집이에요.';
     setLocNote('현재 위치를 기준으로 지도를 옮겼어요.');
     updateGeocodeNote();
     /* 내 위치가 기본 6개 지역 밖이면 그 동네 이름으로 네이버 지역 검색 목록을 불러옴 */
@@ -3667,9 +3695,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     li.appendChild(top);
 
     var actions = el('div', 't15-actions');
-    var recBtn = el('button', 'mini-btn soft t15-rec', '+ 내 기록');
+    var recBtn = el('button', 'mini-btn soft t15-rec', '+ 내 노트');
     recBtn.type = 'button';
-    recBtn.setAttribute('aria-label', p.name + ' 내 기록에 추가');
+    recBtn.setAttribute('aria-label', p.name + ' 내 노트에 추가');
     actions.appendChild(recBtn);
     var link = el('a', 'mini-btn t15-link', '지도 링크 ↗');
     link.setAttribute('href', p.link || (isNaver
@@ -3874,7 +3902,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     refreshMapPins();
   }
 
-  /* ---------- 내 기록 렌더 ---------- */
+  /* ---------- 내 노트 렌더 ---------- */
   function buildCatFilter() {
     var all = ['전체'].concat(CATEGORIES);
     catFilter.replaceChildren();
@@ -4087,7 +4115,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     sheetPlaceLabel.hidden = !(mode === 'addVisit' || mode === 'editVisit');
 
     if (mode === 'new') {
-      sheetTitle.textContent = '맛집 기록하기';
+      sheetTitle.textContent = '맛집 노트 쓰기';
       fName.value = '';
       fAddress.value = '';
       fRegion.value = state.region.name;
@@ -4370,6 +4398,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
     btnRecord.addEventListener('click', function () { pendingDetailId = null; openSheet('new'); });
     btnRecordEmpty.addEventListener('click', function () { pendingDetailId = null; openSheet('new'); });
+    if (btnQuickRecord) btnQuickRecord.addEventListener('click', function () { pendingDetailId = null; openSheet('new'); });
     btnLocate.addEventListener('click', function () { locateMe(false); });
     btnZoomIn.addEventListener('click', function () { zoomMapBy(1); });
     btnZoomOut.addEventListener('click', function () { zoomMapBy(-1); });

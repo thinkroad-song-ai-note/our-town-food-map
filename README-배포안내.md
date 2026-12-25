@@ -1,6 +1,6 @@
-# 우리 동네 맛집 지도 — 배포 안내 (GitHub Pages · Naver 지도 · Play 스토어)
+# 나의 맛집 노트 — 배포 안내 (GitHub Pages · Naver 지도 · Play 스토어)
 
-2026-12-25 작성 · 2026-12-25 TOP 30(6개 지역) 업데이트 · 폴더: `work/our-town-food-map-web/`
+2026-12-25 작성 · 2026-12-25 TOP 30(6개 지역) 업데이트 · 2026-12-25 브랜딩·UI 리뉴얼(`나의 맛집 노트`) · 폴더: `work/our-town-food-map-web/`
 
 ## 0. 파일 구성
 
@@ -8,9 +8,9 @@
 |---|---|
 | `index.html` | 앱 전체(화면·스타일·스크립트 한 파일). 네이버 지도 JS API v3 + 대체 캔버스 지도 |
 | `hero-food.jpg` | 히어로 배너 사진 |
-| `manifest.json` | PWA 매니페스트 — 이름 `우리 동네 맛집 지도`, `theme_color #1B6F52`, `display standalone` |
+| `manifest.json` | PWA 매니페스트 — 이름 `나의 맛집 노트`, `theme_color #1B6F52`, `display standalone` |
 | `data/top30.js` | 6개 지역(부산 동래구·해운대구·부산진구, 서울 마포구, 대구 수성구, 인천 연수구) Google 지도 평점순 TOP 30 데이터 (2026-12-25 조회, 리뷰 30건 이상·동점이면 리뷰 많은 순) |
-| `sw.js` | 기본 캐시 서비스워커 (`our-town-food-map-v3`, 앱 껍데기 + `data/top30.js` 캐시, 네이버 지도 타일·API·Worker 요청은 그대로 인터넷) |
+| `sw.js` | 기본 캐시 서비스워커 (`our-town-food-map-v4`, 앱 껍데기 + `data/top30.js` 캐시, 네이버 지도 타일·API·Worker 요청은 그대로 인터넷) |
 | `icon-192.png` · `icon-512.png` | 3D `맛` 핀 엠블럼 아이콘 |
 | `README-배포안내.md` | 이 문서 |
 
@@ -28,13 +28,13 @@ python3 -m http.server 8000
 
 ## 2. 동작 요약 (확정 사항)
 
-- **화면 순서**: ① 히어로 배너 → ② 네이버 지도 카드 → ③ 맛집 목록(지역별 Google 평점 TOP 30 · 3개 카드 높이의 내부 스크롤 박스) → ④ 지역 맛집 검색 → ⑤ 외부 평점 안내 → ⑥ `맛집 기록하기` → ⑦ 내 기록 요약 3칸(`내 평균 점수`·`저장 가게`·`오늘의 기록`)
+- **화면 순서**: ① 히어로 배너(`나의 맛집 노트`) → ② 지도 카드 바로 위 오른쪽 끝 `+ 맛집 노트 쓰기` 작은 버튼 → ③ 네이버 지도 카드 → ④ 맛집 목록(지역별 Google 평점 TOP 30 · 3개 카드 높이의 내부 스크롤 박스) → ⑤ 지역 맛집 검색 → ⑥ 외부 평점 안내 → ⑦ `맛집 노트 쓰기` 큰 버튼 → ⑧ 내 노트 요약 3칸(`내 평균 점수`·`저장 가게`·`오늘의 기록`). 하단 탭은 `맛집 찾기` / `내 노트`.
 - **위치**: 페이지 로드 시 `navigator.geolocation.getCurrentPosition()` 자동 호출 → 허용하면 현재 위치 중심 + 파란 현위치 마커, 거부·오류·미지원이면 자동으로 `부산 동래구` 중심. 지도 오른쪽 위 `내 위치` 버튼으로 다시 시도할 수 있습니다.
-- **핀**: 초록 번호 핀 `1`~`30`(지역별 평점 높은 맛집 TOP 30) · 코럴 핀 + `★ 내 점수` 배지(내가 기록한 맛집) · 파란 점(현위치). 범례: `초록: 추천·주변` / `코럴: 내 기록 ★` / `파랑: 현위치`.
+- **핀**: 초록 번호 핀 `1`~`30`(지역별 평점 높은 맛집 TOP 30, `zIndex 10`) · 코럴 알약 핀 `★ 4.8`(내가 기록한 맛집, 내 평점을 핀 안에 바로 표시, 아래 삼각 꼬리, `zIndex 200`으로 초록 핀보다 위) · 파란 점(현위치, `zIndex 300`). 선택·강조 핀은 `zIndex 900`. 범례: `초록: 추천·주변` / `코럴 ★: 내가 기록한 맛집(내 평점 바로 표시)` / `파랑: 현위치`.
 - **지역 전환**: 6개 기본 지역을 바꾸면 제목·부제(`{지역명} 평점 높은 맛집 TOP 30`)·30개 핀·30개 목록 카드·범례 카운터(`초록 30 · 코럴 N`)가 함께 갱신되고, 지도 중심·줌은 그 지역 핀 범위에 맞춰 자동으로 맞춰집니다. `내 위치`를 누르면 이후에는 내 위치 중심을 유지합니다.
 - **목록 스크롤 박스**: 3개 카드가 보이는 높이(`max-height: 510px`)에서 내부 스크롤되고, 아래쪽 4번째 카드가 살짝 보이며 하단 페이드로 더 있음을 알립니다. 지도 핀을 누르면 스크롤 박스 안에서 그 순위 카드로 자동 이동(페이지 스크롤 없음)합니다.
-- **핀 클릭 → 미니 카드**: 상호, 출처별 평점(추천 핀은 `★ 평점 · 리뷰 n건 · Google 지도`) 또는 내 점수(`★ 내 점수 4.6 · 방문 1회`), 주소, `+ 내 기록` 또는 `상세 보기`, `네이버 지도 ↗`.
-- **목록 카드 클릭** → 지도가 그 핀으로 이동하고 미니 카드를 엽니다. `+ 내 기록` → 상호·주소·분류·좌표가 자동으로 채워진 기록 시트.
+- **핀 클릭 → 미니 카드**: 상호, 출처별 평점(추천 핀은 `★ 평점 · 리뷰 n건 · Google 지도`) 또는 내 평점·한 줄 후기(`★ 내 평점 4.6 · 방문 1회` + `“한 줄 후기”`), 주소, `+ 내 노트` 또는 `상세 보기`, `네이버 지도 ↗`.
+- **목록 카드 클릭** → 지도가 그 핀으로 이동하고 미니 카드를 엽니다. `+ 내 노트` → 상호·주소·분류·좌표가 자동으로 채워진 노트 시트(`맛집 노트 쓰기`).
 - **주소 → 좌표**: 주소만 넣고 저장한 가게는 네이버 지도가 살아 있는 환경에서 `naver.maps.Service.geocode`(Geocoder)로 좌표를 찾아 핀을 찍고, 찾은 좌표를 기기 저장소에 기억합니다.
 - **전국 실시간 검색(기본 6개 지역 밖)**: `지역 바꾸기` → `직접 시·구·동 입력해서 검색`(예: `제주 서귀포시`, `강원 강릉시`) 또는 `내 위치`로 기본 6개 지역 밖 동네가 잡힐 때 → `localStorage` 24시간 캐시 → 없으면 Cloudflare Worker `https://our-town-food-map-api.thinkroadsong.workers.dev/search?region=…` 호출(네이버 지역 검색 · 리뷰 많은 순 · 최대 30곳) → 받은 30곳을 같은 초록 번호 핀·스크롤 목록으로 표시. 부제·부기에는 `네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)` 으로 표시하고 Google 평점과 섞지 않습니다(네이버 지역 검색에는 평점·리뷰 수가 없어 표시하지 않음).
 - **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`, `foodmap_api_v1_<지역명>` 24시간 캐시). 서버 없음, 위치 좌표는 기기 밖으로 보내지 않습니다.
@@ -49,7 +49,7 @@ python3 -m http.server 8000
      cd work
      git clone https://github.com/thinkroad-song-ai-note/our-town-food-map.git
      cp our-town-food-map-web/* our-town-food-map/
-     cd our-town-food-map && git add . && git commit -m "우리 동네 맛집 지도 웹앱" && git push
+     cd our-town-food-map && git add . && git commit -m "나의 맛집 노트 웹앱" && git push
      ```
 3. 저장소 **Settings → Pages → Build and deployment**: Source `Deploy from a branch`, Branch `main` / `/ (root)` → **Save**.
 4. 1~2분 뒤 확인: `https://thinkroad-song-ai-note.github.io/our-town-food-map/`
@@ -80,7 +80,7 @@ python3 -m http.server 8000
 
 ### 5-1. 먼저 확인할 것 (공통)
 - [ ] GitHub Pages 배포 주소에서 정상 동작 (진짜 네이버 지도 표시, 위치 허용/거부 모두 OK, PWA 설치)
-- [ ] `manifest.json` 확인: `name`(우리 동네 맛집 지도) · `theme_color`(#1B6F52) · `display`(standalone) · 아이콘 192/512
+- [ ] `manifest.json` 확인: `name`(나의 맛집 노트) · `theme_color`(#1B6F52) · `display`(standalone) · 아이콘 192/512
 - [ ] 개인정보처리방침: 위치는 기기 안에서만 사용·서버로 보내지 않음, 기록은 기기 localStorage에만 저장 (Play Console ‘데이터 안전’ 신고도 같은 내용으로)
 - [ ] **Play 개발자 계정 상태** — 2026-12-25 기준 ‘제한된 개발자 계정’(사업자 상태 선언·전화번호 인증·본인 인증 필요). 복구 전에는 게시할 수 없으니 `work/neighborhood-food-map/muse-zip/food-map/handover/플레이-개발자-계정-복구-체크리스트.md` 순서대로 먼저 해결
 
@@ -106,7 +106,7 @@ python3 -m http.server 8000
 ```bash
 npm init -y
 npm i @capacitor/core @capacitor/cli @capacitor/android
-npx cap init "우리 동네 맛집 지도" kr.thinkroad.ourtownfoodmap --web-dir=www
+npx cap init "나의 맛집 노트" kr.thinkroad.ourtownfoodmap --web-dir=www
 mkdir www && cp ../our-town-food-map-web/{index.html,hero-food.jpg,manifest.json,sw.js,icon-192.png,icon-512.png} www/
 npx cap add android
 npx cap sync
@@ -118,7 +118,7 @@ npx cap open android   # Android Studio → Build → Generate Signed Bundle / A
 - 서비스워커는 WebView 에서 제한적으로 동작하므로 없어도 됩니다.
 
 ### 5-4. Play Console 등록
-- [ ] ‘앱 만들기’: 앱 이름 **우리 동네 맛집 지도**, 기본 언어 한국어, 앱/게임: 앱, 무료
+- [ ] ‘앱 만들기’: 앱 이름 **나의 맛집 노트**, 기본 언어 한국어, 앱/게임: 앱, 무료
 - [ ] 스토어 등록정보: 간단한 설명, 아이콘 512×512 PNG(`icon-512.png`), 그래픽 이미지 1024×500, 휴대전화 스크린샷 2장 이상
 - [ ] 데이터 안전: 위치(앱 기능에만 이용, 수집·전송 안 함), 개인정보는 기기 안 저장만
 - [ ] 개인정보처리방침 URL(GitHub Pages의 간단한 페이지로 가능)

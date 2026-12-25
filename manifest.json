@@ -1,7 +1,7 @@
 {
-  "name": "우리 동네 맛집 지도",
-  "short_name": "우리동네맛집",
-  "description": "추천 맛집 핀과 내가 기록한 맛집을 한 지도에서 보는 우리 동네 맛집 노트",
+  "name": "나의 맛집 노트",
+  "short_name": "나의맛집노트",
+  "description": "나만의 평점과 기억을 쌓는 맛집 노트 — 추천 맛집 핀과 내가 기록한 맛집을 한 지도에서",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
