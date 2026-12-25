@@ -1,0 +1,129 @@
+# 우리 동네 맛집 지도 — 배포 안내 (GitHub Pages · Naver 지도 · Play 스토어)
+
+2026-12-25 작성 · 폴더: `work/our-town-food-map-web/`
+
+## 0. 파일 구성
+
+| 파일 | 설명 |
+|---|---|
+| `index.html` | 앱 전체(화면·스타일·스크립트 한 파일). 네이버 지도 JS API v3 + 대체 캔버스 지도 |
+| `hero-food.jpg` | 히어로 배너 사진 |
+| `manifest.json` | PWA 매니페스트 — 이름 `우리 동네 맛집 지도`, `theme_color #1B6F52`, `display standalone` |
+| `sw.js` | 기본 캐시 서비스워커 (앱 껍데기만 캐시, 네이버 지도 타일·API는 그대로 인터넷) |
+| `icon-192.png` · `icon-512.png` | 3D `맛` 핀 엠블럼 아이콘 |
+| `README-배포안내.md` | 이 문서 |
+
+## 1. 로컬 미리보기
+
+```bash
+cd work/our-town-food-map-web
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000/index.html
+```
+
+- 로컬(`localhost`, `127.0.0.1`, `file://`)에서는 네이버 지도 키 인증이 안 되므로 **자동으로 대체 캔버스 지도**로 열리고, 지도 카드 아래에 친절한 안내 배너가 나옵니다. 핀 클릭·목록 연동·기록 추가 등 기능은 그대로 동작합니다.
+- `index.html?naver=force` — 로컬에서도 네이버 지도 스크립트를 불러와 봅니다. 인증이 실패하면(401) 안내 배너와 함께 자동으로 대체 지도로 전환합니다.
+- `index.html?map=canvas` — 항상 대체 지도로 엽니다.
+
+## 2. 동작 요약 (확정 사항)
+
+- **화면 순서**: ① 히어로 배너 → ② 네이버 지도 카드 → ③ 맛집 목록(동래구 Google 평점 TOP 15) → ④ 지역 맛집 검색 → ⑤ 외부 평점 안내 → ⑥ `맛집 기록하기` → ⑦ 내 기록 요약 3칸(`내 평균 점수`·`저장 가게`·`오늘의 기록`)
+- **위치**: 페이지 로드 시 `navigator.geolocation.getCurrentPosition()` 자동 호출 → 허용하면 현재 위치 중심 + 파란 현위치 마커, 거부·오류·미지원이면 자동으로 `부산 동래구` 중심. 지도 오른쪽 위 `내 위치` 버튼으로 다시 시도할 수 있습니다.
+- **핀**: 초록 번호 핀 `1`~`15`(추천·주변 맛집) · 코럴 핀 + `★ 내 점수` 배지(내가 기록한 맛집) · 파란 점(현위치). 범례: `초록: 추천·주변` / `코럴: 내 기록 ★` / `파랑: 현위치`.
+- **핀 클릭 → 미니 카드**: 상호, 출처별 평점(추천 핀은 `★ 평점 · 리뷰 n건 · Google 지도`) 또는 내 점수(`★ 내 점수 4.6 · 방문 1회`), 주소, `+ 내 기록` 또는 `상세 보기`, `네이버 지도 ↗`.
+- **목록 카드 클릭** → 지도가 그 핀으로 이동하고 미니 카드를 엽니다. `+ 내 기록` → 상호·주소·분류·좌표가 자동으로 채워진 기록 시트.
+- **주소 → 좌표**: 주소만 넣고 저장한 가게는 네이버 지도가 살아 있는 환경에서 `naver.maps.Service.geocode`(Geocoder)로 좌표를 찾아 핀을 찍고, 찾은 좌표를 기기 저장소에 기억합니다.
+- **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`). 서버 없음, 위치 좌표는 기기 밖으로 보내지 않습니다.
+
+## 3. ① GitHub Pages 업로드 방법
+
+1. GitHub(`thinkroad-song-ai-note`)에 `our-town-food-map` 공개 저장소를 만듭니다.
+2. 이 폴더의 파일을 그대로 저장소 **최상위(루트)** 에 올립니다: `index.html`, `hero-food.jpg`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `README-배포안내.md`.
+   - 웹에서: 저장소 → Add file → Upload files → 파일 끌어다 놓기 → Commit changes
+   - 또는 명령줄:
+     ```bash
+     cd work
+     git clone https://github.com/thinkroad-song-ai-note/our-town-food-map.git
+     cp our-town-food-map-web/* our-town-food-map/
+     cd our-town-food-map && git add . && git commit -m "우리 동네 맛집 지도 웹앱" && git push
+     ```
+3. 저장소 **Settings → Pages → Build and deployment**: Source `Deploy from a branch`, Branch `main` / `/ (root)` → **Save**.
+4. 1~2분 뒤 확인: `https://thinkroad-song-ai-note.github.io/our-town-food-map/`
+5. **네이버 지도 키 확인**: 네이버 클라우드 플랫폼 콘솔 → Maps(Web Dynamic Map)의 **Web 서비스 URL** 에 `https://thinkroad-song-ai-note.github.io` 가 등록돼 있어야 합니다(`work/neighborhood-food-map/muse-zip/food-map/handover/네이버지도-키.txt` 의 `registered_url`). 클라이언트 ID는 `index.html` 의 `NAVER_CLIENT_ID` 상수 한 줄에 있습니다.
+   - 등록 주소가 아닌 곳(로컬, 다른 호스팅)에서 열면 키 인증이 실패하고, 앱은 자동으로 대체 캔버스 지도 + 안내 배너로 전환합니다.
+   - 키를 바꾸려면 `NAVER_CLIENT_ID` 한 줄만 고치면 됩니다.
+6. 배포 후 확인: 페이지를 열었을 때 안내 배너가 없고 지도 카드에 실제 네이버 지도(초록 번호 핀 15개)가 보이면 정상입니다. 위치 권한을 물으면 `허용` → 내 위치 중심으로 이동합니다.
+
+> GitHub Pages 는 https 로만 제공되므로 위치 권한과 서비스워커(PWA)가 모두 정상 동작합니다. `_` 로 시작하는 파일이 없어 `.nojekyll` 은 필요 없습니다.
+
+## 4. ② 실시간 주변 검색 API(네이버 지역 검색) 연결 포인트
+
+지금은 ‘지역 맛집 검색’ 카드가 네이버/구글 지도 검색으로 넘겨줍니다. 실제 주변 가게를 앱 안에 불러오려면 **네이버 지역 검색 API** 를 붙입니다.
+
+- **API**: NAVER Cloud Platform(또는 NAVER API HUB) → **검색 API → 지역** (`https://openapi.naver.com/v1/search/local.json`). 콘솔에서 검색 API 이용 신청 → Client ID · Client Secret 발급. 무료 이용 한도(하루 호출 수)가 있으니 콘솔의 현재 한도를 확인하세요.
+- ⚠️ **Client Secret 은 절대 `index.html` 에 넣지 마세요.** 정적 사이트 코드는 누구나 볼 수 있습니다. 비밀값을 숨겨 줄 작은 중계(프록시)를 하나 둡니다 — Cloudflare Workers / Vercel·Netlify Functions / Google Apps Script 웹 앱 등.
+- 중계가 하는 일(예):
+  ```
+  GET https://<내-중계주소>/search?query=동래역 맛집&display=10
+  → { "items": [ { "title": "...", "category": "...", "address": "...", "roadAddress": "...", "mapx": "...", "mapy": "..." } ] }
+  ```
+  중계 서버가 `X-Naver-Client-Id` · `X-Naver-Client-Secret` 헤더를 붙여 네이버 API를 호출하고 필요한 필드만 돌려줍니다.
+- **앱에 붙이는 자리**: `index.html` 안 `<script>` 의 `runGeocoder()` 옆에 `searchNearby(query)` 함수를 하나 만들고, 결과를 `mapState.pins` 에 새 종류(예: `kind: 'nearby'`)로 추가합니다. 지금 `buildPins()` 는 `rec`(초록 추천) 과 `mine`(코럴 내 기록) 두 종류만 만들므로, 주변 검색 결과를 초록 계열 핀으로 넣기만 하면 지도·목록 연동이 그대로 따라옵니다.
+- **좌표 확인**: 응답의 `mapx`·`mapy` 는 정수로 스케일된 좌표입니다. **10⁷으로 나눠 경도(lng)·위도(lat)로 쓰는지** 실제 응답값으로 먼저 확인하세요(예: 1290837190 → 129.083719). 지도에 어긋나면 이미 쓰고 있는 `naver.maps.Service.geocode`(Geocoder)로 주소를 좌표로 다시 바꿔 쓰면 확실합니다.
+- **호출 수 아끼기**: 사용자가 검색 버튼을 눌렀을 때만 호출하고, 같은 검색어 결과는 잠깐 캐시(localStorage 또는 메모리)해 둡니다.
+
+## 5. ③ Google Play `.aab` 패키징 체크리스트 (추후)
+
+### 5-1. 먼저 확인할 것 (공통)
+- [ ] GitHub Pages 배포 주소에서 정상 동작 (진짜 네이버 지도 표시, 위치 허용/거부 모두 OK, PWA 설치)
+- [ ] `manifest.json` 확인: `name`(우리 동네 맛집 지도) · `theme_color`(#1B6F52) · `display`(standalone) · 아이콘 192/512
+- [ ] 개인정보처리방침: 위치는 기기 안에서만 사용·서버로 보내지 않음, 기록은 기기 localStorage에만 저장 (Play Console ‘데이터 안전’ 신고도 같은 내용으로)
+- [ ] **Play 개발자 계정 상태** — 2026-12-25 기준 ‘제한된 개발자 계정’(사업자 상태 선언·전화번호 인증·본인 인증 필요). 복구 전에는 게시할 수 없으니 `work/neighborhood-food-map/muse-zip/food-map/handover/플레이-개발자-계정-복구-체크리스트.md` 순서대로 먼저 해결
+
+### 5-2. 방법 A — TWA(Trusted Web Activity, Bubblewrap) : 웹앱을 그대로 감싸는 권장 방식
+- 준비물: Node.js, JDK 17, Android SDK(명령줄 도구). Bubblewrap `init` 이 안내에 따라 설치를 도와줍니다.
+- 명령 예 (프로젝트 밖 임시 폴더에서):
+  ```bash
+  npm i -g @bubblewrap/cli
+  bubblewrap init --manifest https://thinkroad-song-ai-note.github.io/our-town-food-map/manifest.json
+  bubblewrap build
+  ```
+  → 서명 키 생성 → `app-release-bundle.aab` → Play Console 업로드
+- **디지털 자산 링크(주소창 없는 전체화면 TWA)**: Bubblewrap `build` 가 보여 주는 SHA-256 지문으로
+  ```json
+  [{ "relation": ["delegate_permission/common.handle_all_urls"],
+     "target": { "namespace": "android_app", "package_name": "kr.thinkroad.ourtownfoodmap",
+                 "sha256_cert_fingerprints": ["<SHA-256 지문>"] } }]
+  ```
+  을 만들어 **`https://thinkroad-song-ai-note.github.io/.well-known/assetlinks.json`** 에 올립니다. 프로젝트 페이지(`/our-town-food-map/`)의 `.well-known` 이 아니라 도메인 **루트 저장소**(`thinkroad-song-ai-note.github.io`)에 둡니다.
+- TWA는 위치 권한도 웹과 같은 권한 대화상자로 묻습니다. `AndroidManifest.xml` 에 `INTERNET`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` 이 들어가는지 확인.
+
+### 5-3. 방법 B — Capacitor (네이티브 껍데기 + WebView)
+```bash
+npm init -y
+npm i @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "우리 동네 맛집 지도" kr.thinkroad.ourtownfoodmap --web-dir=www
+mkdir www && cp ../our-town-food-map-web/{index.html,hero-food.jpg,manifest.json,sw.js,icon-192.png,icon-512.png} www/
+npx cap add android
+npx cap sync
+npx cap open android   # Android Studio → Build → Generate Signed Bundle / APK → Android App Bundle
+# 또는: cd android && ./gradlew bundleRelease  → android/app/build/outputs/bundle/release/app-release.aab
+```
+- ⚠️ Capacitor WebView 는 `location.hostname` 이 `localhost` 라서 지금 코드는 **대체 캔버스 지도**로 엽니다. `capacitor.config.ts` 의 `server: { url: 'https://thinkroad-song-ai-note.github.io/our-town-food-map/', cleartext: false }` 로 배포 주소를 직접 띄우거나(TWA와 비슷), 네이버 콘솔 Web 서비스 URL에 해당 오리진을 추가하세요.
+- WebView 위치 권한: `AndroidManifest.xml` 에 `ACCESS_FINE_LOCATION`/`ACCESS_COARSE_LOCATION` 추가 + WebChromeClient 의 `onGeolocationPermissionsShowPrompt` 허용(또는 `@capacitor/geolocation`).
+- 서비스워커는 WebView 에서 제한적으로 동작하므로 없어도 됩니다.
+
+### 5-4. Play Console 등록
+- [ ] ‘앱 만들기’: 앱 이름 **우리 동네 맛집 지도**, 기본 언어 한국어, 앱/게임: 앱, 무료
+- [ ] 스토어 등록정보: 간단한 설명, 아이콘 512×512 PNG(`icon-512.png`), 그래픽 이미지 1024×500, 휴대전화 스크린샷 2장 이상
+- [ ] 데이터 안전: 위치(앱 기능에만 이용, 수집·전송 안 함), 개인정보는 기기 안 저장만
+- [ ] 개인정보처리방침 URL(GitHub Pages의 간단한 페이지로 가능)
+- [ ] **내부 테스트 트랙**에 `.aab` 를 먼저 올려 설치 확인 → 이후 프로덕션
+- [ ] 서명 키(`upload-keystore.jks` 와 비밀번호)는 안전한 곳에 보관(잃으면 업데이트 불가)
+
+## 6. 검증 결과 (2026-12-25, 로컬 Playwright 390×844)
+
+- 자동 확인 117개 항목 전부 통과 (스크립트: `work/our-town-food-map-web-build/verify.py`, 결과: `work/our-town-food-map-web-build/verify_result.json`)
+- 스크린샷: `downloads/foodmap-web-home.png`, `downloads/foodmap-web-list.png`, `downloads/foodmap-web-bottom.png` (추가: `foodmap-web-mapinfo.png`, `foodmap-web-coral-pin.png`, `foodmap-web-mine-tab.png`, `foodmap-web-geo-denied.png`)
+- 로컬 대체 지도 테스트(위치 허용·거부·미지원): **console 오류 0건**, `innerHTML` 0회, `alert/confirm/prompt` 0회
+- 네이버 지도 실제 인증은 `https://thinkroad-song-ai-note.github.io` 배포 후에 확인해야 합니다. 로컬에서는 `?naver=force` 로 실제 SDK의 인증 실패 → 자동 대체 폴백을 확인했고, 가짜 `naver.maps` 로 실경로(지도 생성·핀 클릭·목록 연동·Geocoder)를 별도 검증했습니다.
