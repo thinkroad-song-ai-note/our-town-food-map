@@ -2567,7 +2567,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
           var rawItems = (payload && Array.isArray(payload.items)) ? payload.items : [];
           var restaurantItems = rawItems.filter(function (it) {
             var cat = String((it && it.category) || '');
-            return !(CAFE_CAT_RE.test(cat) && !CAFE_BAD_CAT_RE.test(cat));
+            if (/오락|방탈출|교육|학원|직업|마트|편의점|도매|제조|판매/.test(cat)) return false; // 식당이 아닌 시설·상점
+            return mapNaverCategory(cat) !== '카페';
           });
           var places = workerItemsToPlaces({ items: restaurantItems }, regionName);
           if (!places.length) {
