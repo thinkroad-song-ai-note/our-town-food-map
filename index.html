@@ -1016,6 +1016,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .t15-actions .mini-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; }
 .t15-link { text-decoration: none; }
 .t15-footnote { margin: 10px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.t15-status { list-style: none; padding: 20px 6px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .t15-item.is-sel { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(242, 169, 59, 0.32), var(--shadow-sm); }
 
 /* ---------- 동래구 15곳 분포 미니지도 ---------- */
@@ -1968,14 +1969,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       <p class="hint">지금 지역은 <strong class="inline-strong" id="regionNow">부산 동래구</strong>예요. 지역을 고르면 지도가 바로 그 동네로 옮겨가고, 다음에 열 때도 기억해요.</p>
       <div class="region-grid" id="regionGrid" role="group" aria-label="지역 후보"></div>
       <div class="field">
-        <label class="field-label" for="customRegion">직접 입력</label>
+        <label class="field-label" for="customRegion">직접 시·구·동 입력해서 검색</label>
         <div class="custom-row">
-          <input type="text" id="customRegion" maxlength="20" autocomplete="off" placeholder="예: 부산 수영구">
-          <button type="button" class="btn btn-green" id="customApply">적용</button>
+          <input type="text" id="customRegion" maxlength="30" autocomplete="off" enterkeyhint="search" placeholder="예: 제주 서귀포시, 강원 강릉시">
+          <button type="button" class="btn btn-green" id="customApply">검색</button>
         </div>
         <p class="field-error" id="errCustom" hidden>지역 이름을 적어 주세요.</p>
       </div>
-      <p class="hint">직접 입력한 지역 이름은 네이버·구글 지도 검색 링크에 그대로 쓰여요. 지도 그림은 마지막으로 보던 동네 중심을 그대로 보여드려요.</p>
+      <p class="hint">기본 6개 지역 밖의 동네는 입력한 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 맛집을 찾아 최대 30곳을 리뷰 많은 순으로 보여드려요. 예: 제주 서귀포시, 강원 강릉시, 경남 진주시, 경기 성남시 분당구</p>
     </div>
   </div>
 </div>
@@ -2145,6 +2146,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   var top15Sub = $('top15Sub');
   var top15Hint = $('top15Hint');
   var top15Fade = $('top15Fade');
+  var top15Footnote = $('top15Footnote');
+  var FOOTNOTE_GOOGLE = top15Footnote ? top15Footnote.textContent : '';
   var ruleTopName = $('ruleTopName');
   var mapTitle = $('mapTitle');
   var mapCaption = $('mapCaption');
@@ -2341,14 +2344,146 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     return !!p && typeof p.lat === 'number' && typeof p.lng === 'number' && isFinite(p.lat) && isFinite(p.lng);
   }
   function top30For(name) {
-    return (name && TOP30_DATA[name]) ? TOP30_DATA[name] : null;
+    if (!name) return null;
+    return TOP30_DATA[name] || liveTop30[name] || null;
   }
   function isTop30Region() {
-    return state.region.kind === 'preset' && !!top30For(state.region.name) && top15List && top15List.children.length > 0;
+    return !!top30For(state.region.name) && top15List && top15List.children.length > 0;
   }
+
+  /* ---------- 네이버 지역 검색 Worker 연동 (localStorage 24시간 캐시 + 기본 6개 지역 폴백) ---------- */
+  var FOODMAP_API_BASE = 'https://our-town-food-map-api.thinkroadsong.workers.dev'; // Cloudflare Worker (네이버 지역 검색 중계)
+  var FOODMAP_API_CACHE_MS = 24 * 60 * 60 * 1000;   // 24시간
+  var FOODMAP_API_KEY = 'foodmap_api_v1_';          // + 지역명
+  var liveTop30 = {};                                // 지역명 -> { title, subtitle, places } (메모리 캐시)
+  var liveLoading = {};                              // 지역명 -> true (요청 진행 중)
+  var liveError = {};                                // 지역명 -> 한국어 안내 문구
+
+  /* 네이버 category("한식>육류,고기요리") → 앱 분류(한식/중식/일식/양식/분식/카페/기타) */
+  function mapNaverCategory(text) {
+    var s = String(text || '');
+    if (/카페|커피|디저트|베이커리|빵/.test(s)) return '카페';
+    if (/중식|중국/.test(s)) return '중식';
+    if (/일식|초밥|스시|돈가스|돈까스|라멘|우동/.test(s)) return '일식';
+    if (/양식|이탈리아|피자|파스타|스테이크|프랑스|햄버거/.test(s)) return '양식';
+    if (/분식|김밥|떡볶이/.test(s)) return '분식';
+    if (/한식|국밥|찌개|한정식|백반|육류|고기|구이|갈비|냉면/.test(s)) return '한식';
+    return '기타';
+  }
+
+  /* Worker 응답 items → TOP30 목록과 같은 모양(places)으로 변환
+     ※ 네이버 지역 검색에는 평점·리뷰 수가 없어 rating/reviews 는 null 입니다. */
+  function workerItemsToPlaces(payload, regionName) {
+    return (payload.items || []).map(function (it, i) {
+      return {
+        rank: it.rank || i + 1,
+        name: it.name,
+        cat: mapNaverCategory(it.category),
+        rating: null,
+        reviews: null,
+        address: it.roadAddress || it.address || '',
+        lat: (typeof it.lat === 'number') ? it.lat : NaN,
+        lng: (typeof it.lng === 'number') ? it.lng : NaN,
+        link: it.link || ('https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + regionName)),
+        telephone: it.telephone || '',
+        source: 'naver-local'
+      };
+    }).filter(function (p) { return !!p.name; });
+  }
+
+  /* localStorage 에서 읽은 places: JSON 이 NaN 을 null 로 바꿔 두므로 좌표를 다시 NaN 으로 되돌림
+     (전역 isFinite(null) 은 true 라서, 그대로 두면 regionView·핀 계산이 0도(赤道)로 오해할 수 있음) */
+  function fixPlaceCoords(places) {
+    return (places || []).map(function (p) {
+      p.lat = (typeof p.lat === 'number' && isFinite(p.lat)) ? p.lat : NaN;
+      p.lng = (typeof p.lng === 'number' && isFinite(p.lng)) ? p.lng : NaN;
+      return p;
+    });
+  }
+
+  /* 1) localStorage(24시간) → 2) Worker → 3) 실패하면 기본 6개 지역 데이터(top30.js)로 폴백 */
+  function loadRegionPlaces(regionName) {
+    var key = FOODMAP_API_KEY + regionName;
+    var now = Date.now();
+    try {
+      var saved = JSON.parse(store.get(key) || 'null');
+      if (saved && saved.at && (now - saved.at) < FOODMAP_API_CACHE_MS && saved.places && saved.places.length) {
+        return Promise.resolve({ ok: true, from: 'local', places: fixPlaceCoords(saved.places), updatedAt: saved.updatedAt || '' });
+      }
+    } catch (e) {}
+
+    var fallbackData = TOP30_DATA[regionName] || null;
+    var fallbackResult = fallbackData
+      ? { ok: true, from: 'fallback', places: fallbackData.places, updatedAt: TOP30_PAYLOAD.generatedAt || '' }
+      : { ok: false, from: 'none', places: [], updatedAt: '', message: '이 지역의 맛집을 찾지 못했어요. 시·군·구 이름까지 적어 다시 시도해 주세요.' };
+
+    if (!FOODMAP_API_BASE || FOODMAP_API_BASE.indexOf('<') >= 0) return Promise.resolve(fallbackResult); // 주소 미설정
+
+    var url = FOODMAP_API_BASE + '/search?region=' + encodeURIComponent(regionName);
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') url += '&dev=1'; // 로컬 개발 예외
+
+    return fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          if (!res.ok) {
+            var friendly = (body && body.message) ? body.message : ('지역 검색에 실패했어요 (HTTP ' + res.status + ').');
+            var err = new Error(friendly);
+            err.friendly = friendly;
+            throw err;
+          }
+          return body;
+        });
+      })
+      .then(function (payload) {
+        var places = workerItemsToPlaces(payload, regionName);
+        if (!places.length) {
+          var emptyErr = new Error('empty');
+          emptyErr.friendly = '‘' + regionName + '’의 맛집 검색 결과가 없어요. 시·군·구 이름까지 적어 다시 시도해 주세요.';
+          throw emptyErr;
+        }
+        try { store.set(key, JSON.stringify({ at: now, updatedAt: payload.updatedAt, places: places })); } catch (e) {}
+        return { ok: true, from: payload.cached ? 'worker-cache' : 'worker', places: places, updatedAt: payload.updatedAt };
+      })
+      .catch(function (e) {
+        if (fallbackData) return fallbackResult;   // 기본 데이터가 있으면 그걸로
+        return { ok: false, from: 'none', places: [], updatedAt: '',
+          message: (e && e.friendly) ? e.friendly : '네이버 지역 검색 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.' };
+      });
+  }
+
+  /* 기본 6개 지역 밖(직접 입력한 지역·내 위치로 잡힌 동네)의 실시간 목록 준비 */
+  function ensureLiveRegion(regionName) {
+    if (TOP30_DATA[regionName]) return Promise.resolve(null);   // 기본 데이터가 있으면 그걸 그대로 사용
+    if (liveTop30[regionName]) return Promise.resolve(liveTop30[regionName]);
+    if (liveLoading[regionName]) return Promise.resolve(null);
+    liveLoading[regionName] = true;
+    delete liveError[regionName];
+    return loadRegionPlaces(regionName).then(function (res) {
+      liveLoading[regionName] = false;
+      if (!res.ok || !res.places.length) {
+        liveError[regionName] = res.message || '이 지역의 맛집을 찾지 못했어요. 시·군·구 이름까지 적어 다시 시도해 주세요.';
+        return null;
+      }
+      liveTop30[regionName] = {
+        title: regionName + ' 맛집 ' + res.places.length + '곳',
+        subtitle: regionName + ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)',
+        places: res.places
+      };
+      return liveTop30[regionName];
+    });
+  }
+
+  /* 직접 입력한 지역 이름 검사 — Worker(네이버 지역 검색)가 받는 형식과 맞춤 */
+  function validRegionName(name) {
+    if (typeof name !== 'string') return false;
+    var s = name.trim();
+    if (s.length < 2 || s.length > 30) return false;
+    return /^[가-힣a-zA-Z0-9 ]+$/.test(s);
+  }
+
   /* 지역 TOP 30과 내 기록 핀이 지도 화면 안에 들어오는 중심·줌 (내 위치를 고른 뒤에는 쓰지 않음) */
   function regionView(r) {
-    var data = r.kind === 'preset' ? top30For(r.name) : null;
+    var data = top30For(r.name);
     if (!data || !data.places || !data.places.length) return { lat: r.lat, lng: r.lng, zoom: MAP_DEFAULT_ZOOM };
     var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
     data.places.forEach(function (p) {
@@ -3173,7 +3308,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     if (pin.kind === 'rec') {
       mapInfoKind.textContent = '추천 맛집 · ' + pin.rank + '위';
       mapInfoName.textContent = pin.name;
-      mapInfoScore.textContent = '★ ' + pin.rating.toFixed(1) + ' · 리뷰 ' + pin.reviews + '건 · Google 지도';
+      var hasRating = typeof pin.rating === 'number' && isFinite(pin.rating) && pin.rating > 0;
+      mapInfoScore.textContent = hasRating
+        ? ('★ ' + pin.rating.toFixed(1) + ' · 리뷰 ' + pin.reviews + '건 · Google 지도')
+        : '네이버 지역 검색 · 리뷰 많은 순';
       mapInfoMeta.textContent = [pin.cat, pin.address].filter(Boolean).join(' · ');
       mapInfoPrimary.textContent = '+ 내 기록';
       mapInfoPrimary.setAttribute('aria-label', pin.name + ' 내 기록에 추가');
@@ -3198,6 +3336,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       mapCaption.textContent = top30For(r.name)
         ? r.name + ' 평점 높은 맛집 TOP 30과 내 기록을 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.'
         : r.name + ' 중심을 지도로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
+    } else if (top30For(r.name)) {
+      mapTitle.textContent = '‘' + r.name + '’ 맛집 찾기';
+      mapCaption.textContent = '‘' + r.name + '’의 네이버 지역 검색 맛집(리뷰 많은 순 · 최대 30곳)과 내 기록을 핀으로 보여드려요. 핀을 누르면 가게 정보가 보이고, 목록 카드를 누르면 그 핀으로 지도가 옮겨가요.';
     } else {
       mapTitle.textContent = '‘' + r.name + '’ 맛집 찾기';
       mapCaption.textContent = '‘' + r.name + '’의 좌표는 미리 알 수 없어 지도는 ' + r.centerName + ' 중심을 보여드려요. 아래 검색 버튼으로 찾아보세요.';
@@ -3209,7 +3350,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapRegionChip.textContent = state.region.name;
     if (pin.kind === 'rec') {
       mapTitle.textContent = pin.name;
-      mapCaption.textContent = '출처: Google 지도 · 평점 ' + pin.rating.toFixed(1) + ' (리뷰 ' + pin.reviews + '건) · ' + pin.address;
+      var hasRating = typeof pin.rating === 'number' && isFinite(pin.rating) && pin.rating > 0;
+      mapCaption.textContent = hasRating
+        ? ('출처: Google 지도 · 평점 ' + pin.rating.toFixed(1) + ' (리뷰 ' + pin.reviews + '건) · ' + pin.address)
+        : ('출처: 네이버 지역 검색 · 리뷰 많은 순' + (pin.address ? ' · ' + pin.address : ''));
     } else {
       mapTitle.textContent = '‘' + pin.name + '’ 위치';
       mapCaption.textContent = (pin.address ? pin.address + ' · ' : '') + '‘' + pin.name + '’ 위치를 지도로 보여드려요.';
@@ -3378,6 +3522,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     mapCaption.textContent = '현재 위치를 중심으로 보여드려요. 초록 핀은 추천·주변 맛집, 코럴 핀은 내가 기록한 맛집이에요.';
     setLocNote('현재 위치를 기준으로 지도를 옮겼어요.');
     updateGeocodeNote();
+    /* 내 위치가 기본 6개 지역 밖이면 그 동네 이름으로 네이버 지역 검색 목록을 불러옴 */
+    reverseGeocodeRegion(lat, lng, function (name) { if (name) applyLocationRegion(name); });
   }
   function onLocateFail(auto) {
     setLocating(false);
@@ -3394,6 +3540,60 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     try {
       navigator.geolocation.getCurrentPosition(onLocateSuccess, function () { onLocateFail(auto); }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
     } catch (e) { onLocateFail(auto); }
+  }
+
+  /* ---------- 내 위치 좌표 → ‘시·도 시·군·구’ 이름 (네이버 지도 reverseGeocode) ---------- */
+  function shortRegionFromArea(a1, a2) {
+    var s1 = String(a1 || '').replace(/(특별자치시|특별자치도|특별시|광역시|도)$/, '').trim();
+    var s2 = String(a2 || '').trim();
+    if (!s1 && !s2) return '';
+    if (!s2) return s1;
+    return (s1 + ' ' + s2).trim();
+  }
+  function reverseGeocodeRegion(lat, lng, cb) {
+    var maps = mapState.naver;
+    if (mapState.mode !== 'naver' || !maps || !maps.Service || typeof maps.Service.reverseGeocode !== 'function') { cb(''); return; }
+    try {
+      var orders = [];
+      if (maps.Service.OrderType) {
+        if (maps.Service.OrderType.ROAD_ADDR != null) orders.push(maps.Service.OrderType.ROAD_ADDR);
+        if (maps.Service.OrderType.ADDR != null) orders.push(maps.Service.OrderType.ADDR);
+      }
+      maps.Service.reverseGeocode({ coords: new maps.LatLng(lat, lng), orders: orders }, function (status, response) {
+        var ok = !!(maps.Service.Status && status === maps.Service.Status.OK);
+        var results = ok && response && response.v2 && response.v2.results ? response.v2.results : null;
+        var name = '';
+        if (results && results.length) {
+          for (var i = 0; i < results.length && !name; i++) {
+            var rg = results[i].region;
+            if (!rg) continue;
+            name = shortRegionFromArea(rg.area1 && rg.area1.name, rg.area2 && rg.area2.name);
+          }
+        }
+        cb(name || '');
+      });
+    } catch (e) { cb(''); }
+  }
+  /* 내 위치로 잡힌 동네가 지금 지역과 다르면 그 동네로 목록을 바꿈 (기본 6개 지역이면 Google 데이터, 아니면 네이버 실시간) */
+  function applyLocationRegion(name) {
+    if (!name || !validRegionName(name)) return;
+    if (state.region && state.region.name === name) return;
+    var hit = PRESETS.filter(function (r) { return r.name === name; })[0];
+    var next;
+    if (hit) {
+      next = presetRegion(hit.name);
+    } else {
+      next = { name: name, kind: 'custom',
+        lat: mapState.userLoc ? mapState.userLoc.lat : state.region.lat,
+        lng: mapState.userLoc ? mapState.userLoc.lng : state.region.lng,
+        centerName: state.region.name };
+    }
+    state.region = next;
+    store.set(KEY_REGION, JSON.stringify(next));
+    renderRegion();
+    renderList();
+    refreshMapPins();
+    toast('‘' + next.name + '’ 동네로 목록을 바꿨어요');
   }
 
   /* ---------- 평점 높은 맛집 TOP 30 (지역별 data/top30.js) ---------- */
@@ -3419,7 +3619,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     try { top15List.scrollTo({ top: target, behavior: 'smooth' }); } catch (e) { top15List.scrollTop = target; }
   }
   function buildTop30Item(p) {
-    var ratingText = Number(p.rating).toFixed(1);
+    var hasRating = typeof p.rating === 'number' && isFinite(p.rating);
+    var ratingText = hasRating ? p.rating.toFixed(1) : '';
+    var isNaver = p.source === 'naver-local' || !hasRating;
     var cat = p.cat || '기타';
     var li = el('li', 't15-item');
     li.setAttribute('data-rank', String(p.rank));
@@ -3429,10 +3631,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     li.setAttribute('data-lat', String(p.lat));
     li.setAttribute('data-lng', String(p.lng));
     li.setAttribute('data-rating', ratingText);
-    li.setAttribute('data-reviews', String(p.reviews));
+    li.setAttribute('data-reviews', hasRating ? String(p.reviews) : '');
+    li.setAttribute('data-source', isNaver ? 'naver-local' : 'google');
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
-    li.setAttribute('aria-label', p.rank + '위 ' + p.name + ', Google 지도 평점 ' + ratingText + ', 리뷰 ' + p.reviews + '건. 누르면 위 지도가 이 가게로 옮겨가요');
+    li.setAttribute('aria-label', hasRating
+      ? (p.rank + '위 ' + p.name + ', Google 지도 평점 ' + ratingText + ', 리뷰 ' + p.reviews + '건. 누르면 위 지도가 이 가게로 옮겨가요')
+      : (p.rank + '위 ' + p.name + ', 네이버 지역 검색 리뷰 많은 순. 누르면 위 지도가 이 가게로 옮겨가요'));
 
     var top = el('div', 't15-top');
     var rankEl = el('span', 't15-rank' + (p.rank <= 3 ? ' top' : ''), String(p.rank));
@@ -3445,13 +3650,17 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     catTag.appendChild(catIcon(cat));
     catTag.appendChild(document.createTextNode(cat));
     tags.appendChild(catTag);
-    var ext = el('span', 't15-ext');
-    ext.setAttribute('aria-label', 'Google 지도 평점 ' + ratingText);
-    ext.appendChild(iconSvg('ic-star'));
-    ext.appendChild(document.createTextNode(ratingText));
-    tags.appendChild(ext);
-    tags.appendChild(el('span', 't15-reviews', '리뷰 ' + p.reviews + '건'));
-    tags.appendChild(el('span', 't15-src', 'Google 지도'));
+    if (hasRating) {
+      var ext = el('span', 't15-ext');
+      ext.setAttribute('aria-label', 'Google 지도 평점 ' + ratingText);
+      ext.appendChild(iconSvg('ic-star'));
+      ext.appendChild(document.createTextNode(ratingText));
+      tags.appendChild(ext);
+      tags.appendChild(el('span', 't15-reviews', '리뷰 ' + p.reviews + '건'));
+      tags.appendChild(el('span', 't15-src', 'Google 지도'));
+    } else {
+      tags.appendChild(el('span', 't15-src', '네이버 지역 검색 · 리뷰 많은 순'));
+    }
     main.appendChild(tags);
     main.appendChild(el('p', 't15-addr', p.address || ''));
     top.appendChild(main);
@@ -3463,30 +3672,58 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     recBtn.setAttribute('aria-label', p.name + ' 내 기록에 추가');
     actions.appendChild(recBtn);
     var link = el('a', 'mini-btn t15-link', '지도 링크 ↗');
-    link.setAttribute('href', p.link || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.address || ''))));
+    link.setAttribute('href', p.link || (isNaver
+      ? ('https://map.naver.com/p/search/' + encodeURIComponent(p.name + ' ' + (p.address || '')))
+      : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.address || ''))))); 
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener');
-    link.setAttribute('aria-label', p.name + ' Google 지도에서 열기');
+    link.setAttribute('aria-label', p.name + (isNaver ? ' 네이버 지도에서 열기' : ' Google 지도에서 열기'));
     actions.appendChild(link);
     li.appendChild(actions);
     return li;
   }
   function renderTop30() {
     var r = state.region;
-    var data = r.kind === 'preset' ? top30For(r.name) : null;
-    top15Section.hidden = !data;
-    if (ruleTopName) ruleTopName.textContent = data ? data.title : '평점 높은 맛집 TOP 30';
-    if (!data || !top15List) return;
-    if (top15Title) top15Title.textContent = data.title;
-    if (top15Sub) top15Sub.textContent = data.subtitle;
-    if (top15Hint) top15Hint.textContent = '총 ' + data.places.length + '곳 · 아래로 스크롤';
-    top15List.replaceChildren();
-    data.places.forEach(function (p) { top15List.appendChild(buildTop30Item(p)); });
-    top15List.scrollTop = 0;
+    var data = top30For(r.name);
+    if (!data && !liveLoading[r.name] && !liveError[r.name]) {
+      ensureLiveRegion(r.name).then(function (live) {
+        if (!state.region || state.region.name !== r.name) return;
+        if (!live) { renderTop30(); return; }
+        renderTop30();
+        if (mapState.centeredOn === 'region') resetMapToRegion();
+        else refreshMapPins();
+      });
+    }
+    top15Section.hidden = false;
+    if (ruleTopName) ruleTopName.textContent = data ? data.title : (liveError[r.name] ? '‘' + r.name + '’ 맛집 검색' : '‘' + r.name + '’ 맛집 찾는 중…');
+    if (!top15List) return;
+    if (data) {
+      if (top15Title) top15Title.textContent = data.title;
+      if (top15Sub) top15Sub.textContent = data.subtitle;
+      if (top15Hint) top15Hint.textContent = '총 ' + data.places.length + '곳 · 아래로 스크롤';
+      top15List.setAttribute('aria-label', data.title + ' 목록');
+      top15List.replaceChildren();
+      data.places.forEach(function (p) { top15List.appendChild(buildTop30Item(p)); });
+      top15List.scrollTop = 0;
+      if (top15Footnote) top15Footnote.textContent = TOP30_DATA[r.name]
+        ? FOOTNOTE_GOOGLE
+        : ('출처: 네이버 지역 검색(리뷰 많은 순) · 최대 30곳 · 24시간 캐시 · 평점·리뷰 수는 네이버 지역 검색에 없어 표시하지 않아요. 외부 정보는 내 점수와 합산하지 않고 따로 보여드려요. 목록은 3곳 높이의 스크롤 박스에 담겨 있어요. 카드를 누르면 위 지도가 그 가게 핀으로 옮겨가고, 핀을 누르면 목록이 그 카드로 따라와요.');
+    } else {
+      var waitMsg = liveError[r.name] ? liveError[r.name] : ('‘' + r.name + '’ 맛집을 네이버 지역 검색에서 찾는 중이에요…');
+      if (top15Title) top15Title.textContent = '‘' + r.name + '’ 맛집';
+      if (top15Sub) top15Sub.textContent = r.name + ' · 네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)';
+      if (top15Hint) top15Hint.textContent = liveError[r.name] ? '검색 결과 없음' : '찾는 중…';
+      top15List.setAttribute('aria-label', '‘' + r.name + '’ 맛집 목록');
+      top15List.replaceChildren();
+      top15List.appendChild(el('li', 't15-status', waitMsg));
+      if (top15Footnote) top15Footnote.textContent = '기본 6개 지역 밖의 동네는 입력한 지역 이름(시·군·구·동)으로 네이버 지역 검색에서 실시간으로 찾아 보여드려요.';
+    }
     updateTop30Fade();
   }
   function readTop15Item(li) {
     var linkEl = li.querySelector('.t15-link');
+    var rAttr = li.getAttribute('data-rating');
+    var vAttr = li.getAttribute('data-reviews');
     return {
       rank: Number(li.getAttribute('data-rank')) || 0,
       name: li.getAttribute('data-name') || '',
@@ -3494,8 +3731,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
       address: li.getAttribute('data-address') || '',
       lat: Number(li.getAttribute('data-lat')),
       lng: Number(li.getAttribute('data-lng')),
-      rating: Number(li.getAttribute('data-rating')),
-      reviews: Number(li.getAttribute('data-reviews')),
+      rating: (rAttr === null || rAttr === '') ? null : Number(rAttr),
+      reviews: (vAttr === null || vAttr === '') ? null : Number(vAttr),
+      source: li.getAttribute('data-source') || '',
       link: linkEl ? (linkEl.getAttribute('href') || '') : ''
     };
   }
@@ -4154,8 +4392,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
     regionClose.addEventListener('click', function () { regionOverlay.hidden = true; syncLock(); });
     regionOverlay.addEventListener('click', function (e) { if (e.target === regionOverlay) { regionOverlay.hidden = true; syncLock(); } });
     customApply.addEventListener('click', function () {
-      var name = customRegionInput.value.trim();
-      if (!name) { errCustom.hidden = false; customRegionInput.focus(); return; }
+      var name = customRegionInput.value.trim().replace(/\s+/g, ' ');
+      if (!name) { errCustom.textContent = '지역 이름을 적어 주세요.'; errCustom.hidden = false; customRegionInput.focus(); return; }
+      if (!validRegionName(name)) { errCustom.textContent = '시·군·구·동 이름을 한글·영문·숫자로 2~30자 적어 주세요. (예: 제주 서귀포시)'; errCustom.hidden = false; customRegionInput.focus(); return; }
       errCustom.hidden = true;
       var hit = PRESETS.filter(function (r) { return r.name === name; })[0];
       var next;
@@ -4163,13 +4402,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
         next = presetRegion(hit.name);
       } else {
         var cur = state.region;
-        next = { name: name, kind: 'custom', lat: cur.lat, lng: cur.lng, centerName: cur.centerName || cur.name };
+        next = normalizeRegion({ name: name, kind: 'custom', lat: cur.lat, lng: cur.lng, centerName: cur.centerName || cur.name });
       }
       applyRegion(next, true);
       regionOverlay.hidden = true;
       syncLock();
-      toast('‘' + next.name + '’로 바꿨어요');
+      toast('‘' + next.name + '’로 바꿨어요' + (TOP30_DATA[next.name] ? '' : ' · 네이버 지역 검색으로 찾는 중'));
     });
+    customRegionInput.addEventListener('input', function () { errCustom.hidden = true; });
     customRegionInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); customApply.click(); }
     });

@@ -10,7 +10,7 @@
 | `hero-food.jpg` | 히어로 배너 사진 |
 | `manifest.json` | PWA 매니페스트 — 이름 `우리 동네 맛집 지도`, `theme_color #1B6F52`, `display standalone` |
 | `data/top30.js` | 6개 지역(부산 동래구·해운대구·부산진구, 서울 마포구, 대구 수성구, 인천 연수구) Google 지도 평점순 TOP 30 데이터 (2026-12-25 조회, 리뷰 30건 이상·동점이면 리뷰 많은 순) |
-| `sw.js` | 기본 캐시 서비스워커 (`our-town-food-map-v2`, 앱 껍데기 + `data/top30.js` 캐시, 네이버 지도 타일·API는 그대로 인터넷) |
+| `sw.js` | 기본 캐시 서비스워커 (`our-town-food-map-v3`, 앱 껍데기 + `data/top30.js` 캐시, 네이버 지도 타일·API·Worker 요청은 그대로 인터넷) |
 | `icon-192.png` · `icon-512.png` | 3D `맛` 핀 엠블럼 아이콘 |
 | `README-배포안내.md` | 이 문서 |
 
@@ -36,7 +36,8 @@ python3 -m http.server 8000
 - **핀 클릭 → 미니 카드**: 상호, 출처별 평점(추천 핀은 `★ 평점 · 리뷰 n건 · Google 지도`) 또는 내 점수(`★ 내 점수 4.6 · 방문 1회`), 주소, `+ 내 기록` 또는 `상세 보기`, `네이버 지도 ↗`.
 - **목록 카드 클릭** → 지도가 그 핀으로 이동하고 미니 카드를 엽니다. `+ 내 기록` → 상호·주소·분류·좌표가 자동으로 채워진 기록 시트.
 - **주소 → 좌표**: 주소만 넣고 저장한 가게는 네이버 지도가 살아 있는 환경에서 `naver.maps.Service.geocode`(Geocoder)로 좌표를 찾아 핀을 찍고, 찾은 좌표를 기기 저장소에 기억합니다.
-- **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`). 서버 없음, 위치 좌표는 기기 밖으로 보내지 않습니다.
+- **전국 실시간 검색(기본 6개 지역 밖)**: `지역 바꾸기` → `직접 시·구·동 입력해서 검색`(예: `제주 서귀포시`, `강원 강릉시`) 또는 `내 위치`로 기본 6개 지역 밖 동네가 잡힐 때 → `localStorage` 24시간 캐시 → 없으면 Cloudflare Worker `https://our-town-food-map-api.thinkroadsong.workers.dev/search?region=…` 호출(네이버 지역 검색 · 리뷰 많은 순 · 최대 30곳) → 받은 30곳을 같은 초록 번호 핀·스크롤 목록으로 표시. 부제·부기에는 `네이버 지역 검색 실시간 · 리뷰 많은 순 (최대 30곳)` 으로 표시하고 Google 평점과 섞지 않습니다(네이버 지역 검색에는 평점·리뷰 수가 없어 표시하지 않음).
+- **저장**: 전부 기기 안 `localStorage` (`foodmap_region`, `foodmap_place_*`, `foodmap_visit_*`, `foodmap_api_v1_<지역명>` 24시간 캐시). 서버 없음, 위치 좌표는 기기 밖으로 보내지 않습니다.
 
 ## 3. ① GitHub Pages 업로드 방법
 
