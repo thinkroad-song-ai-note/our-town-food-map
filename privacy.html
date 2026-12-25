@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1B6F52">
+<title>개인정보처리방침 · 나의 맛집 노트</title>
+<style>
+  :root {
+    --paper: #FFF7EA; --card: #FFFDF8; --line: #EADFCB; --ink: #1E2A23; --muted: #5B6860;
+    --green: #17694A; --green-soft: #E1F1E7; --coral: #E84D3D; --amber: #F2A93B; --amber-soft: #FFF1D2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: linear-gradient(180deg, #FFE9D2 0%, var(--paper) 260px) no-repeat, var(--paper);
+    color: var(--ink); line-height: 1.72; font-size: 16px;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; }
+  header.hero {
+    background: linear-gradient(135deg, #1B6F52 0%, #0F4A35 100%);
+    color: #fff; border-radius: 24px; padding: 28px 24px 26px; box-shadow: 0 10px 28px rgba(15, 74, 53, 0.22);
+  }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 4px 12px; }
+  .hero .kicker .pin { width: 9px; height: 9px; border-radius: 50% 50% 50% 0; background: #FFC65C; transform: rotate(-45deg); }
+  h1 { margin: 14px 0 6px; font-size: 30px; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
+  .hero p { margin: 0; color: #DDF2E6; font-size: 15px; }
+  .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: #CFEADB; }
+  main { margin-top: 18px; }
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 18px; margin-top: 14px;
+    box-shadow: 0 2px 8px rgba(60, 45, 20, 0.05);
+  }
+  h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.35; letter-spacing: -.01em; color: var(--green); display: flex; align-items: center; gap: 9px; }
+  h2 .num {
+    flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+    background: var(--green-soft); color: var(--green); font-size: 14px; font-weight: 800;
+  }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  strong { font-weight: 800; }
+  a { color: #0F5E43; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { color: var(--coral); }
+  .lead { margin: 10px 0 0; }
+  .table-scroll { overflow-x: auto; margin: 10px -4px 4px; padding: 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
+  th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--green-soft); color: var(--green); font-weight: 800; white-space: nowrap; }
+  td.k { white-space: nowrap; font-weight: 700; background: #FFF9EE; width: 34%; }
+  .note { background: var(--amber-soft); border: 1px solid #F3D79A; border-radius: 14px; padding: 12px 14px; margin: 12px 0 2px; font-size: 14.5px; }
+  .contact { display: inline-block; margin-top: 6px; font-size: 18px; font-weight: 800; color: var(--green); }
+  footer { margin-top: 20px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  footer .brand { font-weight: 800; color: var(--green); }
+  @media (max-width: 480px) {
+    .wrap { padding: 16px 12px 44px; }
+    header.hero { padding: 22px 18px 20px; border-radius: 20px; }
+    h1 { font-size: 26px; }
+    section.card { padding: 16px 14px 14px; border-radius: 18px; }
+    h2 { font-size: 18.5px; }
+    th, td { padding: 8px; font-size: 13.5px; }
+    td.k { white-space: normal; width: 36%; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.hero { color: #000; background: #fff; border: 1px solid #ccc; box-shadow: none; }
+    header.hero p, .meta { color: #333; }
+    section.card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker"><span class="pin" aria-hidden="true"></span>나의 맛집 노트 · Android 앱</span>
+    <h1>개인정보처리방침</h1>
+    <p>「나의 맛집 노트」는 내가 다녀온 식당·카페의 평점과 기억을 기기에만 쌓는 맛집 노트 앱입니다.</p>
+    <div class="meta">
+      <span>시행일 <strong>2026년 12월 26일</strong></span>
+      <span>최종 수정일 2026년 12월 26일</span>
+      <span>패키지명 <code>kr.songstay.foodmap</code></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="s1">
+      <h2 id="s1"><span class="num">1</span>한눈에 보기</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th scope="row">회원가입·로그인</th><td>없음. 계정을 만들지 않으며 이름·전화번호·이메일을 받지 않습니다.</td></tr>
+            <tr><th scope="row">개발자 서버·DB</th><td>없음. 개발자가 운영하는 저장 서버가 없습니다.</td></tr>
+            <tr><th scope="row">내 맛집 노트·평점</th><td><strong>기기 안의 브라우저 저장소(<code>localStorage</code>)에만</strong> 저장됩니다.</td></tr>
+            <tr><th scope="row">위치 정보</th><td>현재 동네 주변 식당·카페를 보여 주기 위해 <strong>앱 기능에만</strong> 사용합니다. 동네 이름을 확인할 때 좌표가 OpenStreetMap Nominatim으로 <strong>한 번</strong> 전송됩니다. 개발자 서버에 저장·추적하지 않습니다.</td></tr>
+            <tr><th scope="row">광고·분석 도구</th><td><strong>없음.</strong> 광고 SDK, 이용 통계(분석) SDK, 추적, 제3자 판매를 하지 않습니다.</td></tr>
+            <tr><th scope="row">인앱 결제</th><td>없음. 앱의 모든 기능은 무료입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead">이 방침은 앱이 어떤 정보를 어디로 보내고 어디에 저장하는지 실제 앱 동작 그대로 적습니다. 개발자는 <strong>송명종</strong>(Google Play 개발자명 <code>SongMJ</code>)이며, 문의는 <a href="mailto:thinkroadsong@gmail.com">thinkroadsong@gmail.com</a> 으로 받습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">2</span>기기 안에만 저장되는 정보</h2>
+      <p>앱에서 쓰는 맛집 기록과 설정은 사용자의 기기 안 저장소에만 남으며, 외부로 전송되지 않습니다.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">저장 항목</th><th scope="col">내용</th></tr></thead>
+          <tbody>
+            <tr><td class="k">내가 쓴 맛집 노트</td><td>가게 이름(상호), 분류(한식·중식·일식·양식·분식·카페·기타), 주소, 동네 이름, 위도·경도 좌표, 방문 날짜, 항목별 평점(맛·가성비·청결·친절도·양·분위기·대기 시간 만족도·접근성), 한 줄 후기, 기록·수정 시각</td></tr>
+            <tr><td class="k">앱 설정</td><td>마지막으로 고른 동네, 마지막으로 보고 있던 탭(임시 기억, <code>sessionStorage</code>)</td></tr>
+            <tr><td class="k">동네 검색 임시 캐시</td><td>실시간으로 찾아본 동네의 식당·카페 검색 결과를 <strong>24시간</strong> 동안 기기에만 캐시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>이 정보는 기기를 떠나지 않으며, 개발자나 다른 이용자가 볼 수 없습니다.</li>
+        <li>사용자가 직접 지우지 않는 한 남아 있습니다. 지우는 방법은 7항을 보세요.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">3</span>위치 정보의 이용</h2>
+      <ul>
+        <li><strong>요청 권한</strong>: 정확한 위치(<code>ACCESS_FINE_LOCATION</code>), 대략적인 위치(<code>ACCESS_COARSE_LOCATION</code>)</li>
+        <li><strong>이용 목적</strong>: 지금 있는 동네 주변의 식당·카페 목록과 지도를 보여 주기 위해서만 사용합니다. 앱을 처음 열 때와 지도의 <strong>내 위치</strong> 버튼을 누를 때 위치를 확인합니다.</li>
+        <li><strong>동네 이름 확인(역지오코딩)</strong>: 현재 위치의 위도·경도 좌표를 동네 이름(예: <code>부산 동래구</code>)으로 바꾸기 위해 <strong>OpenStreetMap Nominatim</strong>(<code>nominatim.openstreetmap.org</code>) 무료 역지오코딩 서비스로 그때마다 한 번씩 전송합니다. 이 요청에는 검색 조건 외에 이름·전화번호 같은 개인정보를 담지 않습니다.</li>
+        <li><strong>저장·추적 안 함</strong>: 위치 좌표는 개발자 서버에 저장되지 않으며, 위치 이력(방문 장소 기록)을 만들거나 추적하지 않습니다. 백그라운드에서 위치를 사용하지 않으며, 앱이 화면에 열려 있을 때만 위치를 확인합니다.</li>
+        <li><strong>거부할 수 있습니다</strong>: 위치 권한을 허용하지 않거나 나중에 Android 설정에서 철회해도 앱의 모든 기능을 쓸 수 있습니다. 이때는 기본 동네인 <strong>부산 동래구</strong>를 기준으로 보여 드리며, 동네는 직접 검색·선택할 수 있습니다.</li>
+        <li>앱의 내 노트에 가게를 추가할 때 사용자가 직접 입력한 좌표(위도·경도)도 위 저장소에만 저장됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="s4">
+      <h2 id="s4"><span class="num">4</span>주변 식당·카페 실시간 검색</h2>
+      <p>기본 6개 동네(부산 동래구·해운대구·부산진구, 서울 마포구, 대구 수성구, 인천 연수구)는 미리 정리한 추천 목록을 기기에 내려받아 보여 주고, 그 밖의 동네나 지금 있는 동네의 실시간 목록은 아래 경로로 찾습니다.</p>
+      <ul>
+        <li>앱이 <strong>동네 이름(검색어)</strong>을 <code>https://our-town-food-map-api.thinkroadsong.workers.dev/search?region=…</code>(개발자가 운영하는 Cloudflare Worker)로 보냅니다.</li>
+        <li>Cloudflare Worker가 그 검색어를 <strong>NAVER API HUB 지역 검색</strong>으로 전달해 결과를 받고, 앱으로 돌려줍니다.</li>
+        <li>받은 결과는 앱 화면에 표시되며, 기기 안 저장소에 24시간 임시 캐시됩니다. Cloudflare의 캐시에도 같은 검색 결과가 24시간 저장됩니다.</li>
+      </ul>
+      <p>전송되는 것은 <strong>동네 이름(검색어)</strong>이며, 위치 좌표나 개인정보를 함께 보내지 않습니다. Cloudflare의 접속 기록은 Cloudflare의 방침에 따르며, 개발자는 검색어를 개인 식별에 사용하지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s5">
+      <h2 id="s5"><span class="num">5</span>지도 표시</h2>
+      <p>지도는 <strong>NAVER 지도 API</strong>(네이버 클라우드 플랫폼 지도 JavaScript API v3)로 표시합니다. 지도를 그리기 위해 앱이 NAVER 서버에서 지도 스크립트·스타일·지도 타일을 불러오며, 이 과정에서 접속 IP·브라우저 정보 같은 웹 요청 정보가 NAVER에 전달될 수 있습니다. 이는 NAVER의 개인정보처리방침을 따릅니다. 앱은 NAVER에 계정 정보나 내 노트 내용을 보내지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s6">
+      <h2 id="s6"><span class="num">6</span>광고·분석·제3자 제공</h2>
+      <ul>
+        <li>광고 SDK, 맞춤 광고, 이용 통계(Google Analytics 등 분석 도구), 오류 수집 도구, 기기 식별자 수집이 <strong>없습니다</strong>.</li>
+        <li>개인정보를 제3자에게 판매·임대·제공하지 않습니다.</li>
+        <li>인앱 결제·구독이 없습니다. 앱 안의 <strong>지도 링크</strong> 버튼을 누르면 외부 지도 앱·웹사이트로 이동하며, 그 서비스의 약관·방침이 적용됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="s7">
+      <h2 id="s7"><span class="num">7</span>보관 기간과 삭제 방법</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">대상</th><th scope="col">지우는 방법</th></tr></thead>
+          <tbody>
+            <tr><td class="k">내 노트의 가게·방문 기록 하나</td><td>앱의 <strong>내 노트</strong> 탭에서 그 가게를 열고 <strong>삭제</strong></td></tr>
+            <tr><td class="k">기기에 저장된 모든 기록·설정</td><td>Android 설정 → 앱 → <strong>나의 맛집 노트</strong> → 저장공간 → <strong>데이터 삭제</strong> (또는 앱 삭제)</td></tr>
+            <tr><td class="k">동네 검색 임시 캐시</td><td>24시간 뒤 자동 만료, 또는 위 데이터 삭제</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">개발자가 보관하는 서버 데이터가 없으므로, 개발자에게 따로 삭제를 요청할 데이터가 없습니다. 다만 개인정보와 관련한 문의는 언제든 <a href="mailto:thinkroadsong@gmail.com">thinkroadsong@gmail.com</a> 으로 보내 주세요.</div>
+    </section>
+
+    <section class="card" aria-labelledby="s8">
+      <h2 id="s8"><span class="num">8</span>아동의 개인정보</h2>
+      <p>이 앱은 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 수집하지 않습니다. 누구든 회원가입 없이 사용할 수 있고, 앱은 개인정보를 요구하지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s9">
+      <h2 id="s9"><span class="num">9</span>앱이 이용하는 외부 서비스</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">서비스</th><th scope="col">하는 일</th><th scope="col">보내는 정보</th><th scope="col">운영 주체 방침</th></tr></thead>
+          <tbody>
+            <tr><td class="k">OpenStreetMap Nominatim</td><td>현재 위치 좌표 → 동네 이름 확인</td><td>위치 좌표(위도·경도), 검색 언어</td><td><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener" target="_blank">osmfoundation.org/wiki/Privacy_Policy</a></td></tr>
+            <tr><td class="k">Cloudflare Workers</td><td>검색어 중계, 검색 결과 24시간 캐시</td><td>동네 이름(검색어)</td><td><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">cloudflare.com/privacypolicy</a></td></tr>
+            <tr><td class="k">NAVER API HUB 지역 검색</td><td>실시간 식당·카페 검색</td><td>검색어(동네 이름)</td><td><a href="https://www.navercorp.com/policy/privacy" rel="noopener" target="_blank">navercorp.com/policy/privacy</a></td></tr>
+            <tr><td class="k">NAVER 지도 API</td><td>지도·지도 타일 표시</td><td>지도 요청 정보(IP·브라우저 정보 등)</td><td><a href="https://www.navercorp.com/policy/privacy" rel="noopener" target="_blank">navercorp.com/policy/privacy</a></td></tr>
+            <tr><td class="k">GitHub Pages</td><td>앱 화면 파일(HTML·이미지) 내려받기</td><td>파일 요청 정보(IP·브라우저 정보 등)</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">docs.github.com · GitHub 개인정보보호 진술</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s10">
+      <h2 id="s10"><span class="num">10</span>방침의 변경</h2>
+      <p>앱 기능이나 이용하는 서비스가 바뀌어 이 방침의 내용이 달라지면, 이 페이지에 변경 내용과 시행일을 적어 앱에서 확인할 수 있게 합니다. 중요한 변경은 시행일 최소 7일 전에 이 페이지에 미리 알립니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s11">
+      <h2 id="s11"><span class="num">11</span>문의</h2>
+      <ul>
+        <li>개발자: 송명종 (Google Play 개발자명 <code>SongMJ</code>)</li>
+        <li>이메일: <a class="contact" href="mailto:thinkroadsong@gmail.com">thinkroadsong@gmail.com</a></li>
+      </ul>
+      <p>이 방침은 2026년 12월 26일부터 시행합니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div><span class="brand">나의 맛집 노트</span> — 내 평점으로 쌓는 진짜 동네 맛집 지도</div>
+    <div>© 2026 송명종 (SongMJ) · 문의 thinkroadsong@gmail.com</div>
+  </footer>
+</div>
+</body>
+</html>
